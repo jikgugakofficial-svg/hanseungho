@@ -96,7 +96,6 @@ p{text-wrap:pretty}
 @keyframes hide{to{opacity:0}}
 /* 디지털 세계: 화면 전체 주사선, 흐르는 격자, 바닥 격자, 데이터 레일 */
 .world{position:relative;isolation:isolate}
-.world::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes drift{to{background-position:0 64px,0 64px}}
 .floor{position:relative;height:230px;overflow:hidden;perspective:320px;background:#000000}
 .floor .plane{position:absolute;left:-60%;right:-60%;top:38px;height:300%;transform-origin:50% 0;transform:rotateX(74deg);background-image:linear-gradient(rgba(34,229,132,.7) 2px,transparent 2px),linear-gradient(90deg,rgba(34,229,132,.7) 2px,transparent 2px);background-size:72px 72px;animation:floor 1.4s linear infinite}
@@ -248,7 +247,7 @@ a.tile{border-radius:18px}
 .cta{display:grid;gap:clamp(20px,3vw,36px);padding:clamp(26px,5.5vw,76px);border-radius:clamp(28px,4vw,48px);background:#22E584;color:#0A0A0A}
 .cta .cur{background:#0A0A0A}
 
-.mailbtn{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 12px 0 26px;border-radius:999px;background:#0A0A0A;color:#22E584;text-decoration:none;font-size:clamp(1rem,2.1vw,1.5rem);transition:gap .3s cubic-bezier(.22,1,.36,1),background .2s ease}
+.mailbtn{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 12px 0 26px;border-radius:999px;background:#000000;color:#22E584;text-decoration:none;font-size:clamp(1rem,2.1vw,1.5rem);transition:gap .3s cubic-bezier(.22,1,.36,1),background .2s ease}
 .mailbtn svg{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:50%;background:#22E584;color:#0A0A0A}
 .mailbtn:hover{color:#22E584;gap:22px}
 .mailbtn:focus-visible{outline:3px solid #0A0A0A;outline-offset:3px}
