@@ -150,6 +150,18 @@ a.tile.fit img{object-fit:contain}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:rgba(0,0,0,.84);color:#FFFFFF}
 .cap .t{font-weight:700;font-size:clamp(.95rem,1.4vw,1.2rem);line-height:1.3}
 .cap .m{font-size:13px;font-weight:500;color:#B9C6BD}
+/* 첫 화면 수상 배지 */
+.hawd{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 7px;border-radius:999px;background:rgba(10,10,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-weight:600;font-size:clamp(.84rem,1.25vw,1.02rem);letter-spacing:-.02em;text-decoration:none}
+.hawd b{padding:3px 10px;border-radius:999px;background:#22E584;color:#0A0A0A;font-weight:800}
+.hawd:hover,.hawd:focus-visible{background:#22E584;color:#0A0A0A}
+.hawd:hover b,.hawd:focus-visible b{background:#0A0A0A;color:#22E584}
+/* 작품 3개만 보여 주는 줄 */
+.reel.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.reel.n3{grid-template-columns:minmax(0,1fr)}}
+.more{max-width:1200px;margin:18px auto 0;padding:0 24px;box-sizing:border-box;color:#93A49A;font-size:15px;line-height:1.9}
+.more a{color:#EAF2EC;text-decoration:underline;text-decoration-color:#3A423D;text-underline-offset:4px}
+.more a:hover,.more a:focus-visible{color:#22E584;text-decoration-color:#22E584}
+.tp.main{background:#22E584;color:#0A0A0A}
 .reel8 .cap .t{font-size:14px}
 @media (hover:hover){
 .cap{top:auto;justify-content:flex-end;align-items:flex-start;text-align:left;padding:56px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0));opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1)}
@@ -1506,8 +1518,9 @@ shoot .............. done
 <div class="bootflash" aria-hidden="true"></div>
 
 <div class="herotext" style="position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(24px,4vw,52px);display:grid;gap:10px;justify-items:start">
+<a class="sub hawd" href="#ai"><b>대상</b>날씨 요괴단 숏폼 영상 공모전, 2026.09</a>
 <h1 class="disp title" lang="en" style="margin:0;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.94;color:#FFFFFF">AI Artist<br>Han Seungho</h1>
-<p class="sub" style="margin:0;max-width:26em;font-size:clamp(1rem,1.7vw,1.3rem);font-weight:500;color:#EAF2EC">기획하고, 찍고, 편집하고, AI로 생성합니다. 영상 한 편의 모든 과정을 혼자 끝냅니다.</p>
+<p class="sub" style="margin:0;max-width:26em;font-size:clamp(1rem,1.7vw,1.3rem);font-weight:500;color:#EAF2EC">기획부터 촬영, 편집, AI 생성까지. 영상 한 편을 혼자 끝냅니다.</p>
 </div>
 <button type="button" class="snd sub" data-on-click="toggleSound"><span data-b="soundLabel"></span></button>
 </div>
@@ -1519,8 +1532,9 @@ shoot .............. done
 <nav class="jump" aria-label="바로가기">
 <a href="#about">소개</a>
 <a href="#ai">AI 영상</a>
-<a href="#live">실사 촬영</a>
-<a href="#post">후반 작업</a>
+<a href="#tools">툴</a>
+<a href="#live">실사</a>
+<a href="#post">후반</a>
 <a href="#career">경력</a>
 <a href="#contact">연락</a>
 </nav>
@@ -1530,11 +1544,11 @@ shoot .............. done
 <div class="sh"><div><h2 class="disp dec" style="margin:0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>영상의 처음부터 끝까지</span></h2></div></div>
 <div class="bento">
 <div class="b photo" style="grid-column:span 4;grid-row:span 2"><img src="assets/cf7527588334.jpg" alt="한승호 프로필 사진"></div>
-<div class="b lead" style="grid-column:span 8"><p class="fill"><span class="w">기획,</span> <span class="w">촬영,</span> <span class="w">편집,</span> <span class="w">AI</span> <span class="w">생성.</span> <span class="w">영상</span> <span class="w">한</span> <span class="w">편이</span> <span class="w">나오기까지</span> <span class="w">필요한</span> <span class="w">일을</span> <span class="w">전부</span> <span class="w">직접</span> <span class="w">합니다.</span></p><p class="body">광고 기획으로 시작해 병원 채널 운영, 프리랜서, 테크 기업과 광고 대행사의 영상 PD를 거쳤습니다. 지금은 펫프렌즈 콘텐츠 PD로 일하며 영상 대부분을 AI로 만듭니다. 촬영과 편집을 직접 해 온 경험을 AI 영상에도 그대로 씁니다.</p></div>
+<div class="b lead" style="grid-column:span 8"><p class="fill"><span class="w">AI</span> <span class="w">영상,</span> <span class="w">찍어</span> <span class="w">본</span> <span class="w">사람이</span> <span class="w">만듭니다.</span></p><p class="body">병원, 테크 기업, 광고대행사에서 직접 찍고 편집해 왔습니다. 지금은 펫프렌즈에서 광고 영상 대부분을 AI로 만듭니다. 현장에서 구도와 조명을 잡아 봤기 때문에 AI가 뽑은 컷에서 어색한 데가 먼저 보이고, 그걸 고칩니다.</p></div>
 <div class="b fact" style="grid-column:span 2"><div><div class="v">펫프렌즈</div><div class="s">콘텐츠 PD</div></div></div>
-<div class="b fact" style="grid-column:span 2"><div><div class="num">2018</div><div class="s">년부터 영상 제작</div></div></div>
-<div class="b fact" style="grid-column:span 2"><div><div class="num">15<small>편</small></div><div class="s">광고 GIF 월 20~30건</div></div></div>
-<div class="b fact win" style="grid-column:span 2"><div><div class="big">대상</div><div class="s">숏폼 영상 공모전</div></div></div>
+<div class="b fact" style="grid-column:span 2"><div><div class="num">6<small>년차</small></div><div class="s">영상 PD</div></div></div>
+<div class="b fact" style="grid-column:span 2"><div><div class="num">200<small>건+</small></div><div class="s">AI 광고 GIF 누적 제작, 지금도 월 20~30건</div></div></div>
+<div class="b fact win" style="grid-column:span 2"><div><div class="big">대상</div><div class="s">날씨 요괴단 숏폼 영상 공모전, 2026.09</div></div></div>
 <div class="b" style="grid-column:span 12"><h3 class="bh">일하는 방식</h3><div class="flow">
 <span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">1</b> 요청 접수</span><span class="link" aria-hidden="true"></span>
 <span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">2</b> 기획 초안 전달</span><span class="link" aria-hidden="true"></span>
@@ -1543,8 +1557,8 @@ shoot .............. done
 <span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">5</b> 수정 반영</span><span class="link" aria-hidden="true"></span>
 <span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">6</b> 최종본 납품</span>
 </div></div>
-<div class="b paper" style="grid-column:span 6"><h4>수정 요청은 되는 방법부터 찾습니다.</h4><p>어렵다 싶은 요청도 먼저 안 된다고 하지 않고, 가능한 방법을 찾아 최대한 맞췄습니다.</p></div>
-<div class="b" style="grid-column:span 6"><h4>마감은 지킵니다.</h4><p>일정이 촉박할 때는 야근과 주말 출근을 해서라도 약속한 날짜에 최종본을 냈습니다.</p></div>
+<div class="b paper" style="grid-column:span 6"><h4>안 된다는 말보다 되는 방법을 먼저 찾습니다.</h4><p>어렵겠다 싶은 요청도 일단 해 봅니다. 그대로는 안 되면 비슷하게라도 되는 방법을 찾아서 가져갑니다.</p></div>
+<div class="b" style="grid-column:span 6"><h4>마감을 넘긴 적이 없습니다.</h4><p>일정이 빠듯하면 야근이든 주말이든 해서 약속한 날에 냈습니다.</p></div>
 </div>
 </div>
 
@@ -1650,7 +1664,7 @@ shoot .............. done
 <div style="font-size:15px;color:#93A49A">펫프렌즈 파트너사 제품 광고</div>
 <h3 class="disp" style="margin:6px 0 0;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2">촬영 없이 만드는 광고 GIF</h3>
 <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="월 20~30건">월 <span class="cu" style="--to:20"></span>~<span class="cu" style="--to:30"></span>건</div><div style="font-size:14px;color:#93A49A;margin-top:4px">꾸준히 만드는 수량</div></div>
+<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="월 20~30건">월 <span class="cu" style="--to:20"></span>~<span class="cu" style="--to:30"></span>건</div><div style="font-size:14px;color:#93A49A;margin-top:4px">지금까지 누적 200건 이상</div></div>
 <div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="건당 20~30만 원">건당 <span class="cu" style="--to:20"></span>~<span class="cu" style="--to:30"></span>만 원</div><div style="font-size:14px;color:#93A49A;margin-top:4px">들지 않게 된 촬영비와 동물 모델 섭외비</div></div>
 <div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap">매달 수백만 원</div><div style="font-size:14px;color:#93A49A;margin-top:4px">합치면 줄어드는 제작비 (AI 툴 구독료 별도)</div></div>
 </div>
@@ -1687,63 +1701,60 @@ shoot .............. done
 </div>
 </div>
 
+<!-- 툴 -->
+<div id="tools" style="max-width:1200px;margin:0 auto;padding:104px 24px 0;box-sizing:border-box">
+<div class="sh"><h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>사용 툴</span></h2></div>
+<div class="bento">
+<div class="b tools" style="grid-column:span 12"><div class="k">주력, 매일 쓰는 조합</div><div class="tps"><span class="tp main">Higgsfield</span><span class="tp main">Claude</span><span class="tp main">ChatGPT</span><span class="tp main">Premiere Pro</span><span class="tp main">After Effects</span></div><p style="margin-top:16px;max-width:46em">이미지와 영상은 거의 Higgsfield 안에서 뽑습니다. 기획과 프롬프트는 Claude와 ChatGPT로 짜고, 마무리는 Premiere와 After Effects로 합니다.</p></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">영상 생성 모델</div><div class="tps"><span class="tp">Seedance</span><span class="tp">Kling</span><span class="tp">MAGI-2</span><span class="tp">Veo 3</span><span class="tp">Sora</span></div></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">이미지 생성 모델</div><div class="tps"><span class="tp">Nano Banana</span><span class="tp">Midjourney</span><span class="tp">Seedream</span><span class="tp">GPT Image</span><span class="tp">Stable Diffusion</span></div></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">인물, 제품 일관성</div><div class="tps"><span class="tp">캐릭터 시트</span><span class="tp">배경 시트</span><span class="tp">실물 제품 합성</span><span class="tp">라벨 보정</span></div></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">음성</div><div class="tps"><span class="tp">ElevenLabs</span><span class="tp">Typecast</span></div></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">워크플로, 기획</div><div class="tps"><span class="tp">ComfyUI</span><span class="tp">Gemini</span><span class="tp">PowerPoint</span></div></div>
+<div class="b tools" style="grid-column:span 4"><div class="k">그래픽, 촬영</div><div class="tps"><span class="tp">Photoshop</span><span class="tp">Illustrator</span><span class="tp">카메라, 조명</span><span class="tp">드론 4종</span></div></div>
+</div>
+</div>
+
 <!-- 실사 촬영 -->
 <div id="live" style="padding-top:104px">
 <div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
 <div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/live &nbsp; [ok] 9 films + 11+ credits</div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>실사 촬영</span></h2>
-<div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">기획 구성에 참여하고, 촬영과 편집은 전부 직접 했습니다.</p></div>
+<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05"><span>실사 촬영</span></h2>
+<div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">AI를 쓰기 전부터 해 온 일입니다. 촬영과 편집은 전부 직접 했습니다.</p></div>
 </div>
 </div>
-<div class="reel">
-<a class="tile feat" href="https://drive.google.com/file/d/1CxNlfPfwcwh6TIhUMY15W-mOzHqvsHb-/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/e22d98925611.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 비르 「그게 내 선택이야」"><span class="lab">미니쉬</span><img src="assets/0538324ac0f7.jpg" alt="왕좌에 앉은 남성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 비르 「그게 내 선택이야」</span><span class="m">촬영과 편집 100%, 기획 참여</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1hMVS-zRouBLv0yz2TD8sLFuT5uVXu0_X/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/f6da19c90ced.mp4" data-va="1.7778" data-vt="애프터 미니쉬 김태린"><span class="lab">미니쉬</span><img src="assets/03f4d18bd2cd.jpg" alt="초록 잎 사이에서 열매를 먹는 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 김태린</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1sY49arpqWMBRcpgillt5auIiZhgjOb7T/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/127de0170970.mp4" data-va="1.7778" data-vt="애프터 미니쉬 다샤"><span class="lab">미니쉬</span><img src="assets/9201e93b7062.jpg" alt="흰 배경에서 웃으며 머리를 넘기는 여성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 다샤</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1q1zYCQWCD8PN6NR7hdeinpPaZLZQMkeR/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/66adc7e32689.mp4" data-va="1.7778" data-vt="애프터 미니쉬 박소영"><span class="lab">미니쉬</span><img src="assets/331ee57e2545.jpg" alt="주황색 재킷을 입고 옥상에 선 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 박소영</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1P3TOMxASAksZu7Nce1Ymgwfx8zOleQQB/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/d91310b37710.mp4" data-va="1.7778" data-vt="비포 미니쉬 비르"><span class="lab">미니쉬</span><img src="assets/23f5137cc9e6.jpg" alt="흑백 화면에 BEFORE MINISH 타이틀이 올라간 남성 모델 장면" loading="lazy"><span class="cap"><span class="t">비포 미니쉬, 비르</span><span class="m">촬영과 편집 100%</span></span></a>
+<div class="reel n3">
+<a class="tile" href="https://drive.google.com/file/d/1CxNlfPfwcwh6TIhUMY15W-mOzHqvsHb-/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/e22d98925611.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 비르 「그게 내 선택이야」"><span class="lab">미니쉬</span><img src="assets/0538324ac0f7.jpg" alt="왕좌에 앉은 남성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 비르 「그게 내 선택이야」</span><span class="m">촬영과 편집 100%, 기획 참여</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1SbJRV10oXk9xdz-4vpZ06ZhIhm6iHl-C/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/5b4e86fc5de0.mp4" data-va="1.6162" data-vt="강남대로 옥외 전광판 광고"><span class="lab">미니쉬</span><img src="assets/af5e41dfb52b.jpg" alt="수많은 셀럽이 선택한 치아 솔루션 문구와 웃는 여성 모델이 나오는 광고 장면" loading="lazy"><span class="cap"><span class="t">강남대로 옥외 전광판 광고</span><span class="m">15초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/18E6WQFb6kvtYDucJ3E7_MRE045sQNERQ/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/fca480b24ff5.mp4" data-va="1.7778" data-vt="MAKE SMILE 캠페인"><span class="lab">미니쉬</span><img src="assets/02c2e5397b85.jpg" alt="동상 앞에 모여 단체 사진을 찍는 사람들과 MAKE SMILE 문구가 나오는 장면" loading="lazy"><span class="cap"><span class="t">MAKE SMILE 캠페인</span><span class="m">촬영과 편집 100%</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1imNdT06mvyFXbM4B9kAkXnFwOeipkqqN/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/156209c27793.mp4" data-va="1.7778" data-vt="오늘부터 해빗PD 2편"><span class="lab">휴비즈</span><img src="assets/038287c236a5.jpg" alt="숲길에서 웃으며 이야기하는 남성이 나오는 해빗 영상 장면" loading="lazy"><span class="cap"><span class="t">오늘부터 해빗PD 2편</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile fit" href="https://drive.google.com/file/d/1tmS9e2F_utwzjXPb2b7vHBzO-bohPi5S/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/0e1c7b8b0639.mp4" data-va="0.5625" data-vt="해빗 릴스 홍보"><span class="lab">휴비즈</span><img src="assets/fe78184eab63.jpg" alt="실내에서 카메라를 보며 말하는 남성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span class="t">해빗 릴스 홍보</span><span class="m">세로 39초</span></span></a>
 </div>
+<p class="more">이 밖에 미니쉬에서 <a href="https://drive.google.com/file/d/1hMVS-zRouBLv0yz2TD8sLFuT5uVXu0_X/view" target="_blank" rel="noopener">애프터 미니쉬 김태린</a>, <a href="https://drive.google.com/file/d/1sY49arpqWMBRcpgillt5auIiZhgjOb7T/view" target="_blank" rel="noopener">다샤</a>, <a href="https://drive.google.com/file/d/1q1zYCQWCD8PN6NR7hdeinpPaZLZQMkeR/view" target="_blank" rel="noopener">박소영</a>, <a href="https://drive.google.com/file/d/1P3TOMxASAksZu7Nce1Ymgwfx8zOleQQB/view" target="_blank" rel="noopener">비포 미니쉬</a>, <a href="https://drive.google.com/file/d/18E6WQFb6kvtYDucJ3E7_MRE045sQNERQ/view" target="_blank" rel="noopener">MAKE SMILE 캠페인</a>을, 휴비즈에서 <a href="https://drive.google.com/file/d/1tmS9e2F_utwzjXPb2b7vHBzO-bohPi5S/view" target="_blank" rel="noopener">해빗 릴스 홍보</a>를 찍고 편집했습니다.</p>
 
 <!-- 휴비즈 참여작 -->
 <div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
 <h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">공공기관 유튜브 참여작</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">광고대행사 휴비즈에서 팀으로 만든 영상 중 일부입니다. 맡은 역할은 영상마다 적었습니다.</p>
+<p style="margin:0;color:#93A49A;font-size:15px">광고대행사 휴비즈에서 팀으로 만든 영상입니다. 조회수가 높은 4편만 올렸습니다.</p>
 </div>
 <div class="rv" style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
 <div class="cred">
 <div style="display:flex;flex-wrap:wrap;gap:16px 40px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="11편 이상"><span class="cu" style="--to:11"></span>편+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">참여한 영상, 아래는 그중 11편</div></div>
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="370만 이상"><span class="cu" style="--to:370"></span>만+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">아래 11편을 합친 조회수, 2026년 12월 유튜브 기준</div></div>
+<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="11편 이상"><span class="cu" style="--to:11"></span>편+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">촬영, 가편집으로 참여한 영상</div></div>
+<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="370만 이상"><span class="cu" style="--to:370"></span>만+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">그중 11편을 합친 조회수, 2026년 12월 유튜브 기준</div></div>
 </div>
 <div class="cgs">
 <div class="cg">
 <div class="ch"><span>한국주택금융공사</span><span class="chv">조회수</span></div>
 <a class="crow" href="https://www.youtube.com/watch?v=U5D97l8-GOs" target="_blank" rel="noopener" aria-label="HF×꼰대희, 꼰대희의 노후를 위한 사위의 꿀팁, 촬영, 조회수 131만, 유튜브에서 보기"><img class="cth" src="assets/09189fd56048.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×꼰대희, 꼰대희의 노후를 위한 사위의 꿀팁</span><span class="cr">촬영</span></span><span class="cv">131만</span></a>
 <a class="crow" href="https://www.youtube.com/watch?v=xuUGQ5Mk4Ag" target="_blank" rel="noopener" aria-label="HF×저고위, 출산·육아지원 정책부터 주택금융혜택까지, 촬영, 조회수 49만, 유튜브에서 보기"><img class="cth" src="assets/0eb7b62689eb.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×저고위, 출산·육아지원 정책부터 주택금융혜택까지</span><span class="cr">촬영</span></span><span class="cv">49만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=uGmWRmVWrvM" target="_blank" rel="noopener" aria-label="HF×유부남, 집 구할 때 꼭 필요한 OO템, 촬영, 조회수 25만, 유튜브에서 보기"><img class="cth" src="assets/2db10a2266f4.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×유부남, 집 구할 때 꼭 필요한 OO템</span><span class="cr">촬영</span></span><span class="cv">25만</span></a>
 </div>
 <div class="cg">
 <div class="ch"><span>한국전력공사</span><span class="chv">조회수</span></div>
 <a class="crow" href="https://www.youtube.com/watch?v=OBz8bMlqay0" target="_blank" rel="noopener" aria-label="한전에도 봄이 올까요, 오디오 감독, 조회수 54만, 유튜브에서 보기"><img class="cth" src="assets/36a38008d97c.webp" alt="" loading="lazy"><span class="cx"><span class="ct">한전에도 봄이 올까요</span><span class="cr">오디오 감독</span></span><span class="cv">54만</span></a>
 <a class="crow" href="https://www.youtube.com/watch?v=b5Oa1T0pNho" target="_blank" rel="noopener" aria-label="가입했음?, 촬영, 조회수 42만, 유튜브에서 보기"><img class="cth" src="assets/145b55050445.webp" alt="" loading="lazy"><span class="cx"><span class="ct">가입했음?</span><span class="cr">촬영</span></span><span class="cv">42만</span></a>
 </div>
-<div class="cg">
-<div class="ch"><span>한국자산관리공사 캠코</span><span class="chv">조회수</span></div>
-<a class="crow" href="https://www.youtube.com/watch?v=8cnQIpOCccQ" target="_blank" rel="noopener" aria-label="양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기, 촬영, 조회수 23만, 유튜브에서 보기"><img class="cth" src="assets/ed01f2de359c.webp" alt="" loading="lazy"><span class="cx"><span class="ct">양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기</span><span class="cr">촬영</span></span><span class="cv">23만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=uC_m61veuVg" target="_blank" rel="noopener" aria-label="캠코 신입사원들의 연수 현장 속으로, 촬영, 조회수 11만, 유튜브에서 보기"><img class="cth" src="assets/1704a729a76a.webp" alt="" loading="lazy"><span class="cx"><span class="ct">캠코 신입사원들의 연수 현장 속으로</span><span class="cr">촬영</span></span><span class="cv">11만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=FTnUDlMkob0" target="_blank" rel="noopener" aria-label="워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까, 촬영, 조회수 8.6만, 유튜브에서 보기"><img class="cth" src="assets/6bb0aa2dfeb8.webp" alt="" loading="lazy"><span class="cx"><span class="ct">워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까</span><span class="cr">촬영</span></span><span class="cv">8.6만</span></a>
 </div>
-<div class="cg">
-<div class="ch"><span>원자력안전위원회</span><span class="chv">조회수</span></div>
-<a class="crow" href="https://www.youtube.com/watch?v=PG6BPEru1sA" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 1화, 촬영, 가편집, 조회수 5.6만, 유튜브에서 보기"><img class="cth" src="assets/442c40a6b634.webp" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 1화</span><span class="cr">촬영, 가편집</span></span><span class="cv">5.6만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=eqPzIGhUg1g" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 2화, 촬영, 가편집, 조회수 9.9만, 유튜브에서 보기"><img class="cth" src="assets/15aa87bd0076.webp" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 2화</span><span class="cr">촬영, 가편집</span></span><span class="cv">9.9만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=TH1SPfEtuvo" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 3화, 촬영, 가편집, 조회수 7.5만, 유튜브에서 보기"><img class="cth" src="assets/bfb9c1febd62.webp" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 3화</span><span class="cr">촬영, 가편집</span></span><span class="cv">7.5만</span></a>
-</div>
-</div>
+<p style="margin:22px 0 0;color:#93A49A;font-size:14px">나머지 7편은 한국주택금융공사 1편, 캠코 3편, 원자력안전위원회 3편입니다.</p>
 </div>
 </div>
 </div>
@@ -1753,7 +1764,7 @@ shoot .............. done
 <div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
 <div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/post &nbsp; [ok] 5 films</div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>후반 작업</span></h2>
+<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05"><span>후반 작업</span></h2>
 <div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">AI 없이 기획부터 그림, 모션, 편집까지 혼자 만든 작업입니다.</p></div>
 </div>
 </div>
@@ -1763,19 +1774,6 @@ shoot .............. done
 <a class="tile" href="https://drive.google.com/file/d/1HwEx6pN7ORWcbwM2vIM-1yzF0A8xzmXs/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/2b1ad6020ffe.mp4" data-va="1.7778" data-vt="마이버킷리스트 광고"><span class="lab">모션그래픽</span><img src="assets/d2d5752572b5.jpg" alt="여행 혜택을 비교하는 마이버킷리스트 광고 화면" loading="lazy"><span class="cap"><span class="t">마이버킷리스트 광고</span><span class="m">Photoshop, After Effects</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1EeiwkL-eCUfGI9Vxm4vzTB5Y4uMcrHIP/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/a206b6e30460.mp4" data-va="1.7778" data-vt="미니쉬 유튜브 인트로"><span class="lab">인트로</span><img src="assets/a0d4735f05f2.jpg" alt="WORK 글자 위로 손을 든 인물 일러스트가 나오는 인트로 화면" loading="lazy"><span class="cap"><span class="t">미니쉬 유튜브 인트로</span><span class="m">일러스트, 모션 10초</span></span></a>
 <a class="tile fit" href="https://drive.google.com/file/d/1AirtHtgtR8rOkuyl1Tfwx66Qlws21sN7/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/a3177cb4ae06.mp4" data-va="0.5625" data-vt="벌어진 치아엔 미니쉬"><span class="lab">숏폼</span><img src="assets/6e5f4148e25d.jpg" alt="미니쉬 글자 배경 앞에서 미소 짓는 여성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span class="t">벌어진 치아엔 미니쉬</span><span class="m">세로 15초, 타이포</span></span></a>
-</div>
-</div>
-
-<!-- 툴 -->
-<div id="tools" style="max-width:1200px;margin:0 auto;padding:104px 24px 0;box-sizing:border-box">
-<div class="sh"><h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>쓰는 도구</span></h2></div>
-<div class="bento">
-<div class="b tools" style="grid-column:span 4"><div class="k">영상 생성</div><div class="tps"><span class="tp">Higgsfield</span><span class="tp">MAGI-2</span><span class="tp">Seedance</span><span class="tp">Kling</span><span class="tp">Veo 3</span><span class="tp">Sora</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">이미지 생성</div><div class="tps"><span class="tp">Higgsfield</span><span class="tp">Midjourney</span><span class="tp">Nano Banana</span><span class="tp">Seedream</span><span class="tp">GPT Image</span><span class="tp">Stable Diffusion</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">기획, 워크플로</div><div class="tps"><span class="tp">Claude</span><span class="tp">ChatGPT</span><span class="tp">Gemini</span><span class="tp">ComfyUI</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">음성</div><div class="tps"><span class="tp">ElevenLabs</span><span class="tp">Typecast</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">편집, 그래픽</div><div class="tps"><span class="tp">Premiere Pro</span><span class="tp">After Effects</span><span class="tp">Photoshop</span><span class="tp">Illustrator</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">기획 문서</div><div class="tps"><span class="tp">PowerPoint</span></div></div>
 </div>
 </div>
 
