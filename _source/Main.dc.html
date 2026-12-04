@@ -323,6 +323,18 @@ a.crow .cv::before{content:'조회수 ';font-weight:500;color:#8A938D}
 .ch .chv{display:none}
 }
 @media (prefers-reduced-motion:reduce){a.crow .cth{transition:none}a.crow:hover .cth{transform:none}}
+.ch.sm{margin-top:36px;font-size:1rem}
+.cgs.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:0}
+@media (max-width:900px){.cgs.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cgs.sm{grid-template-columns:minmax(0,1fr)}}
+.cgs.sm a.crow{grid-template-columns:96px minmax(0,1fr);align-items:start;gap:3px 12px;padding:10px 0}
+.cgs.sm a.crow .cth{grid-row:1/3;border-radius:8px}
+.cgs.sm a.crow .cx,.cgs.sm a.crow .cv{grid-column:2}
+.cgs.sm a.crow .cx{gap:2px}
+.cgs.sm a.crow .ct{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cgs.sm a.crow .cr{font-size:12px}
+.cgs.sm a.crow .cv{font-size:12px;text-align:left;min-width:0}
+.cgs.sm a.crow .cv::before{content:'조회수 ';font-weight:500;color:#8A938D}
 /* 영상 플레이어 */
 .lb{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:14px;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;overscroll-behavior:contain}
 .lb[data-open]{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
@@ -1711,7 +1723,7 @@ shoot .............. done
 <!-- 실사 촬영 -->
 <div id="live" style="padding-top:104px">
 <div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
-<div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/live &nbsp; [ok] 9 films + 11+ credits</div>
+<div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/live &nbsp; [ok] 9 films + 20+ credits</div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
 <h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05"><span>실사 촬영</span></h2>
 <div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">AI 도입 이전부터 해 온 실사 영상 작업입니다. 촬영과 편집을 모두 직접 담당했습니다.</p></div>
@@ -1738,13 +1750,12 @@ shoot .............. done
 <!-- 휴비즈 참여작 -->
 <div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
 <h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">공공기관 유튜브 참여작</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">광고대행사 휴비즈 재직 중 팀으로 제작한 영상입니다. 조회수가 높은 4편을 소개합니다.</p>
+<p style="margin:0;color:#93A49A;font-size:15px">광고대행사 휴비즈 재직 중 팀으로 제작한 영상입니다. 참여작 20여 편 중 일부를 소개합니다.</p>
 </div>
 <div class="rv" style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
 <div class="cred">
 <div style="display:flex;flex-wrap:wrap;gap:16px 40px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="11편 이상"><span class="cu" style="--to:11"></span>편+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">촬영, 가편집으로 참여한 영상</div></div>
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="370만 이상"><span class="cu" style="--to:370"></span>만+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">그중 11편을 합친 조회수, 2026년 12월 유튜브 기준</div></div>
+<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="20편 이상"><span class="cu" style="--to:20"></span>편+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">촬영, 가편집으로 참여한 영상</div></div>
 </div>
 <div class="cgs">
 <div class="cg">
@@ -1758,7 +1769,15 @@ shoot .............. done
 <a class="crow" href="https://www.youtube.com/watch?v=b5Oa1T0pNho" target="_blank" rel="noopener" aria-label="가입했음?, 촬영, 조회수 42만, 유튜브에서 보기"><img class="cth" src="/_blob/145b55050445dfb3332c1b2aa37fb7ad" alt="" loading="lazy"><span class="cx"><span class="ct">가입했음?</span><span class="cr">촬영</span></span><span class="cv">42만</span></a>
 </div>
 </div>
-<p style="margin:22px 0 0;color:#93A49A;font-size:14px">나머지 7편은 한국주택금융공사 1편, 캠코 3편, 원자력안전위원회 3편입니다.</p>
+<div class="ch sm"><span>그 밖의 참여작</span></div>
+<div class="cgs sm">
+<a class="crow" href="https://www.youtube.com/watch?v=uGmWRmVWrvM" target="_blank" rel="noopener" aria-label="HF×유부남, 집 구할 때 꼭 필요한 OO템, 촬영, 조회수 25만, 유튜브에서 보기"><img class="cth" src="/_blob/2db10a2266f4ff74144bef2ffa98f7a1" alt="" loading="lazy"><span class="cx"><span class="ct">HF×유부남, 집 구할 때 꼭 필요한 OO템</span><span class="cr">한국주택금융공사, 촬영</span></span><span class="cv">25만</span></a>
+<a class="crow" href="https://www.youtube.com/watch?v=8cnQIpOCccQ" target="_blank" rel="noopener" aria-label="양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기, 촬영, 조회수 23만, 유튜브에서 보기"><img class="cth" src="/_blob/ed01f2de359c1b01e79f6e7cafdc3381" alt="" loading="lazy"><span class="cx"><span class="ct">양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기</span><span class="cr">캠코, 촬영</span></span><span class="cv">23만</span></a>
+<a class="crow" href="https://www.youtube.com/watch?v=uC_m61veuVg" target="_blank" rel="noopener" aria-label="캠코 신입사원들의 연수 현장 속으로, 촬영, 조회수 11만, 유튜브에서 보기"><img class="cth" src="/_blob/1704a729a76aaa30ed75e2674711693f" alt="" loading="lazy"><span class="cx"><span class="ct">캠코 신입사원들의 연수 현장 속으로</span><span class="cr">캠코, 촬영</span></span><span class="cv">11만</span></a>
+<a class="crow" href="https://www.youtube.com/watch?v=eqPzIGhUg1g" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 2화, 촬영, 가편집, 조회수 9.9만, 유튜브에서 보기"><img class="cth" src="/_blob/15aa87bd0076da527c6281c6528506e2" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 2화</span><span class="cr">원자력안전위원회, 촬영, 가편집</span></span><span class="cv">9.9만</span></a>
+<a class="crow" href="https://www.youtube.com/watch?v=FTnUDlMkob0" target="_blank" rel="noopener" aria-label="워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까, 촬영, 조회수 8.6만, 유튜브에서 보기"><img class="cth" src="/_blob/6bb0aa2dfeb82bb96caa501ca22323e8" alt="" loading="lazy"><span class="cx"><span class="ct">워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까</span><span class="cr">캠코, 촬영</span></span><span class="cv">8.6만</span></a>
+<a class="crow" href="https://www.youtube.com/watch?v=TH1SPfEtuvo" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 3화, 촬영, 가편집, 조회수 7.5만, 유튜브에서 보기"><img class="cth" src="/_blob/bfb9c1febd628b7a809dd4dc24961aea" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 3화</span><span class="cr">원자력안전위원회, 촬영, 가편집</span></span><span class="cv">7.5만</span></a>
+</div>
 </div>
 </div>
 </div>
