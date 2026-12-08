@@ -293,6 +293,9 @@ button.mailbtn{border:0;cursor:pointer;font-family:inherit}
 .car .track>a.tile{flex:0 0 calc((100% - 50px)/6);scroll-snap-align:start}
 @media (max-width:900px){.car .track>a.tile{flex-basis:calc((100% - 20px)/3.3)}}
 @media (max-width:520px){.car .track>a.tile{flex-basis:calc((100% - 10px)/2.2)}}
+.car .track>a.tile.w45{flex-basis:calc((100% - 50px)/6*1.4044)}
+@media (max-width:900px){.car .track>a.tile.w45{flex-basis:calc((100% - 20px)/3.3*1.4044)}}
+@media (max-width:520px){.car .track>a.tile.w45{flex-basis:calc((100% - 10px)/2.2*1.4044)}}
 .car.wide .track>a.tile{flex-basis:calc((100% - 30px)/3.4)}
 @media (max-width:900px){.car.wide .track>a.tile{flex-basis:calc((100% - 10px)/2.2)}}
 @media (max-width:520px){.car.wide .track>a.tile{flex-basis:calc((100% - 10px)/1.25)}}
@@ -1661,6 +1664,8 @@ shoot .............. done
 <div class="car" style="margin-top:24px">
 <button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="track">
+<a class="tile w45" href="assets/12abaa6c14a5.mp4" target="_blank" rel="noopener" style="aspect-ratio:720/910" data-v="assets/12abaa6c14a5.mp4" data-va="0.7912" data-vt="스펜서 유리 수반"><img src="assets/21968312e34b.jpg" alt="회색 고양이가 유리 수반에서 물을 마시는 광고 장면" loading="lazy"><span class="cap"><span class="t">스펜서 유리 수반</span><span class="m">특가 광고 21초</span></span></a>
+<a class="tile w45" href="assets/faacbc0d9132.mp4" target="_blank" rel="noopener" style="aspect-ratio:720/910" data-v="assets/faacbc0d9132.mp4" data-va="0.7912" data-vt="빙글뱅글 숨숨터널"><img src="assets/0ed0ad9dde21.jpg" alt="흰 고양이가 파란 펠트 터널 안에 앉아 있는 광고 장면" loading="lazy"><span class="cap"><span class="t">빙글뱅글 숨숨터널</span><span class="m">특가 광고 20초</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1tcjw4UUEGl84hACAs9w3-zR6-X7OxAMz/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/f26d427fdb8b.mp4" data-va="0.5625" data-vt="바이탈쉴드 그래픽 B안"><img src="assets/875cb7443b13.jpg" alt="고양이를 안고 웃는 여성이 나오는 3D 그래픽 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 그래픽 B안</span><span class="m">숏폼 42초</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1kxn-vyYcNWSnk_kBxDz7GHTji7G2qoN5/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/cb374365e571.mp4" data-va="0.5625" data-vt="바이탈쉴드 동창회"><img src="assets/bab832058019.jpg" alt="노인 고양이들이 카페 테이블에 둘러앉은 일러스트 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 동창회</span><span class="m">숏폼 40초</span></span></a>
 <a class="tile" href="https://drive.google.com/file/d/1P88-wh4iywW6f-E95wcxJA0GjeoGHFqb/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/960eac64b57a.mp4" data-va="0.5625" data-vt="체크 숨숨터널"><img src="assets/5b87103821e4.jpg" alt="턱시도를 입은 고양이가 연단에서 발표하는 장면" loading="lazy"><span class="cap"><span class="t">체크 숨숨터널</span><span class="m">17초</span></span></a>
@@ -1925,7 +1930,7 @@ if (!title || title === '영상 보기') title = a.getAttribute('data-vt') || ''
 var tEl = lb.querySelector('.lbt');
 if (tEl) tEl.setAttribute('data-t', title);
 var o = lb.querySelector('.lbo');
-if (o) o.setAttribute('href', a.getAttribute('href') || '#');
+if (o) { var oh = a.getAttribute('href') || '#'; o.setAttribute('href', oh); o.style.display = /^https?:/.test(oh) ? '' : 'none'; }
 lb.removeAttribute('data-err');
 vid.style.setProperty('--ar', a.getAttribute('data-va') || '1.7778');
 vid.loop = a.hasAttribute('data-vl');
