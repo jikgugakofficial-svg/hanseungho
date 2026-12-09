@@ -10,7 +10,7 @@
 <helmet>
 <style>
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(/_blob/28fab6fe2ed660328f85eb234af2c7d9) format('woff2')}
-@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(/_blob/6f2f529d17a26eb5af8c915ff514b197) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(/_blob/dccd2b5c1db33e39b7e3f3f63612fd5b) format('woff2')}
 @font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(/_blob/3667d825300137422d5cbcf6410710c1) format('woff2')}
 :root{--ground:#000000;--ink:#EAF2EC;--meta:#93A49A;--dim:#5E6862;--line:#1F2421;--green:#22E584;--yellow:#FFD43B;--bar-h:46px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1480px,86vw);--g:calc(var(--w)*.032);--g2:calc(var(--w)*.016);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;background:#000000}
@@ -263,6 +263,11 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .orbit3d .tl.alt::before{background:var(--ink)}
 .orbit3d .ax{position:absolute;left:0;top:0;font:400 12px/1 var(--mono);color:var(--gt);pointer-events:none}
 @media (max-width:1000px){.toolwrap{grid-template-columns:minmax(0,1fr)}.orbit3d{max-width:420px}.orbit3d .tl{font-size:12px}}
+/* when icons are present, show icons only */
+.orbit3d .tl:has(img){padding:0;background:none}
+.orbit3d .tl:has(img) .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.world .orbit3d .tl img{width:52px;height:52px;margin:0;border-radius:12px}
+@media (max-width:1000px){.world .orbit3d .tl img{width:36px;height:36px;border-radius:9px}}
 
 /* lists: hovering one dims the rest, the row gets a green arrow */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -1662,17 +1667,16 @@ shoot .............. done
 <article><p class="k">program, made with claude</p><h4>GIF, WEBP 일괄 변환</h4><dl><div><dt>input</dt><dd>제한 용량과 크기를 정하고 파일을 한 번에 업로드</dd></div><div><dt>process</dt><dd>정한 용량과 크기에 맞춰 자동 변환</dd></div><div><dt>output</dt><dd>GIF와 WEBP 파일 동시 출력</dd></div></dl></article>
 </div>
 
-<header class="sh" id="tools" data-path="~/tools"><p class="cmd"><span class="pr">&gt;</span> cd ~/tools <span class="ok">[ok]</span> 7 stacks</p><h2><span class="big" data-dec="Tools" aria-hidden="true">Tools</span><span class="kr">사용 툴</span></h2><p class="meta">이미지와 영상 생성은 주로 Higgsfield에서, 기획과 프롬프트는 Claude와 ChatGPT로, 편집과 마무리는 Premiere Pro와 After Effects로 합니다.</p></header>
+<header class="sh" id="tools" data-path="~/tools"><p class="cmd"><span class="pr">&gt;</span> cd ~/tools <span class="ok">[ok]</span> 11 daily tools</p><h2><span class="big" data-dec="Tools" aria-hidden="true">Tools</span><span class="kr">사용 툴</span></h2><p class="meta">툴마다 맡기는 일을 나눠, 작업 목적에 맞게 조합해서 씁니다.</p></header>
 <div class="toolwrap rv">
-<div class="orbit3d" ref="{{ setOrbit }}" role="img" aria-label="주로 쓰는 툴 11개: Higgsfield, Midjourney, Claude, ChatGPT, Gemini, ElevenLabs, ComfyUI, Premiere Pro, After Effects, Photoshop, Illustrator"><canvas aria-hidden="true"></canvas><span class="tl" data-ring="0">Higgsfield</span><span class="tl" data-ring="0">Midjourney</span><span class="tl" data-ring="0">Claude</span><span class="tl" data-ring="0">ChatGPT</span><span class="tl" data-ring="1">Gemini</span><span class="tl" data-ring="1">ElevenLabs</span><span class="tl" data-ring="1">ComfyUI</span><span class="tl alt" data-ring="2">Premiere Pro</span><span class="tl alt" data-ring="2">After Effects</span><span class="tl alt" data-ring="2">Photoshop</span><span class="tl alt" data-ring="2">Illustrator</span></div>
+<div class="orbit3d" ref="{{ setOrbit }}" role="img" aria-label="주로 쓰는 툴 11개: Higgsfield, Midjourney, Claude, ChatGPT, Gemini, ElevenLabs, ComfyUI, Premiere Pro, After Effects, Photoshop, Illustrator"><canvas aria-hidden="true"></canvas><span class="tl" data-ring="0"><span class="nm">Higgsfield</span></span><span class="tl" data-ring="0"><span class="nm">Midjourney</span></span><span class="tl" data-ring="0"><span class="nm">Claude</span></span><span class="tl" data-ring="0"><span class="nm">ChatGPT</span></span><span class="tl" data-ring="1"><span class="nm">Gemini</span></span><span class="tl" data-ring="1"><span class="nm">ElevenLabs</span></span><span class="tl" data-ring="1"><span class="nm">ComfyUI</span></span><span class="tl alt" data-ring="2"><span class="nm">Premiere Pro</span></span><span class="tl alt" data-ring="2"><span class="nm">After Effects</span></span><span class="tl alt" data-ring="2"><span class="nm">Photoshop</span></span><span class="tl alt" data-ring="2"><span class="nm">Illustrator</span></span></div>
 <ul class="rows tools">
-<li><div><span class="n">main</span><span class="t">Higgsfield, Claude, ChatGPT, Premiere Pro, After Effects</span></div></li>
-<li><div><span class="n">video</span><span class="t">Higgsfield, Seedance, Kling, MAGI-2, Veo 3, Sora</span></div></li>
-<li><div><span class="n">image</span><span class="t">Higgsfield, Nano Banana, Midjourney, Seedream, GPT Image, Stable Diffusion</span></div></li>
-<li><div><span class="n">consistency</span><span class="t">캐릭터 시트, 배경 시트, 실물 제품 합성, 라벨 보정</span></div></li>
-<li><div><span class="n">voice</span><span class="t">ElevenLabs, Typecast</span></div></li>
-<li><div><span class="n">planning</span><span class="t">Claude, ChatGPT, Gemini, ComfyUI, PowerPoint</span></div></li>
-<li><div><span class="n">edit, shoot</span><span class="t">Premiere Pro, After Effects, Photoshop, Illustrator, 카메라와 조명, 드론 4종</span></div></li>
+<li><div><span class="n">generative ai</span><span class="t">이미지와 영상 생성형 AI를 전반적으로 다룰 수 있습니다.</span><span class="d">Higgsfield를 중심으로 Seedance, Kling, MAGI-2, Veo 3, Sora, Nano Banana, Midjourney, Seedream, GPT Image, Stable Diffusion 중 장면과 목적에 맞는 모델을 골라 씁니다.</span></div></li>
+<li><div><span class="n">adobe</span><span class="t">영상 제작의 기본이 되는 Adobe 프로그램은 모두 다룹니다.</span><span class="d">Premiere Pro로 편집과 색보정, After Effects로 모션과 합성, Photoshop과 Illustrator로 소스 보정과 그래픽을 만들어 AI 결과물을 완성본으로 마무리합니다.</span></div></li>
+<li><div><span class="n">llm + workflow</span><span class="t">LLM으로 AI와 툴을 연동해 전략적이고 효율적으로 작업합니다.</span><span class="d">Claude, ChatGPT, Gemini로 기획과 프롬프트를 설계하고, ComfyUI 워크플로와 Claude로 직접 만든 자동화 프로그램으로 반복 작업을 줄입니다.</span></div></li>
+<li><div><span class="n">voice</span><span class="t">내레이션과 캐릭터 음성까지 AI로 만듭니다.</span><span class="d">ElevenLabs와 Typecast로 음성 시트를 만들고 영상에 맞춰 편집합니다.</span></div></li>
+<li><div><span class="n">consistency</span><span class="t">인물과 제품을 영상 끝까지 같게 유지합니다.</span><span class="d">캐릭터 시트, 배경 시트, 실물 제품 합성, 라벨 보정을 씁니다.</span></div></li>
+<li><div><span class="n">shoot</span><span class="t">실사 촬영도 직접 합니다.</span><span class="d">카메라와 조명 운용, 드론 촬영(드론 조종 4종 자격)까지 가능합니다.</span></div></li>
 </ul>
 </div>
 
