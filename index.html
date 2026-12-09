@@ -2206,5 +2206,7 @@ q("[data-on-click]").forEach(function(el){var k=el.getAttribute("data-on-click")
 C.componentDidMount();
 })();
 </script>
+<style>.orbit3d .tl::before{display:none}.orbit3d .tl img{width:24px;height:24px;object-fit:contain;border-radius:6px;margin-right:4px}</style>
+<script>(function(){var f={'Higgsfield':'higgsfield.jpg','Midjourney':'midjourney.png','Claude':'claude.png','ChatGPT':'chatgpt.png','Gemini':'gemini.png','ElevenLabs':'elevenlabs.png','ComfyUI':'comfyUI.png','Premiere Pro':'premiere-pro.png','After Effects':'after-effects.png','Photoshop':'photoshop.png','Illustrator':'illustrator.png'};document.querySelectorAll('.orbit3d .tl').forEach(function(t){var k=f[t.textContent.trim()];if(!k)return;var i=new Image();i.alt='';i.src='assets/icons/'+k;i.onerror=function(){i.remove()};t.prepend(i);});})();</script>
 </body>
 </html>
