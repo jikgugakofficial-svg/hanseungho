@@ -375,7 +375,8 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .stats{gap:18px}
 .go{display:none}
 }
-@media (max-width:420px){.bar nav{gap:10px}.bar.top{font-size:12px}}
+.bar nav a{white-space:nowrap;flex:none}
+@media (max-width:420px){.bar nav{gap:8px}.bar.top{font-size:11px;padding:0 10px}}
 @media (min-width:600px) and (max-width:1000px){.track>a.tile{flex-basis:calc((100% - 3*var(--g2))/3.3)}.car.sq .track>a.tile{flex-basis:calc((100% - 4*var(--g2))/4.3)}.car.h .track>a.tile{flex-basis:calc((100% - 2*var(--g2))/2.2)}.cr{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.typed{font-size:calc((100vw - 44px)/30.6)}}
 @media (max-width:560px){.hud.hr{display:none}.snd{top:20px;right:22px;bottom:auto;min-height:32px}}
@@ -438,7 +439,7 @@ a.tile:hover .ct,a.tile:focus-visible .ct{color:var(--gt)}
 <div class="world" data-js="{{ js }}" ref="{{ setWorld }}" onClick="{{ worldClick }}">
 <header class="bar top">
 <a class="home" href="#top"><span class="nm">Han Seungho</span><span class="path">{{ path }}</span></a>
-<nav aria-label="바로가기"><a href="#about" data-nav="about">Profile</a><a href="#ai" data-nav="ai">AI Films</a><a href="#live" data-nav="live">Live Action</a><a href="#post" data-nav="post">Motion</a><a href="#public" data-nav="public">Credits</a><a href="#career" data-nav="career">Career</a><a href="#contact" data-nav="contact">Contact</a></nav>
+<nav aria-label="바로가기"><a href="#about" data-nav="about">Profile</a><a href="#ai" data-nav="ai">AI Films</a><a href="#tools" data-nav="tools">Tools</a><a href="#live" data-nav="live">Live Action</a><a href="#post" data-nav="post">Motion</a><a href="#public" data-nav="public">Credits</a><a href="#career" data-nav="career">Career</a><a href="#contact" data-nav="contact">Contact</a></nav>
 </header>
 
 <div class="top0" id="top">
