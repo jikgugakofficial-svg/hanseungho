@@ -266,7 +266,7 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .toolwrap{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:var(--g);align-items:center}
 .orbit3d{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto;cursor:grab}
 .orbit3d canvas{position:absolute;inset:0;width:100%;height:100%}
-.orbit3d .tl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 6px;background:rgba(255,255,255,.86);font:300 clamp(13px,1.35vw,18px)/1 var(--cond);text-transform:uppercase;color:var(--ink);will-change:transform,opacity;pointer-events:none}
+.orbit3d .tl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 6px;background:rgba(255,255,255,.86);font:300 clamp(13px,1.35vw,18px)/1 var(--cond);text-transform:uppercase;color:var(--ink);will-change:transform,filter;pointer-events:none}
 .orbit3d .tl::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--green)}
 .orbit3d .tl.alt::before{background:var(--ink)}
 .orbit3d .ax{position:absolute;left:0;top:0;font:400 12px/1 var(--mono);color:var(--gt);pointer-events:none}
@@ -274,8 +274,10 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 /* when icons are present, show icons only */
 .orbit3d .tl:has(img){padding:0;background:none}
 .orbit3d .tl:has(img) .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.world .orbit3d .tl img{width:52px;height:52px;margin:0;border-radius:12px}
-@media (max-width:1000px){.world .orbit3d .tl img{width:36px;height:36px;border-radius:9px}}
+.world .orbit3d .tl img{width:56px;height:56px;margin:0;border-radius:13px}
+.world .orbit3d .tl[data-ring="1"] img{width:48px;height:48px;border-radius:11px}
+.world .orbit3d .tl[data-ring="2"] img{width:42px;height:42px;border-radius:10px}
+@media (max-width:1000px){.world .orbit3d .tl img{width:38px;height:38px;border-radius:9px}.world .orbit3d .tl[data-ring="1"] img{width:33px;height:33px}.world .orbit3d .tl[data-ring="2"] img{width:29px;height:29px}}
 
 /* lists: hovering one dims the rest, the row gets a green arrow */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -1679,7 +1681,7 @@ shoot .............. done
 
 <header class="sh" id="tools" data-path="~/tools"><p class="cmd"><span class="pr">&gt;</span> cd ~/tools <span class="ok">[ok]</span> 11 daily tools</p><h2><span class="big" data-dec="Tools" aria-hidden="true">Tools</span><span class="kr">사용 툴</span></h2><p class="meta">툴마다 맡기는 일을 나눠, 작업 목적에 맞게 조합해서 씁니다.</p></header>
 <div class="toolwrap rv">
-<div class="orbit3d" data-ref="setOrbit" role="img" aria-label="주로 쓰는 툴 11개: Higgsfield, Midjourney, Claude, ChatGPT, Gemini, ElevenLabs, ComfyUI, Premiere Pro, After Effects, Photoshop, Illustrator"><canvas aria-hidden="true"></canvas><span class="tl" data-ring="0"><span class="nm">Higgsfield</span></span><span class="tl" data-ring="0"><span class="nm">Midjourney</span></span><span class="tl" data-ring="0"><span class="nm">Claude</span></span><span class="tl" data-ring="0"><span class="nm">ChatGPT</span></span><span class="tl" data-ring="1"><span class="nm">Gemini</span></span><span class="tl" data-ring="1"><span class="nm">ElevenLabs</span></span><span class="tl" data-ring="1"><span class="nm">ComfyUI</span></span><span class="tl alt" data-ring="2"><span class="nm">Premiere Pro</span></span><span class="tl alt" data-ring="2"><span class="nm">After Effects</span></span><span class="tl alt" data-ring="2"><span class="nm">Photoshop</span></span><span class="tl alt" data-ring="2"><span class="nm">Illustrator</span></span></div>
+<div class="orbit3d" data-ref="setOrbit" role="img" aria-label="주로 쓰는 툴 11개: Higgsfield, Midjourney, Claude, ChatGPT, Gemini, ElevenLabs, ComfyUI, Premiere Pro, After Effects, Photoshop, Illustrator"><canvas aria-hidden="true"></canvas><span class="tl" data-ring="0"><span class="nm">Claude</span></span><span class="tl" data-ring="0"><span class="nm">Higgsfield</span></span><span class="tl" data-ring="0"><span class="nm">ChatGPT</span></span><span class="tl" data-ring="0"><span class="nm">Gemini</span></span><span class="tl" data-ring="1"><span class="nm">Midjourney</span></span><span class="tl" data-ring="1"><span class="nm">After Effects</span></span><span class="tl" data-ring="1"><span class="nm">ComfyUI</span></span><span class="tl" data-ring="1"><span class="nm">ElevenLabs</span></span><span class="tl" data-ring="2"><span class="nm">Premiere Pro</span></span><span class="tl" data-ring="2"><span class="nm">Photoshop</span></span><span class="tl" data-ring="2"><span class="nm">Illustrator</span></span></div>
 <ul class="rows tools">
 <li><div><span class="n">generative ai</span><span class="t">이미지와 영상 생성형 AI를 전반적으로 다룰 수 있습니다.</span><span class="d">Higgsfield를 중심으로 Seedance, Kling, MAGI-2, Veo 3, Sora, Nano Banana, Midjourney, Seedream, GPT Image, Stable Diffusion 중 장면과 목적에 맞는 모델을 골라 씁니다.</span></div></li>
 <li><div><span class="n">adobe</span><span class="t">영상 제작의 기본이 되는 Adobe 프로그램은 모두 다룹니다.</span><span class="d">Premiere Pro로 편집과 색보정, After Effects로 모션과 합성, Photoshop과 Illustrator로 소스 보정과 그래픽을 만들어 AI 결과물을 완성본으로 마무리합니다.</span></div></li>
@@ -1889,20 +1891,22 @@ el.__init = true;
 var cv = el.querySelector('canvas');
 var ctx = cv.getContext('2d');
 var labels = Array.prototype.slice.call(el.querySelectorAll('.tl'));
-var axes = Array.prototype.slice.call(el.querySelectorAll('.ax'));
-// three rings: tilted planes around x, y and z, different radius and speed
+// a small solar system: three orbits on nearly the same plane, inner ones faster
 var rings = [
-{ r: 1.0, tx: 1.15, tz: 0.0, sp: 0.16 },
-{ r: 0.8, tx: 0.25, tz: 1.05, sp: -0.21 },
-{ r: 0.5, tx: -0.55, tz: -0.5, sp: 0.27 }
+{ r: 1.0, tx: 1.0, tz: 0.08, sp: 0.10 },
+{ r: 0.7, tx: 0.94, tz: -0.06, sp: -0.15 },
+{ r: 0.4, tx: 1.06, tz: 0.12, sp: 0.24 }
 ];
 var per = [[], [], []];
 labels.forEach(function (l) { per[+l.getAttribute('data-ring')].push(l); });
 var green = getComputedStyle(el).getPropertyValue('--green').trim() || '#008F4C';
-var yaw = 0.6, pitch = -0.32, t = 0, last = 0, drag = null, vis = true;
+// faint stars, fixed positions
+var stars = [], seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+for (var si = 0; si < 46; si++) stars.push([rnd(), rnd(), 0.4 + rnd() * 1.1, rnd()]);
+var yaw = 0.4, pitch = -0.1, t = 0, last = 0, drag = null, vis = true;
 var still = self._still;
 function rot(p, rg) {
-// point on ring plane, tilt around x then z
 var x = p[0], y = p[1], z = p[2];
 var c = Math.cos(rg.tx), s = Math.sin(rg.tx);
 var y1 = y * c - z * s, z1 = y * s + z * c;
@@ -1913,65 +1917,76 @@ function view(p) {
 var c = Math.cos(yaw), s = Math.sin(yaw);
 var x = p[0] * c + p[2] * s, z = -p[0] * s + p[2] * c, y = p[1];
 c = Math.cos(pitch); s = Math.sin(pitch);
-var y2 = y * c - z * s, z2 = y * s + z * c;
-return [x, y2, z2];
+return [x, y * c - z * s, y * s + z * c];
 }
 function proj(v, W) {
-var f = 3.2, k = f / (f + v[2]);
-var R = W * 0.36;
+var f = 2.6, k = f / (f + v[2]);
+var R = W * 0.44;
 return [W / 2 + v[0] * R * k, W / 2 - v[1] * R * k, k, v[2]];
 }
 function frame(now) {
 if (!el.isConnected) return;
 var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
 last = now;
-if (!drag && !still) { t += dt; yaw += dt * 0.12; }
+if (!drag && !still) { t += dt; yaw += dt * 0.05; }
 var W = el.clientWidth, dpr = window.devicePixelRatio || 1;
 if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); }
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, W, W);
-// axes
-var A = [[1.3, 0, 0], [0, 1.3, 0], [0, 0, 1.3]];
+// stars
+for (var st = 0; st < stars.length; st++) {
+var sv = stars[st], tw = still ? 1 : 0.55 + 0.45 * Math.sin(t * 0.8 + sv[3] * 6.28);
+ctx.fillStyle = 'rgba(14,14,14,' + (0.16 * tw).toFixed(3) + ')';
+ctx.beginPath(); ctx.arc(sv[0] * W, sv[1] * W, sv[2], 0, Math.PI * 2); ctx.fill();
+}
+// axes, quiet dotted lines
+var A = [[1.25, 0, 0], [0, 1.25, 0], [0, 0, 1.25]];
 ctx.lineWidth = 1;
+ctx.strokeStyle = 'rgba(14,14,14,.13)';
+ctx.setLineDash([1, 6]);
 for (var a = 0; a < 3; a++) {
 var p1 = proj(view(A[a].map(function (v) { return -v; })), W), p2 = proj(view(A[a]), W);
-ctx.strokeStyle = 'rgba(14,14,14,.28)';
-ctx.setLineDash([3, 4]);
 ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
-ctx.setLineDash([]);
-if (axes[a]) axes[a].style.transform = 'translate(' + (p2[0] + 6).toFixed(1) + 'px,' + (p2[1] - 6).toFixed(1) + 'px)';
 }
-// rings, back half lighter
+// orbits, dashed, front half a little darker
+ctx.setLineDash([2, 5]);
 for (var r = 0; r < rings.length; r++) {
 var rg = rings[r], prev = null;
-for (var i = 0; i <= 120; i++) {
-var ang = i / 120 * Math.PI * 2;
+for (var i = 0; i <= 160; i++) {
+var ang = i / 160 * Math.PI * 2;
 var q = proj(view(rot([Math.cos(ang) * rg.r, Math.sin(ang) * rg.r, 0], rg)), W);
 if (prev) {
 var front = (prev[3] + q[3]) / 2 < 0;
-ctx.strokeStyle = r === 2 ? (front ? 'rgba(14,14,14,.55)' : 'rgba(14,14,14,.14)') : (front ? green : 'rgba(0,143,76,.22)');
-ctx.lineWidth = front ? 1.4 : 1;
+ctx.strokeStyle = front ? 'rgba(14,14,14,.32)' : 'rgba(14,14,14,.12)';
 ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
 }
 prev = q;
 }
-// labels on this ring
-var list = per[r];
+}
+ctx.setLineDash([]);
+// the centre: a small green sun with a soft halo
+var o = proj(view([0, 0, 0]), W);
+var g = ctx.createRadialGradient(o[0], o[1], 0, o[0], o[1], W * 0.09);
+g.addColorStop(0, 'rgba(0,143,76,.22)'); g.addColorStop(1, 'rgba(0,143,76,0)');
+ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o[0], o[1], W * 0.09, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = green; ctx.beginPath(); ctx.arc(o[0], o[1], 6, 0, Math.PI * 2); ctx.fill();
+// planets: icons on their orbits, always facing the viewer
+for (var r2 = 0; r2 < rings.length; r2++) {
+var list = per[r2], rg2 = rings[r2];
 for (var j = 0; j < list.length; j++) {
-var ang2 = j / list.length * Math.PI * 2 + t * rg.sp + r;
-var v = view(rot([Math.cos(ang2) * rg.r, Math.sin(ang2) * rg.r, 0], rg));
+var ang2 = j / list.length * Math.PI * 2 + t * rg2.sp + r2 * 0.9;
+var v = view(rot([Math.cos(ang2) * rg2.r, Math.sin(ang2) * rg2.r, 0], rg2));
 var pp = proj(v, W);
-var depth = (1 - v[2]) / 2;
+var depth = Math.max(0, Math.min(1, (1 - v[2]) / 2));
 var lb = list[j];
-lb.style.transform = 'translate(' + (pp[0] - lb.offsetWidth / 2).toFixed(1) + 'px,' + (pp[1] - lb.offsetHeight / 2).toFixed(1) + 'px) scale(' + (0.78 + pp[2] * 0.22).toFixed(3) + ')';
-lb.style.opacity = (0.2 + 0.8 * Math.pow(Math.max(0, Math.min(1, depth)), 1.4)).toFixed(2);
+// distance shown by size, colour and focus, not by fading
+var sc = 0.55 + Math.pow(depth, 1.2) * 0.8;
+lb.style.transform = 'translate(' + (pp[0] - lb.offsetWidth / 2).toFixed(1) + 'px,' + (pp[1] - lb.offsetHeight / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+lb.style.filter = 'blur(' + (Math.pow(1 - depth, 1.6) * 3.6).toFixed(2) + 'px) saturate(' + (0.12 + Math.pow(depth, 0.8) * 0.88).toFixed(2) + ')';
+lb.style.opacity = '1';
 lb.style.zIndex = String(Math.round(depth * 100));
 }
 }
-// origin
-var o = proj(view([0, 0, 0]), W);
-ctx.fillStyle = green;
-ctx.beginPath(); ctx.arc(o[0], o[1], 5, 0, Math.PI * 2); ctx.fill();
 if (!still && vis) el.__raf = requestAnimationFrame(frame); else el.__raf = 0;
 }
 if ('IntersectionObserver' in window) {
@@ -1980,7 +1995,6 @@ vis = es[0].isIntersecting;
 if (vis && !el.__raf) { last = 0; el.__raf = requestAnimationFrame(frame); }
 }).observe(el);
 }
-// drag to turn the rig
 el.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch }; el.style.cursor = 'grabbing'; if (el.setPointerCapture) el.setPointerCapture(e.pointerId); if (!el.__raf) el.__raf = requestAnimationFrame(frame); });
 el.addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag.yaw + (e.clientX - drag.x) * 0.01; pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.01)); if (still && !el.__raf) el.__raf = requestAnimationFrame(frame); });
 var end = function () { drag = null; el.style.cursor = ''; };
