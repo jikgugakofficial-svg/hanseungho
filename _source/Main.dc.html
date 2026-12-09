@@ -10,7 +10,7 @@
 <helmet>
 <style>
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(/_blob/28fab6fe2ed660328f85eb234af2c7d9) format('woff2')}
-@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(/_blob/cbf93c589a3fe36ef81abc5b08fb89f6) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(/_blob/6f2f529d17a26eb5af8c915ff514b197) format('woff2')}
 @font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(/_blob/3667d825300137422d5cbcf6410710c1) format('woff2')}
 :root{--ground:#000000;--ink:#EAF2EC;--meta:#93A49A;--dim:#5E6862;--line:#1F2421;--green:#22E584;--yellow:#FFD43B;--bar-h:46px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1480px,86vw);--g:calc(var(--w)*.032);--g2:calc(var(--w)*.016);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;background:#000000}
@@ -253,6 +253,27 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .cr .cm{font-size:11px}
 .vw{position:absolute;right:0;bottom:0;padding:5px 8px 4px;background:var(--green);color:#FFFFFF;font:300 17px/1 var(--cond)}
 .vw small{font:500 11px var(--kr);letter-spacing:-.02em}
+
+/* tool orbit: names circle slowly, labels stay upright */
+.toolwrap{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:var(--g);align-items:center}
+.orbit{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin:0 auto}
+.ring{position:absolute;container-type:size;border:1px solid var(--line);border-radius:50%;animation:orbit var(--t) linear infinite}
+.ring.r1{inset:8%;--t:90s}
+.ring.r2{inset:31%;--t:60s;animation-direction:reverse}
+.ring .it{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(calc(var(--i)*360deg/var(--cnt))) translateY(-50cqw)}
+.ring .ol{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.ring .sp{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:4px 7px;background:var(--ground);font:300 clamp(14px,1.45vw,19px)/1 var(--cond);text-transform:uppercase;color:var(--ink);transform:rotate(calc(-1*var(--i)*360deg/var(--cnt)));animation:counter var(--t) linear infinite}
+.ring.r2 .sp{animation-direction:reverse}
+.ring .sp::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.ring.r2 .sp::before{background:var(--ink)}
+@keyframes orbit{to{rotate:360deg}}
+@keyframes counter{to{rotate:-360deg}}
+.core{position:absolute;inset:42%;display:grid;place-content:center;justify-items:center;gap:2px;border-radius:50%;background:var(--green);color:#FFFFFF}
+.core b{font:300 clamp(26px,2.8vw,38px)/1 var(--cond)}
+.core span{font:400 9px/1.2 var(--mono)}
+.orbit:hover .ring,.orbit:hover .ring .sp{animation-play-state:paused}
+@media (max-width:1000px){.toolwrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:440px}.ring.r1{inset:7%}.ring.r2{inset:29%}.ring .sp{font-size:12px;gap:5px;padding:3px 4px}.ring .sp::before{width:5px;height:5px}.core{inset:44%}.core span{display:none}}
+@media (prefers-reduced-motion:reduce){.ring,.ring .sp{animation:none !important}}
 
 /* lists: hovering one dims the rest, the row gets a green arrow */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -1653,7 +1674,13 @@ shoot .............. done
 </div>
 
 <header class="sh" id="tools" data-path="~/tools"><p class="cmd"><span class="pr">&gt;</span> cd ~/tools <span class="ok">[ok]</span> 7 stacks</p><h2><span class="big" data-dec="Tools" aria-hidden="true">Tools</span><span class="kr">사용 툴</span></h2><p class="meta">이미지와 영상 생성은 주로 Higgsfield에서, 기획과 프롬프트는 Claude와 ChatGPT로, 편집과 마무리는 Premiere Pro와 After Effects로 합니다.</p></header>
-<ul class="rows tools rv">
+<div class="toolwrap rv">
+<div class="orbit" role="img" aria-label="주로 쓰는 툴: Higgsfield, Midjourney, Claude, ChatGPT, Gemini, ElevenLabs, ComfyUI, Premiere Pro, After Effects, Photoshop, Illustrator">
+<div class="ring r1" style="--cnt:7"><span class="it" style="--i:0"><span class="ol"><span class="sp">Higgsfield</span></span></span><span class="it" style="--i:1"><span class="ol"><span class="sp">Midjourney</span></span></span><span class="it" style="--i:2"><span class="ol"><span class="sp">Claude</span></span></span><span class="it" style="--i:3"><span class="ol"><span class="sp">ChatGPT</span></span></span><span class="it" style="--i:4"><span class="ol"><span class="sp">Gemini</span></span></span><span class="it" style="--i:5"><span class="ol"><span class="sp">ElevenLabs</span></span></span><span class="it" style="--i:6"><span class="ol"><span class="sp">ComfyUI</span></span></span></div>
+<div class="ring r2" style="--cnt:4"><span class="it" style="--i:0"><span class="ol"><span class="sp">Premiere Pro</span></span></span><span class="it" style="--i:1"><span class="ol"><span class="sp">After Effects</span></span></span><span class="it" style="--i:2"><span class="ol"><span class="sp">Photoshop</span></span></span><span class="it" style="--i:3"><span class="ol"><span class="sp">Illustrator</span></span></span></div>
+<div class="core"><b>11</b><span>daily tools</span></div>
+</div>
+<ul class="rows tools">
 <li><div><span class="n">main</span><span class="t">Higgsfield, Claude, ChatGPT, Premiere Pro, After Effects</span></div></li>
 <li><div><span class="n">video</span><span class="t">Higgsfield, Seedance, Kling, MAGI-2, Veo 3, Sora</span></div></li>
 <li><div><span class="n">image</span><span class="t">Higgsfield, Nano Banana, Midjourney, Seedream, GPT Image, Stable Diffusion</span></div></li>
@@ -1662,6 +1689,7 @@ shoot .............. done
 <li><div><span class="n">planning</span><span class="t">Claude, ChatGPT, Gemini, ComfyUI, PowerPoint</span></div></li>
 <li><div><span class="n">edit, shoot</span><span class="t">Premiere Pro, After Effects, Photoshop, Illustrator, 카메라와 조명, 드론 4종</span></div></li>
 </ul>
+</div>
 
 <header class="sh" id="live" data-path="~/works/live"><p class="cmd"><span class="pr">&gt;</span> cd ~/works/live <span class="ok">[ok]</span> 9 films</p><h2><span class="big" data-dec="Live Action" aria-hidden="true">Live Action</span><span class="kr">실사 촬영</span></h2><p class="meta">AI 도입 이전부터 해 온 실사 영상 작업입니다. 촬영과 편집을 모두 직접 담당했습니다.</p></header>
 <div class="car h rv" style="margin-top:calc(var(--g)*1.6)"><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" onClick="{{ carMove }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track"><a class="tile" href="https://drive.google.com/file/d/1CxNlfPfwcwh6TIhUMY15W-mOzHqvsHb-/view" target="_blank" rel="noopener" data-v="/_blob/e22d9892561139dd080ed2d8abdc1580" data-va="1.7778" data-vt="애프터 미니쉬, 비르 「그게 내 선택이야」"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/0538324ac0f72c1c39b4316f3fd2c788" alt="왕좌에 앉은 남성 모델이 나오는 미니쉬 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">애프터 미니쉬, 비르 「그게 내 선택이야」</span><span class="cm">미니쉬, 촬영과 편집 100%, 기획 참여</span></span></a><a class="tile" href="https://drive.google.com/file/d/1SbJRV10oXk9xdz-4vpZ06ZhIhm6iHl-C/view" target="_blank" rel="noopener" data-v="/_blob/5b4e86fc5de0cd763ce5715cf0a69c1b" data-va="1.6162" data-vt="강남대로 옥외 전광판 광고"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/af5e41dfb52b76e351840d2712705382" alt="수많은 셀럽이 선택한 치아 솔루션 문구와 웃는 여성 모델이 나오는 광고 장면" loading="lazy"></span><span class="cap"><span class="ct">강남대로 옥외 전광판 광고</span><span class="cm">미니쉬, 15s</span></span></a><a class="tile" href="https://drive.google.com/file/d/1q1zYCQWCD8PN6NR7hdeinpPaZLZQMkeR/view" target="_blank" rel="noopener" data-v="/_blob/66adc7e326894221e1cbe013229173b0" data-va="1.7778" data-vt="애프터 미니쉬, 박소영"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/331ee57e2545f19124cfb619006b2f4a" alt="주황색 재킷을 입고 옥상에 선 여성이 나오는 미니쉬 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">애프터 미니쉬, 박소영</span><span class="cm">미니쉬, 촬영과 편집 100%</span></span></a><a class="tile" href="https://drive.google.com/file/d/1imNdT06mvyFXbM4B9kAkXnFwOeipkqqN/view" target="_blank" rel="noopener" data-v="/_blob/156209c2779313cf9d316ae976e9a29d" data-va="1.7778" data-vt="오늘부터 해빗PD 2편"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/038287c236a5932ec8c427921d7aae66" alt="숲길에서 웃으며 이야기하는 남성이 나오는 해빗 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">오늘부터 해빗PD 2편</span><span class="cm">휴비즈, 촬영과 편집 100%</span></span></a><a class="tile" href="https://drive.google.com/file/d/1hMVS-zRouBLv0yz2TD8sLFuT5uVXu0_X/view" target="_blank" rel="noopener" data-v="/_blob/f6da19c90cedc7927319bc9285bfff12" data-va="1.7778" data-vt="애프터 미니쉬, 김태린"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/03f4d18bd2cd8d587795841db07a9653" alt="초록 잎 사이에서 열매를 먹는 여성이 나오는 미니쉬 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">애프터 미니쉬, 김태린</span><span class="cm">미니쉬, 촬영과 편집 100%</span></span></a><a class="tile" href="https://drive.google.com/file/d/1sY49arpqWMBRcpgillt5auIiZhgjOb7T/view" target="_blank" rel="noopener" data-v="/_blob/127de017097028d398477c568bc42fc2" data-va="1.7778" data-vt="애프터 미니쉬, 다샤"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/9201e93b706225830c95d60ea7e4cc58" alt="흰 배경에서 웃으며 머리를 넘기는 여성 모델이 나오는 미니쉬 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">애프터 미니쉬, 다샤</span><span class="cm">미니쉬, 촬영과 편집 100%</span></span></a><a class="tile" href="https://drive.google.com/file/d/1P3TOMxASAksZu7Nce1Ymgwfx8zOleQQB/view" target="_blank" rel="noopener" data-v="/_blob/d91310b377108cea52696a2e2f85e101" data-va="1.7778" data-vt="비포 미니쉬, 비르"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/23f5137cc9e62404743289dc283b1cf7" alt="흑백 화면에 BEFORE MINISH 타이틀이 올라간 남성 모델 장면" loading="lazy"></span><span class="cap"><span class="ct">비포 미니쉬, 비르</span><span class="cm">미니쉬, 촬영과 편집 100%</span></span></a><a class="tile" href="https://drive.google.com/file/d/18E6WQFb6kvtYDucJ3E7_MRE045sQNERQ/view" target="_blank" rel="noopener" data-v="/_blob/fca480b24ff52ac52aa8ba57b0c6b106" data-va="1.7778" data-vt="MAKE SMILE 캠페인"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/02c2e5397b8555c269a17fcd9d43663a" alt="동상 앞에 모여 단체 사진을 찍는 사람들과 MAKE SMILE 문구가 나오는 장면" loading="lazy"></span><span class="cap"><span class="ct">MAKE SMILE 캠페인</span><span class="cm">미니쉬, 촬영과 편집 100%</span></span></a><a class="tile fit" href="https://drive.google.com/file/d/1tmS9e2F_utwzjXPb2b7vHBzO-bohPi5S/view" target="_blank" rel="noopener" data-v="/_blob/0e1c7b8b06396df6e34af07d6e517477" data-va="0.5625" data-vt="해빗 릴스 홍보"><span class="fr" style="aspect-ratio:16/9"><img src="/_blob/fe78184eab639b8d56816037979b734b" alt="실내에서 카메라를 보며 말하는 남성이 나오는 세로 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">해빗 릴스 홍보</span><span class="cm">휴비즈, 세로 39s</span></span></a></div><button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" onClick="{{ carMove }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="cnt"><span>9편</span> 옆으로 넘겨 더 보기 -&gt;</p></div>
@@ -1678,9 +1706,10 @@ shoot .............. done
 <ul class="rows rv" style="--cols:12em minmax(0,1fr)">
 <li><div><span class="n">2026.02 – 현재</span><span class="t">펫프렌즈</span><span class="v"></span><span class="d">콘텐츠 PD. AI 광고 GIF, 브랜드 숏폼, 행사 영상 제작</span></div></li><li><div><span class="n">2025.01 – 2026.02</span><span class="t">주식회사 휴비즈</span><span class="v"></span><span class="d">광고 대행사 영상 PD. 해빗 유튜브와 릴스 기획, 촬영, 편집. 공공기관 유튜브 촬영, 가편집</span></div></li><li><div><span class="n">2022.04 – 2024.05</span><span class="t">미니쉬 테크놀로지</span><span class="v"></span><span class="d">영상 PD. 유튜브 콘텐츠, 브랜드 필름, 옥외 광고, 전속 모델 캠페인 기획, 촬영, 편집</span></div></li><li><div><span class="n">2021.10 – 2022.04</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">촬영, 편집</span></div></li><li><div><span class="n">2020.04 – 2021.09</span><span class="t">나나성형외과</span><span class="v"></span><span class="d">병원 유튜브 채널 운영, 환자 후기 채널 더옙TV 개설. 기획, 촬영, 편집</span></div></li><li><div><span class="n">2018.11 – 2019.02</span><span class="t">(주)제이에스벤처스</span><span class="v"></span><span class="d">광고 기획</span></div></li>
 </ul>
-<ul class="rows rv" style="--cols:12em minmax(0,1fr);margin-top:48px">
-<li><div><span class="n">2019.02 졸업</span><span class="t">백석대학교 영상애니메이션과</span><span class="v"></span></div></li><li><div><span class="n">2013.02 졸업</span><span class="t">서울 보성고등학교</span><span class="v"></span></div></li><li><div><span class="n">2026.01 취득</span><span class="t">드론 조종 4종 (무인멀티콥터)</span><span class="v"></span></div></li>
-</ul>
+<div class="two rv" style="margin-top:56px">
+<div><p class="k" style="margin-bottom:10px">// 학력</p><ul class="rows" style="--cols:9em minmax(0,1fr)"><li><div><span class="n">2019.02 졸업</span><span class="t">백석대학교 영상애니메이션과</span><span class="v"></span></div></li><li><div><span class="n">2013.02 졸업</span><span class="t">서울 보성고등학교</span><span class="v"></span></div></li></ul></div>
+<div><p class="k" style="margin-bottom:10px">// 자격</p><ul class="rows" style="--cols:9em minmax(0,1fr)"><li><div><span class="n">2026.01 취득</span><span class="t">드론 조종 4종 (무인멀티콥터)</span><span class="v"></span></div></li><li><div><span class="n">-</span><span class="t">운전면허 1종</span><span class="v"></span></div></li></ul></div>
+</div>
 
 <section class="cta rv" id="contact" data-path="~/contact">
 <p class="cmd"><span class="pr">&gt;</span> cd ~/contact <span class="ok">[ok]</span> open</p>
