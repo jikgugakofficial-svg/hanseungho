@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jikgugakofficial-svg.github.io/hanseungho/og.jpg">
 <meta property="og:url" content="https://jikgugakofficial-svg.github.io/hanseungho/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300A65A'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,sans-serif' font-size='30' fill='%23000' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23008F4C'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,sans-serif' font-size='30' fill='%23fff' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
 <style>
 html{background:#ffffff;color-scheme:light;-webkit-text-size-adjust:100%}
 
@@ -349,7 +349,7 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.tick>span{animation:none}.world *,.lb{transition:none !important}.world[data-js="1"] .rv:not([data-in]){opacity:1;transform:none}}
 
 /* white theme: everything on white paper; only the stills keep their black frame */
-:root{--ground:#FFFFFF;--ink:#0E0E0E;--meta:#6A6A6A;--dim:#C2C2C2;--line:#E4E4E4;--green:#00A65A;--gt:#0A8A4C}
+:root{--ground:#FFFFFF;--ink:#0E0E0E;--meta:#6A6A6A;--dim:#C2C2C2;--line:#E4E4E4;--green:#008F4C;--gt:#0A8A4C}
 body{background:#FFFFFF}
 .big,.stat .num{color:var(--ink)}
 .small{color:#3A3A3A}
@@ -383,13 +383,23 @@ a.tile:hover .ct,a.tile:focus-visible .ct{color:var(--gt)}
 .stage{background:#FFFFFF}
 .veil{background:#000000}
 .boot{background:#FFFFFF;color:var(--green);text-shadow:none;mix-blend-mode:screen;-webkit-text-stroke:0 #000000;animation:toblack .5s ease 8.60s both,fillwhite 1.00s cubic-bezier(.5,0,.9,.5) 8.90s both}
-@keyframes toblack{from{color:#00A65A}to{color:#000000}}
+@keyframes toblack{from{color:#008F4C}to{color:#000000}}
 @keyframes fillwhite{0%{-webkit-text-stroke-width:0;background-color:#FFFFFF;visibility:visible}60%{-webkit-text-stroke-width:.45em;background-color:#C5C5C5}100%{-webkit-text-stroke-width:.9em;background-color:#000000;visibility:hidden}}
-@keyframes cur{from{border-right-color:#00A65A}to{border-right-color:#00A65A}}
+@keyframes cur{from{border-right-color:#008F4C}to{border-right-color:#008F4C}}
 .cur{background:var(--green)}
 .bootflash{background:var(--green)}
 .skiphint{color:var(--meta)}
-.herotext,.snd{--ink:#FFFFFF;--meta:#C9D3CD}
+.herotext,.snd{--ink:#FFFFFF;--meta:#FFFFFF}
+/* green fills carry white type */
+.win,.flag,.pt,.hawd b,.cta,.cta h2,.cta .krs,.cta .cmd,.cta .cmd .pr,.cta .cmd .ok,.lines button,.cur2{color:#FFFFFF}
+.lines button .cp{color:rgba(255,255,255,.78)}
+.lines button:focus-visible{outline-color:#FFFFFF}
+.cbtn:hover{color:#FFFFFF}
+.world ::selection{background:var(--green);color:#FFFFFF}
+/* everything written over the showreel is white */
+.stage .hud,.stage .hud span,.hawd,.go a,.go a::before,.snd{color:#FFFFFF !important}
+.go a:hover,.snd:hover,.hawd:hover{opacity:.7}
+.go a,.snd,.hawd{transition:opacity var(--dur) var(--ease)}
 
 </style>
 </head>
