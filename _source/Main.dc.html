@@ -1861,7 +1861,7 @@ decode(el) {
 var final = el.getAttribute('data-dec') || el.textContent;
 if (this._still) { el.textContent = final; return; }
 var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#';
-var start = performance.now(), dur = 900;
+var start = performance.now(), dur = 420;
 var step = function (now) {
 var p = Math.min(1, (now - start) / dur);
 var keep = Math.floor(final.length * p);
