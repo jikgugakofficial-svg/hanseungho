@@ -376,6 +376,7 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .go{display:none}
 }
 @media (max-width:420px){.bar nav{gap:10px}.bar.top{font-size:12px}}
+@media (min-width:600px) and (max-width:1000px){.track>a.tile{flex-basis:calc((100% - 3*var(--g2))/3.3)}.car.sq .track>a.tile{flex-basis:calc((100% - 4*var(--g2))/4.3)}.car.h .track>a.tile{flex-basis:calc((100% - 2*var(--g2))/2.2)}.cr{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.typed{font-size:calc((100vw - 44px)/30.6)}}
 @media (max-width:560px){.hud.hr{display:none}.snd{top:20px;right:22px;bottom:auto;min-height:32px}}
 @media (prefers-reduced-motion:reduce){.tick>span{animation:none}.world *,.lb{transition:none !important}.world[data-js="1"] .rv:not([data-in]){opacity:1;transform:none}}
