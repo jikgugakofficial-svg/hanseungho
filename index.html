@@ -6,16 +6,16 @@
 <title>한승호 포트폴리오 | AI 아티스트</title>
 <meta name="description" content="기획, 촬영, 편집, AI 생성. 영상 한 편의 모든 과정을 혼자 하는 AI 아티스트 한승호의 포트폴리오입니다.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한승호 포트폴리오 | AI 아티스트">
 <meta property="og:description" content="기획, 촬영, 편집, AI 생성. 영상 한 편의 모든 과정을 혼자 하는 AI 아티스트 한승호의 포트폴리오입니다.">
 <meta property="og:image" content="https://jikgugakofficial-svg.github.io/hanseungho/og.jpg">
 <meta property="og:url" content="https://jikgugakofficial-svg.github.io/hanseungho/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,sans-serif' font-size='30' fill='%2322E584' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300A65A'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,sans-serif' font-size='30' fill='%23000' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
 <style>
-html{background:#000000;color-scheme:dark;-webkit-text-size-adjust:100%}
+html{background:#ffffff;color-scheme:light;-webkit-text-size-adjust:100%}
 
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/28fab6fe2ed6.woff2) format('woff2')}
 @font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/cbf93c589a3f.woff2) format('woff2')}
@@ -347,6 +347,49 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 @media (max-width:620px){.typed{font-size:calc((100vw - 44px)/30.6)}}
 @media (max-width:560px){.hud.hr{display:none}.snd{top:20px;right:22px;bottom:auto;min-height:32px}}
 @media (prefers-reduced-motion:reduce){.tick>span{animation:none}.world *,.lb{transition:none !important}.world[data-js="1"] .rv:not([data-in]){opacity:1;transform:none}}
+
+/* white theme: everything on white paper; only the stills keep their black frame */
+:root{--ground:#FFFFFF;--ink:#0E0E0E;--meta:#6A6A6A;--dim:#C2C2C2;--line:#E4E4E4;--green:#00A65A;--gt:#0A8A4C}
+body{background:#FFFFFF}
+.big,.stat .num{color:var(--ink)}
+.small{color:#3A3A3A}
+.cmd .pr,.cmd .ok,.k,.three dt,.seq li::before,.steps figcaption b,.cnt span,.bar .path,.prize a:hover{color:var(--gt)}
+.fr{background:#000}
+.world ::selection{background:var(--green);color:#000}
+@media (hover:hover){
+.rows>li>a:hover,.rows>li>div:hover{color:var(--ink)}
+.rows>li>a:hover .n,.rows>li>div:hover .n{color:var(--gt)}
+.rows>li>a::before,.rows>li>div::before{color:var(--gt)}
+a.tile:hover .ct,a.tile:focus-visible .ct{color:var(--gt)}
+}
+/* bars */
+.bar{background:#FFFFFF;color:var(--meta)}
+.bar.top{border-bottom-color:var(--line)}
+.bar.bot{border-top-color:var(--line)}
+.bar a:hover{color:var(--ink)}
+.bar .home,.bar nav a[aria-current],.tick b,.bar.bot .mail{color:var(--ink)}
+.bar.bot .mail:hover{color:var(--gt)}
+.bar a:focus-visible,.bar button:focus-visible{outline-color:var(--ink)}
+/* sideways rows */
+.cbtn{background:rgba(255,255,255,.94);color:var(--ink);border-color:var(--line)}
+.cbtn:hover{background:var(--green);border-color:var(--green);color:#000}
+/* player */
+.lb{background:#FFFFFF;color:var(--meta)}
+.lbx:hover,.lbo:hover{color:var(--gt)}
+.lbt{color:var(--ink)}
+.lb video{background:#000}
+.lbx:focus-visible,.lbo:focus-visible,.lb video:focus-visible{outline-color:var(--ink)}
+/* intro on white: green typing on paper, then the film shows through the code and fills the frame */
+.stage{background:#FFFFFF}
+.veil{background:#000000}
+.boot{background:#FFFFFF;color:var(--green);text-shadow:none;mix-blend-mode:screen;-webkit-text-stroke:0 #000000;animation:toblack .5s ease 8.60s both,fillwhite 1.00s cubic-bezier(.5,0,.9,.5) 8.90s both}
+@keyframes toblack{from{color:#00A65A}to{color:#000000}}
+@keyframes fillwhite{0%{-webkit-text-stroke-width:0;background-color:#FFFFFF;visibility:visible}60%{-webkit-text-stroke-width:.45em;background-color:#C5C5C5}100%{-webkit-text-stroke-width:.9em;background-color:#000000;visibility:hidden}}
+@keyframes cur{from{border-right-color:#00A65A}to{border-right-color:#00A65A}}
+.cur{background:var(--green)}
+.bootflash{background:var(--green)}
+.skiphint{color:var(--meta)}
+.herotext,.snd{--ink:#FFFFFF;--meta:#C9D3CD}
 
 </style>
 </head>
