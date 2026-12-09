@@ -18,7 +18,7 @@
 html{background:#ffffff;color-scheme:light;-webkit-text-size-adjust:100%}
 
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/28fab6fe2ed6.woff2) format('woff2')}
-@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/dccd2b5c1db3.woff2) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/e7f98ced0224.woff2) format('woff2')}
 @font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/3667d8253001.woff2) format('woff2')}
 :root{--ground:#000000;--ink:#EAF2EC;--meta:#93A49A;--dim:#5E6862;--line:#1F2421;--green:#22E584;--yellow:#FFD43B;--bar-h:46px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1480px,86vw);--g:calc(var(--w)*.032);--g2:calc(var(--w)*.016);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;background:#000000}
@@ -346,6 +346,13 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .lbo:hover{color:var(--green)}
 .lbx:focus-visible,.lbo:focus-visible,.lb video:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 
+/* working principles: four short statements, the key phrase in green */
+.prin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px var(--g);margin-top:6px}
+.prin>div{padding-top:14px;border-top:2px solid var(--ink)}
+.prin .pt2{font:700 clamp(17px,1.5vw,20px)/1.4 var(--kr);letter-spacing:-.035em}
+.prin p+p{margin-top:8px;font-size:14px;line-height:1.75;color:#3A3A3A}
+.prin .hl{font-weight:600;color:var(--gt)}
+@media (max-width:1000px){.prin{grid-template-columns:minmax(0,1fr);gap:22px}}
 /* count-up and reveal: once, when a block enters */
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 .cu{--n:var(--to);counter-reset:n var(--n);transition:--n 1.4s cubic-bezier(.22,1,.36,1)}
@@ -1629,11 +1636,12 @@ shoot .............. done
 <li><span style="font:inherit;color:inherit">AI 광고 GIF 누적 200건 이상</span><span>월 20~30건</span></li>
 <li><span style="font:inherit;color:inherit">영상 PD 6년차</span><span>병원, 테크, 광고대행사</span></li>
 </ul>
-<div class="two">
-<div><p class="h4">되는 방법을 먼저 찾습니다.</p><p class="small" style="margin-top:6px">구현하기 어려운 요청도 먼저 시도해 보고, 그대로는 어려운 경우 가능한 대안을 찾아 제안합니다.</p></div>
-<div><p class="h4">납품 일정을 지킵니다.</p><p class="small" style="margin-top:6px">지금까지 마감을 넘긴 적이 없습니다. 일정이 촉박한 작업도 약속한 날짜에 납품했습니다.</p></div>
+<div class="prin">
+<div><p class="pt2">되는 방법을 먼저 찾습니다.</p><p>구현하기 어려운 요청도 먼저 시도해 보고, 그대로는 어렵다면 <b class="hl">가능한 대안을 찾아 제안</b>합니다.</p></div>
+<div><p class="pt2">납품 일정을 지킵니다.</p><p>지금까지 <b class="hl">마감을 넘긴 적이 없습니다.</b> 일정이 촉박한 작업도 약속한 날짜에 납품했습니다.</p></div>
+<div><p class="pt2">제작 비용까지 설계합니다.</p><p>가장 비싼 모델이 늘 정답은 아닙니다. 예산과 장면에 맞는 모델을 골라 <b class="hl">완성도는 지키고 제작비는 줄입니다.</b></p></div>
+<div><p class="pt2">반복 업무는 자동화합니다.</p><p>단순하고 반복적인 작업은 AI로 자동화해 기획과 연출에 시간을 씁니다. 같은 작업도 <b class="hl">파이프라인을 어떻게 짜느냐</b>에 따라 결과물과 속도가 달라집니다.</p></div>
 </div>
-<div><p class="k" style="margin-bottom:10px">// 일하는 방식</p><ol class="seq"><li>요청 접수</li><li>기획 초안 전달</li><li>수정 후 구성안 확정</li><li>제작</li><li>수정 반영</li><li>최종본 납품</li></ol></div>
 </div>
 </div>
 
