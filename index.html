@@ -18,7 +18,7 @@
 html{background:#000000;color-scheme:dark;-webkit-text-size-adjust:100%}
 
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/28fab6fe2ed6.woff2) format('woff2')}
-@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/2bdaeb920943.woff2) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/cbf93c589a3f.woff2) format('woff2')}
 @font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/3667d8253001.woff2) format('woff2')}
 :root{--ground:#000000;--ink:#EAF2EC;--meta:#93A49A;--dim:#5E6862;--line:#1F2421;--green:#22E584;--yellow:#FFD43B;--bar-h:46px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1480px,86vw);--g:calc(var(--w)*.032);--g2:calc(var(--w)*.016);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;background:#000000}
@@ -122,8 +122,9 @@ body{margin:0;background:#000000}
 @keyframes hide{to{opacity:0}}
 
 .herotext{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(22px,4vw,52px);display:grid;gap:12px;justify-items:start}
-.hawd{font:400 13px/1.4 var(--mono);color:var(--green);text-decoration:none}
-.hawd:hover{color:var(--ink)}
+.hawd{display:inline-flex;align-items:center;gap:12px;font:400 13px/1.4 var(--mono);color:var(--ink);text-decoration:none}
+.hawd b{padding:5px 10px;background:var(--green);color:#000;font:700 14px/1 var(--kr);letter-spacing:-.02em}
+.hawd:hover{color:var(--green)}
 h1.title{font:300 clamp(3rem,9.4vw,9.2rem)/.86 var(--cond);text-transform:uppercase;letter-spacing:-.015em;color:#FFFFFF}
 h1.title span{display:block}
 .herotext p.sub{max-width:30em;font:400 clamp(.95rem,1.5vw,1.2rem)/1.5 var(--kr);color:var(--ink)}
@@ -208,7 +209,12 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .small{font-size:14px;line-height:1.75;color:#C9D3CD}
 .k{font:400 12px/1.5 var(--mono);color:var(--green)}
 .prize{font:300 clamp(2rem,3.4vw,3rem)/1.1 var(--kr);letter-spacing:-.03em}
-.prize b{font:300 1.25em/1 var(--cond);color:var(--yellow);margin-right:.25em}
+.win{display:inline-flex;align-items:center;gap:.35em;width:fit-content;padding:.12em .32em .1em;background:var(--green);color:#000;line-height:1}
+.win b{font:300 clamp(3.4rem,6vw,5.4rem)/.9 var(--cond);letter-spacing:-.02em}
+.win span{font:800 clamp(2.4rem,4.2vw,3.8rem)/1 var(--kr);letter-spacing:-.05em}
+.flag{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:6px;padding:7px 11px;background:var(--green);color:#000;font:800 15px/1 var(--kr);letter-spacing:-.03em}
+.flag b{font:300 20px/1 var(--cond)}
+.pt{padding:2px 6px;margin-right:6px;background:var(--green);color:#000;font-weight:700}
 .prize a{text-decoration:none}
 .prize a:hover{color:var(--green)}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -228,6 +234,23 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .steps figcaption{margin-top:10px;font-size:13px;line-height:1.5}
 .steps figcaption b{display:block;font:400 11px var(--mono);color:var(--green)}
 .steps a{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
+
+/* carousels: one row on screen, the rest sideways */
+.car{position:relative}
+.track{display:flex;gap:var(--g2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track>a.tile{flex:0 0 calc((100% - 5*var(--g2))/5.35);scroll-snap-align:start}
+.car.sq .track>a.tile{flex-basis:calc((100% - 6*var(--g2))/6.35)}
+.car .ct{font-size:13px}.car .cm{font-size:11px}
+.cbtn{position:absolute;top:var(--cb,38%);z-index:2;display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;padding:0;border:1px solid var(--line);background:rgba(0,0,0,.82);color:var(--ink);cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.car.sq{--cb:40%}
+.cbtn svg{width:22px;height:22px}
+.cbtn.prev{left:-26px}.cbtn.next{right:-26px}
+.cbtn:hover{background:var(--green);border-color:var(--green);color:#000}
+.cbtn:focus-visible{outline:1px solid var(--green);outline-offset:3px}
+.car:not([data-at]) .cbtn.prev,.car[data-at="start"] .cbtn.prev,.car[data-at="end"] .cbtn.next,.car[data-at="none"] .cbtn{opacity:0;pointer-events:none}
+.cnt{margin-top:14px;font:400 12px var(--mono);color:var(--meta)}
+.cnt span{color:var(--green)}
 
 /* lists: hovering one dims the rest, the row gets a green arrow */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -305,6 +328,11 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .sh{margin-top:120px}
 .g2{grid-template-columns:minmax(0,1fr)}
 .g5,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.track>a.tile{flex-basis:calc((100% - var(--g2))/2.3)}
+.car.sq .track>a.tile{flex-basis:calc((100% - 2*var(--g2))/2.6)}
+.cbtn{width:42px;height:42px;margin-top:-21px}
+.cbtn.prev{left:-8px}.cbtn.next{right:-8px}
+.win b{font-size:3rem}.win span{font-size:2.2rem}
 .bio,.feature,.split,.two,.three,.stats{grid-template-columns:minmax(0,1fr)}
 .bio{row-gap:28px}
 .bio .photo{width:min(70%,320px)}
@@ -1481,7 +1509,7 @@ shoot .............. done
 <div class="bootflash" aria-hidden="true"></div>
 
 <div class="herotext">
-<a class="sub hawd" href="#ai">[1st] 날씨 요괴단 숏폼 영상 공모전 대상, 2026.09</a>
+<a class="sub hawd" href="#ai"><b>1st 대상</b>날씨 요괴단 숏폼 영상 공모전, 2026.09</a>
 <h1 class="title" lang="en"><span>AI Artist</span><span>Han Seungho</span></h1>
 <p class="sub">기획, 촬영, 편집, AI 생성까지 영상 제작 전 과정을 직접 진행합니다.</p>
 <nav class="go sub" aria-label="작업 바로가기"><a href="#ai">AI 영상 15편</a><a href="#gif">광고 GIF 200건+</a><a href="#live">실사 촬영 9편</a><a href="#public">공공기관 유튜브 20편+</a></nav>
@@ -1498,7 +1526,7 @@ shoot .............. done
 <p class="lead">촬영 경험을 바탕으로<br>AI 영상을 만듭니다.</p>
 <p class="small">병원, 테크 기업, 광고대행사에서 영상 PD로 일하며 기획, 촬영, 편집을 맡아 왔습니다. 현재는 펫프렌즈 콘텐츠 PD로 광고 영상 대부분을 AI로 제작하고 있습니다. 실사 촬영 경험이 있어 AI 결과물에서 구도, 조명, 움직임이 어색한 부분을 찾아 보정할 수 있습니다.</p>
 <ul class="facts">
-<li><span style="font:inherit;color:inherit">날씨 요괴단 숏폼 영상 공모전 대상</span><span>2026.09</span></li>
+<li><span style="font:inherit;color:inherit"><b class="pt">1st 대상</b> 날씨 요괴단 숏폼 영상 공모전</span><span>2026.09</span></li>
 <li><span style="font:inherit;color:inherit">AI 광고 GIF 누적 200건 이상</span><span>월 20~30건</span></li>
 <li><span style="font:inherit;color:inherit">영상 PD 6년차</span><span>병원, 테크, 광고대행사</span></li>
 </ul>
@@ -1512,10 +1540,11 @@ shoot .............. done
 
 <header class="sh" id="ai" data-path="~/works/ai"><p class="cmd"><span class="pr">&gt;</span> cd ~/works/ai <span class="ok">[ok]</span> 15 films, gif 20-30 per month</p><h2><span class="big" data-dec="AI Films" aria-hidden="true">AI Films</span><span class="kr">AI 영상</span></h2><p class="meta">기획, 이미지와 영상 생성, 편집까지 AI 툴로 제작한 작업입니다.</p></header>
 <div class="feature rv">
-<a class="tile" href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="준비된 자가 미녀를 얻는다"><span class="fr" style="aspect-ratio:9/16"><img src="assets/7c653f834aa1.jpg" alt="빗속에서 나무를 붙잡고 우는 남성이 나오는 수상작 장면"></span><span class="cap"><span class="ct">준비된 자가 미녀를 얻는다</span><span class="cm">short-form, 81s</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="준비된 자가 미녀를 얻는다"><span class="fr" style="aspect-ratio:9/16"><img src="assets/7c653f834aa1.jpg" alt="빗속에서 나무를 붙잡고 우는 남성이 나오는 수상작 장면"><span class="flag"><b>1st</b>대상</span></span><span class="cap"><span class="ct">준비된 자가 미녀를 얻는다</span><span class="cm">short-form, 81s</span></span></a>
 <div class="txt">
 <p class="k">// 날씨 요괴단 숏폼 영상 공모전, 첫화면날씨 주최, 2026년 9월</p>
-<p class="prize"><b>1st</b>대상 <a href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="대상, 준비된 자가 미녀를 얻는다">「준비된 자가 미녀를 얻는다」</a></p>
+<p class="win"><b>1st</b><span>대상</span></p>
+<p class="prize"><a href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="대상, 준비된 자가 미녀를 얻는다">「준비된 자가 미녀를 얻는다」</a></p>
 <p class="small">상금 300만 원은 AI 툴 구독과 학습에 다시 투자했습니다.</p>
 <div><p class="h4">인물 일관성 유지</p><p class="small" style="margin-top:6px">날씨가 바뀌는 장면마다 인물의 외형이 달라지는 문제가 있었습니다. 날씨별 캐릭터 시트를 따로 제작해 영상 끝까지 같은 인물로 유지했습니다.</p></div>
 <div><p class="k" style="margin-bottom:10px">// 만든 순서</p><ol class="seq"><li>기획, Claude</li><li>캐릭터와 배경 시트, Nano Banana</li><li>음성 시트</li><li>영상 생성, Seedance</li><li>업스케일</li><li>편집, 색보정, 자막</li></ol></div>
@@ -1545,18 +1574,7 @@ shoot .............. done
 <ul class="facts"><li><span style="font:inherit;color:inherit">조회수 2만 이상</span><span>광고 집행 없이</span></li><li><span style="font:inherit;color:inherit">협업 제안 2건</span><span>영상 게시 후</span></li></ul>
 </div>
 </div>
-<div class="g5 rv" style="margin-top:calc(var(--g)*1.6)">
-<a class="tile fit" href="assets/12abaa6c14a5.mp4" target="_blank" rel="noopener" data-v="assets/12abaa6c14a5.mp4" data-va="0.7912" data-vt="스펜서 유리 수반"><span class="fr" style="aspect-ratio:9/16"><img src="assets/21968312e34b.jpg" alt="회색 고양이가 유리 수반에서 물을 마시는 광고 장면" loading="lazy"></span><span class="cap"><span class="ct">스펜서 유리 수반</span><span class="cm">특가 광고 21초</span></span></a>
-<a class="tile fit" href="assets/faacbc0d9132.mp4" target="_blank" rel="noopener" data-v="assets/faacbc0d9132.mp4" data-va="0.7912" data-vt="빙글뱅글 숨숨터널"><span class="fr" style="aspect-ratio:9/16"><img src="assets/0ed0ad9dde21.jpg" alt="흰 고양이가 파란 펠트 터널 안에 앉아 있는 광고 장면" loading="lazy"></span><span class="cap"><span class="ct">빙글뱅글 숨숨터널</span><span class="cm">특가 광고 20초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1tcjw4UUEGl84hACAs9w3-zR6-X7OxAMz/view" target="_blank" rel="noopener" data-v="assets/f26d427fdb8b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 B안"><span class="fr" style="aspect-ratio:9/16"><img src="assets/875cb7443b13.jpg" alt="고양이를 안고 웃는 여성이 나오는 3D 그래픽 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 그래픽 B안</span><span class="cm">숏폼 42초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1kxn-vyYcNWSnk_kBxDz7GHTji7G2qoN5/view" target="_blank" rel="noopener" data-v="assets/cb374365e571.mp4" data-va="0.5625" data-vt="바이탈쉴드, 동창회"><span class="fr" style="aspect-ratio:9/16"><img src="assets/bab832058019.jpg" alt="노인 고양이들이 카페 테이블에 둘러앉은 일러스트 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 동창회</span><span class="cm">숏폼 40초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1P88-wh4iywW6f-E95wcxJA0GjeoGHFqb/view" target="_blank" rel="noopener" data-v="assets/960eac64b57a.mp4" data-va="0.5625" data-vt="체크 숨숨터널"><span class="fr" style="aspect-ratio:9/16"><img src="assets/5b87103821e4.jpg" alt="턱시도를 입은 고양이가 연단에서 발표하는 장면" loading="lazy"></span><span class="cap"><span class="ct">체크 숨숨터널</span><span class="cm">17초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1ks17bubEX4m8FljfNzGnhVQoZJWbONVb/view" target="_blank" rel="noopener" data-v="assets/cc7b1ab6958f.mp4" data-va="0.5625" data-vt="묘르신 O/X, 다이어트"><span class="fr" style="aspect-ratio:9/16"><img src="assets/154b9677e2c3.jpg" alt="수의사 가운을 입은 고양이 캐릭터가 설명하는 장면" loading="lazy"></span><span class="cap"><span class="ct">묘르신 O/X, 다이어트</span><span class="cm">AI 캐릭터 립싱크</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1ym2Du5qB2DV9ApBVL1_Yk_QfWXiOKAHL/view" target="_blank" rel="noopener" data-v="assets/e37f8a27e54b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 인터뷰"><span class="fr" style="aspect-ratio:9/16"><img src="assets/cbd5e423b520.jpg" alt="흰 가운을 입은 고양이가 마이크 앞에서 인터뷰하는 AI 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 인터뷰</span><span class="cm">숏폼 34초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1uGUuP9F5xi5kTJ0jrKUwb_sWTIbygl5Y/view" target="_blank" rel="noopener" data-v="assets/2d4e3be0d95e.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 A안"><span class="fr" style="aspect-ratio:9/16"><img src="assets/76e8af33fe34.jpg" alt="수술복을 입은 작은 고양이들이 큰 고양이를 치료하는 3D 그래픽 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 그래픽 A안</span><span class="cm">숏폼 45초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1PQfUaiFvIrpIzTJY_e29PRYhS3bGQFgy/view" target="_blank" rel="noopener" data-v="assets/2760d16484d9.mp4" data-va="0.5625" data-vt="반딧불 낚시대"><span class="fr" style="aspect-ratio:9/16"><img src="assets/47e0f738f97e.jpg" alt="안경을 쓴 고양이가 낚시대 장난감을 들고 있는 장면" loading="lazy"></span><span class="cap"><span class="ct">반딧불 낚시대</span><span class="cm">44초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1oLS-GvJVy2zzubKU63RNYmZeu_1C4IXd/view" target="_blank" rel="noopener" data-v="assets/333ac8de2693.mp4" data-va="0.5625" data-vt="사냥의 정석 낚시대"><span class="fr" style="aspect-ratio:9/16"><img src="assets/4f771cb056d9.jpg" alt="고양이가 바닥에 누워 낚시대 장난감을 가지고 노는 장면" loading="lazy"></span><span class="cap"><span class="ct">사냥의 정석 낚시대</span><span class="cm">28초</span></span></a>
-</div>
+<div class="car v rv" style="margin-top:calc(var(--g)*1.6)"><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track"><a class="tile fit" href="assets/12abaa6c14a5.mp4" target="_blank" rel="noopener" data-v="assets/12abaa6c14a5.mp4" data-va="0.7912" data-vt="스펜서 유리 수반"><span class="fr" style="aspect-ratio:9/16"><img src="assets/21968312e34b.jpg" alt="회색 고양이가 유리 수반에서 물을 마시는 광고 장면" loading="lazy"></span><span class="cap"><span class="ct">스펜서 유리 수반</span><span class="cm">특가 광고 21초</span></span></a><a class="tile fit" href="assets/faacbc0d9132.mp4" target="_blank" rel="noopener" data-v="assets/faacbc0d9132.mp4" data-va="0.7912" data-vt="빙글뱅글 숨숨터널"><span class="fr" style="aspect-ratio:9/16"><img src="assets/0ed0ad9dde21.jpg" alt="흰 고양이가 파란 펠트 터널 안에 앉아 있는 광고 장면" loading="lazy"></span><span class="cap"><span class="ct">빙글뱅글 숨숨터널</span><span class="cm">특가 광고 20초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1tcjw4UUEGl84hACAs9w3-zR6-X7OxAMz/view" target="_blank" rel="noopener" data-v="assets/f26d427fdb8b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 B안"><span class="fr" style="aspect-ratio:9/16"><img src="assets/875cb7443b13.jpg" alt="고양이를 안고 웃는 여성이 나오는 3D 그래픽 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 그래픽 B안</span><span class="cm">숏폼 42초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1kxn-vyYcNWSnk_kBxDz7GHTji7G2qoN5/view" target="_blank" rel="noopener" data-v="assets/cb374365e571.mp4" data-va="0.5625" data-vt="바이탈쉴드, 동창회"><span class="fr" style="aspect-ratio:9/16"><img src="assets/bab832058019.jpg" alt="노인 고양이들이 카페 테이블에 둘러앉은 일러스트 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 동창회</span><span class="cm">숏폼 40초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1P88-wh4iywW6f-E95wcxJA0GjeoGHFqb/view" target="_blank" rel="noopener" data-v="assets/960eac64b57a.mp4" data-va="0.5625" data-vt="체크 숨숨터널"><span class="fr" style="aspect-ratio:9/16"><img src="assets/5b87103821e4.jpg" alt="턱시도를 입은 고양이가 연단에서 발표하는 장면" loading="lazy"></span><span class="cap"><span class="ct">체크 숨숨터널</span><span class="cm">17초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1ks17bubEX4m8FljfNzGnhVQoZJWbONVb/view" target="_blank" rel="noopener" data-v="assets/cc7b1ab6958f.mp4" data-va="0.5625" data-vt="묘르신 O/X, 다이어트"><span class="fr" style="aspect-ratio:9/16"><img src="assets/154b9677e2c3.jpg" alt="수의사 가운을 입은 고양이 캐릭터가 설명하는 장면" loading="lazy"></span><span class="cap"><span class="ct">묘르신 O/X, 다이어트</span><span class="cm">AI 캐릭터 립싱크</span></span></a><a class="tile" href="https://drive.google.com/file/d/1ym2Du5qB2DV9ApBVL1_Yk_QfWXiOKAHL/view" target="_blank" rel="noopener" data-v="assets/e37f8a27e54b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 인터뷰"><span class="fr" style="aspect-ratio:9/16"><img src="assets/cbd5e423b520.jpg" alt="흰 가운을 입은 고양이가 마이크 앞에서 인터뷰하는 AI 영상 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 인터뷰</span><span class="cm">숏폼 34초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1uGUuP9F5xi5kTJ0jrKUwb_sWTIbygl5Y/view" target="_blank" rel="noopener" data-v="assets/2d4e3be0d95e.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 A안"><span class="fr" style="aspect-ratio:9/16"><img src="assets/76e8af33fe34.jpg" alt="수술복을 입은 작은 고양이들이 큰 고양이를 치료하는 3D 그래픽 장면" loading="lazy"></span><span class="cap"><span class="ct">바이탈쉴드, 그래픽 A안</span><span class="cm">숏폼 45초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1PQfUaiFvIrpIzTJY_e29PRYhS3bGQFgy/view" target="_blank" rel="noopener" data-v="assets/2760d16484d9.mp4" data-va="0.5625" data-vt="반딧불 낚시대"><span class="fr" style="aspect-ratio:9/16"><img src="assets/47e0f738f97e.jpg" alt="안경을 쓴 고양이가 낚시대 장난감을 들고 있는 장면" loading="lazy"></span><span class="cap"><span class="ct">반딧불 낚시대</span><span class="cm">44초</span></span></a><a class="tile" href="https://drive.google.com/file/d/1oLS-GvJVy2zzubKU63RNYmZeu_1C4IXd/view" target="_blank" rel="noopener" data-v="assets/333ac8de2693.mp4" data-va="0.5625" data-vt="사냥의 정석 낚시대"><span class="fr" style="aspect-ratio:9/16"><img src="assets/4f771cb056d9.jpg" alt="고양이가 바닥에 누워 낚시대 장난감을 가지고 노는 장면" loading="lazy"></span><span class="cap"><span class="ct">사냥의 정석 낚시대</span><span class="cm">28초</span></span></a></div><button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="cnt"><span>10편</span> 옆으로 넘겨 더 보기 -&gt;</p></div>
 
 <header class="sub3" id="gif"><h3>촬영 없이 만드는 광고 GIF</h3><p class="meta">펫프렌즈 파트너사 제품 광고</p></header>
 <div class="stats rv">
@@ -1570,9 +1588,7 @@ shoot .............. done
 </div>
 <p class="k" style="margin:48px 0 14px">// 제작 과정 예시, 레옹펫 배변패드 리뉴얼</p>
 <div class="rv"><div class="steps"><figure><img src="assets/0e8df1cb3c02.jpg" alt="연보라 배경에서 촬영한 레옹펫 배변패드 대형과 소형 제품 원본 사진" loading="lazy"><figcaption><b>1</b><span>제품만 촬영</span></figcaption></figure><figure><img src="assets/17543eedd539.jpg" alt="대리석 바닥에 제품 두 봉지와 패드를 놓은 AI 생성 제품컷" loading="lazy"><figcaption><b>2</b><span>AI로 제품컷 생성</span></figcaption></figure><figure><video data-loop="1" src="assets/8e1617586182.mp4" poster="assets/90c7ae550d47.jpg" autoplay muted loop playsinline preload="metadata" aria-label="패드에 부은 파란 액체가 스며드는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 흡수</span></figcaption></figure><figure><video data-loop="1" src="assets/6cdcbe4f9de5.mp4" poster="assets/6336239738b8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="흰 강아지가 패드 위를 걸어가는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 강아지</span></figcaption></figure><figure><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" style="display:block" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cb2b80770338.jpg"><img src="assets/e04ffac238da.gif" alt="세 장면이 이어지는 레옹펫 배변패드 최종 광고 GIF" loading="lazy"></picture></a><figcaption><b>4</b><span><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼">보정 후 최종 GIF</a></span></figcaption></figure></div></div>
-<div class="g5 rv" style="margin-top:calc(var(--g)*1.6)">
-<a class="tile" href="https://drive.google.com/file/d/1Iu7pnhCcQ84BnoK9gsceX-zKR_tYqRfz/view" target="_blank" rel="noopener" data-v="assets/14c98cc3eaa4.mp4" data-va="1.0000" data-vl="1" data-vt="개님의과자 롤롤이"><span class="fr" style="aspect-ratio:1/1"><img src="assets/07336ef5afd7.webp" alt="강아지가 간식을 물고 있는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">개님의과자 롤롤이</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1GKs25DVUDnE3ZlgFC4a4sNGmVGdRz3V7/view" target="_blank" rel="noopener" data-v="assets/9720b43aaa06.mp4" data-va="1.0000" data-vl="1" data-vt="개님의껌 레틀즈볼"><span class="fr" style="aspect-ratio:1/1"><img src="assets/a4ad6f1d52da.webp" alt="강아지가 덴탈껌을 씹는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">개님의껌 레틀즈볼</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1Q-WhahDuoSoWI5J4gMr-Hmm1yRWiW-MY/view" target="_blank" rel="noopener" data-v="assets/67a3c44b6c24.mp4" data-va="1.0000" data-vl="1" data-vt="닥터페트라 펫즐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/548a02c6c211.webp" alt="강아지 이빨이 껌을 무는 장면을 가까이서 보여주는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">닥터페트라 펫즐</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1c0Nn9PElqHF9Z0FYigYQ5yabW0mXbmML/view" target="_blank" rel="noopener" data-v="assets/cd528ef6bf91.mp4" data-va="1.0000" data-vl="1" data-vt="닥터바이오펫 육포스틱"><span class="fr" style="aspect-ratio:1/1"><img src="assets/141b8fb15809.webp" alt="육포 스틱을 손으로 찢어 강아지에게 주는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">닥터바이오펫 육포스틱</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17gfXc1szNcPGZDjP2GE77mSs05zw4NIL/view" target="_blank" rel="noopener" data-v="assets/d0fa0dfd669c.mp4" data-va="1.0000" data-vl="1" data-vt="두잇 스크래쳐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/e5c56e77aff4.webp" alt="고양이가 스크래쳐를 긁는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">두잇 스크래쳐</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1QQoyldYcJYosALfs4inDbXQj0pBSKett/view" target="_blank" rel="noopener" data-v="assets/23204e509684.mp4" data-va="1.0000" data-vl="1" data-vt="오리젠 캣"><span class="fr" style="aspect-ratio:1/1"><img src="assets/24749561f3ce.webp" alt="고양이 사료 패키지와 사료를 먹는 고양이가 나오는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">오리젠 캣</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17GfobxF21yvxrfe7X__N6iD7NlRYqzO5/view" target="_blank" rel="noopener" data-v="assets/94da1425e864.mp4" data-va="1.0000" data-vl="1" data-vt="조공 오메가3"><span class="fr" style="aspect-ratio:1/1"><img src="assets/8432622b467b.webp" alt="오메가3 영양제 패키지와 고양이가 나오는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">조공 오메가3</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1I8OHegkerR-njCmkU-oPh4CohWNAx5sv/view" target="_blank" rel="noopener" data-v="assets/329dde6204a5.mp4" data-va="1.0000" data-vl="1" data-vt="바이오페티스 티어 파우더"><span class="fr" style="aspect-ratio:1/1"><img src="assets/41eac63c2387.webp" alt="브러시로 파우더를 묻혀 강아지 눈가에 바르는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">바이오페티스 티어 파우더</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1kPaVV1qC8YKp3DcMQ08tn_yMRdJUBmzf/view" target="_blank" rel="noopener" data-v="assets/3f014aff7ecb.mp4" data-va="1.0000" data-vl="1" data-vt="위시본 독 연어"><span class="fr" style="aspect-ratio:1/1"><img src="assets/09e1fc84ed9c.webp" alt="초원 위 사료 패키지에서 그릇에 사료가 쏟아지고 강아지가 먹는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">위시본 독 연어</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1pvrnmSjzE_2DXXoEKGIpbQ9Gl--CW1MZ/view" target="_blank" rel="noopener" data-v="assets/99dfee843daf.mp4" data-va="1.0000" data-vl="1" data-vt="집사의반격 뚝딱스크래쳐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/e99478e58b72.webp" alt="원통형 스크래쳐 위에 고양이가 누워 있고 상판을 바꿔 끼우는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">집사의반격 뚝딱스크래쳐</span><span class="cm">광고 GIF</span></span></a>
-</div>
+<div class="car sq rv" style="margin-top:calc(var(--g)*1.6)"><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track"><a class="tile" href="https://drive.google.com/file/d/1Iu7pnhCcQ84BnoK9gsceX-zKR_tYqRfz/view" target="_blank" rel="noopener" data-v="assets/14c98cc3eaa4.mp4" data-va="1.0000" data-vl="1" data-vt="개님의과자 롤롤이"><span class="fr" style="aspect-ratio:1/1"><img src="assets/07336ef5afd7.webp" alt="강아지가 간식을 물고 있는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">개님의과자 롤롤이</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1GKs25DVUDnE3ZlgFC4a4sNGmVGdRz3V7/view" target="_blank" rel="noopener" data-v="assets/9720b43aaa06.mp4" data-va="1.0000" data-vl="1" data-vt="개님의껌 레틀즈볼"><span class="fr" style="aspect-ratio:1/1"><img src="assets/a4ad6f1d52da.webp" alt="강아지가 덴탈껌을 씹는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">개님의껌 레틀즈볼</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1Q-WhahDuoSoWI5J4gMr-Hmm1yRWiW-MY/view" target="_blank" rel="noopener" data-v="assets/67a3c44b6c24.mp4" data-va="1.0000" data-vl="1" data-vt="닥터페트라 펫즐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/548a02c6c211.webp" alt="강아지 이빨이 껌을 무는 장면을 가까이서 보여주는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">닥터페트라 펫즐</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1c0Nn9PElqHF9Z0FYigYQ5yabW0mXbmML/view" target="_blank" rel="noopener" data-v="assets/cd528ef6bf91.mp4" data-va="1.0000" data-vl="1" data-vt="닥터바이오펫 육포스틱"><span class="fr" style="aspect-ratio:1/1"><img src="assets/141b8fb15809.webp" alt="육포 스틱을 손으로 찢어 강아지에게 주는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">닥터바이오펫 육포스틱</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17gfXc1szNcPGZDjP2GE77mSs05zw4NIL/view" target="_blank" rel="noopener" data-v="assets/d0fa0dfd669c.mp4" data-va="1.0000" data-vl="1" data-vt="두잇 스크래쳐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/e5c56e77aff4.webp" alt="고양이가 스크래쳐를 긁는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">두잇 스크래쳐</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1QQoyldYcJYosALfs4inDbXQj0pBSKett/view" target="_blank" rel="noopener" data-v="assets/23204e509684.mp4" data-va="1.0000" data-vl="1" data-vt="오리젠 캣"><span class="fr" style="aspect-ratio:1/1"><img src="assets/24749561f3ce.webp" alt="고양이 사료 패키지와 사료를 먹는 고양이가 나오는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">오리젠 캣</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17GfobxF21yvxrfe7X__N6iD7NlRYqzO5/view" target="_blank" rel="noopener" data-v="assets/94da1425e864.mp4" data-va="1.0000" data-vl="1" data-vt="조공 오메가3"><span class="fr" style="aspect-ratio:1/1"><img src="assets/8432622b467b.webp" alt="오메가3 영양제 패키지와 고양이가 나오는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">조공 오메가3</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1I8OHegkerR-njCmkU-oPh4CohWNAx5sv/view" target="_blank" rel="noopener" data-v="assets/329dde6204a5.mp4" data-va="1.0000" data-vl="1" data-vt="바이오페티스 티어 파우더"><span class="fr" style="aspect-ratio:1/1"><img src="assets/41eac63c2387.webp" alt="브러시로 파우더를 묻혀 강아지 눈가에 바르는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">바이오페티스 티어 파우더</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1kPaVV1qC8YKp3DcMQ08tn_yMRdJUBmzf/view" target="_blank" rel="noopener" data-v="assets/3f014aff7ecb.mp4" data-va="1.0000" data-vl="1" data-vt="위시본 독 연어"><span class="fr" style="aspect-ratio:1/1"><img src="assets/09e1fc84ed9c.webp" alt="초원 위 사료 패키지에서 그릇에 사료가 쏟아지고 강아지가 먹는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">위시본 독 연어</span><span class="cm">광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1pvrnmSjzE_2DXXoEKGIpbQ9Gl--CW1MZ/view" target="_blank" rel="noopener" data-v="assets/99dfee843daf.mp4" data-va="1.0000" data-vl="1" data-vt="집사의반격 뚝딱스크래쳐"><span class="fr" style="aspect-ratio:1/1"><img src="assets/e99478e58b72.webp" alt="원통형 스크래쳐 위에 고양이가 누워 있고 상판을 바꿔 끼우는 광고 GIF" loading="lazy"></span><span class="cap"><span class="ct">집사의반격 뚝딱스크래쳐</span><span class="cm">광고 GIF</span></span></a></div><button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="cnt"><span>10건</span> 옆으로 넘겨 더 보기 -&gt;</p></div>
 
 <header class="sub3" id="auto"><h3>반복 업무 자동화</h3><p class="meta">반복되는 제작 업무는 Claude로 프로그램과 스킬을 직접 만들어 자동화했습니다. 설정과 파일만 넣으면 결과물이 나오도록 구성했습니다.</p></header>
 <div class="three rv">
@@ -1789,6 +1805,16 @@ if (p < 1) requestAnimationFrame(step); else el.textContent = final;
 };
 requestAnimationFrame(step);
 }
+carState() {
+var cars = this.root().querySelectorAll ? this.root().querySelectorAll('.car') : [];
+for (var i = 0; i < cars.length; i++) {
+var t = cars[i].querySelector('.track');
+if (!t) continue;
+var max = t.scrollWidth - t.clientWidth;
+var at = max <= 4 ? 'none' : (t.scrollLeft <= 8 ? 'start' : (t.scrollLeft >= max - 8 ? 'end' : 'mid'));
+if (cars[i].getAttribute('data-at') !== at) cars[i].setAttribute('data-at', at);
+}
+}
 markNav() {
 var r = this.root();
 var links = r.querySelectorAll ? r.querySelectorAll('[data-nav]') : [];
@@ -1885,6 +1911,7 @@ var p = v.play();
 if (p && p.catch) p.catch(function () {});
 }
 if (v) { var s = Math.floor(v.currentTime || 0); if (s !== self._sec) { self._sec = s; self.setState({ sec: s }); } }
+self.carState();
 var loops = self.root().querySelectorAll('video[data-loop]');
 for (var i = 0; i < loops.length; i++) {
 var w = loops[i];
@@ -1969,6 +1996,18 @@ if (ok) { done(); return; }
 try {
 if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () {}); }
 } catch (err) {}
+},
+carMove: function (e) {
+var b = e && (e.currentTarget || e.target);
+if (b && b.closest) b = b.closest('.cbtn');
+if (!b) return;
+var car = b.closest('.car');
+var t = car && car.querySelector('.track');
+if (!t) return;
+var dir = b.getAttribute('data-dir') === '-1' ? -1 : 1;
+var step = Math.max(220, t.clientWidth - 150);
+try { t.scrollBy({ left: dir * step, behavior: self._still ? 'auto' : 'smooth' }); } catch (err) { t.scrollLeft += dir * step; }
+setTimeout(function () { self.carState(); }, 520);
 },
 toggleSound: function () {
 var v = self.getVideo();
