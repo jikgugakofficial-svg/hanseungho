@@ -266,10 +266,11 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 /* when icons are present, show icons only */
 .orbit3d .tl:has(img){padding:0;background:none}
 .orbit3d .tl:has(img) .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.world .orbit3d .tl img{width:56px;height:56px;margin:0;border-radius:13px}
-.world .orbit3d .tl[data-ring="1"] img{width:48px;height:48px;border-radius:11px}
-.world .orbit3d .tl[data-ring="2"] img{width:42px;height:42px;border-radius:10px}
-@media (max-width:1000px){.world .orbit3d .tl img{width:38px;height:38px;border-radius:9px}.world .orbit3d .tl[data-ring="1"] img{width:33px;height:33px}.world .orbit3d .tl[data-ring="2"] img{width:29px;height:29px}}
+.world .orbit3d .tl img{box-sizing:border-box;width:56px;height:56px;margin:0;padding:17%;border-radius:22.5%;background:#FFFFFF;object-fit:contain;border:1px solid rgba(14,14,14,.07);box-shadow:0 1px 2px rgba(14,14,14,.08),0 6px 14px rgba(14,14,14,.10)}
+.world .orbit3d .tl img:is([src$="illustrator.png"],[src$="photoshop.png"],[src$="after-effects.png"],[src$="premiere-pro.png"],[src$="higgsfield.jpg"],[src$="comfyUI.png"]){padding:0;border:0;object-fit:cover}
+.world .orbit3d .tl[data-ring="1"] img{width:48px;height:48px}
+.world .orbit3d .tl[data-ring="2"] img{width:42px;height:42px}
+@media (max-width:1000px){.world .orbit3d .tl img{width:38px;height:38px}.world .orbit3d .tl[data-ring="1"] img{width:33px;height:33px}.world .orbit3d .tl[data-ring="2"] img{width:29px;height:29px}}
 
 /* lists: hovering one dims the rest, the row gets a green arrow */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
