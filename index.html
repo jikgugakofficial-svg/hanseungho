@@ -351,6 +351,8 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .cu{--n:var(--to);counter-reset:n var(--n);transition:--n 1.4s cubic-bezier(.22,1,.36,1)}
 .cu::after{content:counter(n)}
 .world[data-js="1"] .rv:not([data-in]) .cu{--n:0}
+.world[data-js="1"] .big:not([data-dec-on]){opacity:.12}
+.big{transition:opacity .25s var(--ease)}
 .rv{opacity:1}
 .world[data-js="1"] .rv:not([data-in]){opacity:0;transform:translateY(24px)}
 .rv{transition:opacity .8s var(--ease),transform .9s var(--ease)}
@@ -1875,7 +1877,8 @@ decode(el) {
 var final = el.getAttribute('data-dec') || el.textContent;
 if (this._still) { el.textContent = final; return; }
 var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#';
-var start = performance.now(), dur = 420;
+el.setAttribute('data-dec-on', '1');
+var start = performance.now(), dur = Math.max(360, final.length * 50);
 var step = function (now) {
 var p = Math.min(1, (now - start) / dur);
 var keep = Math.floor(final.length * p);
@@ -2063,20 +2066,29 @@ if (!this._still && 'IntersectionObserver' in window) {
 this.setState({ js: true });
 setTimeout(function () {
 var rt = self.root();
-var els = rt.querySelectorAll('.rv,.big');
+var els = rt.querySelectorAll('.rv');
 var io = new IntersectionObserver(function (entries) {
 entries.forEach(function (e) {
 if (!e.isIntersecting) return;
 io.unobserve(e.target);
-if (e.target.classList.contains('big')) self.decode(e.target);
-else e.target.setAttribute('data-in', '1');
+e.target.setAttribute('data-in', '1');
 });
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
 for (var i = 0; i < els.length; i++) io.observe(els[i]);
 self._io = io;
+var bigs = rt.querySelectorAll('.big');
+var io2 = new IntersectionObserver(function (entries) {
+entries.forEach(function (e) {
+if (!e.isIntersecting) return;
+io2.unobserve(e.target);
+self.decode(e.target);
+});
+}, { rootMargin: '0px 0px -30% 0px', threshold: 0 });
+for (var b = 0; b < bigs.length; b++) io2.observe(bigs[b]);
+self._io2 = io2;
 self._safety = setInterval(function () {
 for (var j = 0; j < els.length; j++) {
-if (els[j].classList.contains('big') || els[j].hasAttribute('data-in')) continue;
+if (els[j].hasAttribute('data-in')) continue;
 if (els[j].getBoundingClientRect().bottom < 0) els[j].setAttribute('data-in', '1');
 }
 }, 1200);
@@ -2130,6 +2142,7 @@ componentWillUnmount() {
 clearInterval(this._timer);
 clearInterval(this._safety);
 if (this._io) this._io.disconnect();
+if (this._io2) this._io2.disconnect();
 window.removeEventListener('mousemove', this._onMove);
 this.endIntro();
 window.removeEventListener('keydown', this._onLbKey, true);
