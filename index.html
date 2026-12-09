@@ -13,1873 +13,362 @@
 <meta property="og:image" content="https://jikgugakofficial-svg.github.io/hanseungho/og.jpg">
 <meta property="og:url" content="https://jikgugakofficial-svg.github.io/hanseungho/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322E584'/%3E%3Cpath d='M20 22l10 10-10 10M34 42h12' fill='none' stroke='%230A0A0A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,sans-serif' font-size='30' fill='%23fff' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
 <style>
-html{background:#000000;color-scheme:dark;-webkit-text-size-adjust:100%}
+html{background:#000000;color-scheme:light;-webkit-text-size-adjust:100%}
 
-@font-face{font-family:'HSH Sans';font-weight:400 900;font-style:normal;font-display:swap;src:url(assets/f3fcad2ac2fd.woff2) format('woff2')}
-@font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/3667d8253001.woff2) format('woff2')}
-body{margin:0;background:#000000}
-a{color:#EAF2EC}a:hover{color:#22E584}
-.mono{font-family:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:0;font-feature-settings:"zero" 1,"tnum" 1}
-.disp{font-family:'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800;letter-spacing:-.045em;text-wrap:balance;font-feature-settings:"tnum" 1}
-.disp.title{font-weight:900;letter-spacing:-.05em;word-spacing:.06em}
-.disp.dec{letter-spacing:-.055em;word-spacing:.05em}
-.mail{justify-self:start;font-size:clamp(1.1rem,2.6vw,1.9rem);color:#22E584;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;word-break:break-all}
-.mail:hover{color:#EAF2EC}
-::selection{background:#22E584;color:#000000}
-h3.disp{font-weight:700;letter-spacing:-.035em}
-p{text-wrap:pretty}
-[id]{scroll-margin-top:76px}
-/* 바로가기: 첫 화면과 소개 사이, 가운데 */
-.jump{position:sticky;top:14px;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:fit-content;max-width:calc(100% - 24px);margin:40px auto 0;padding:6px;box-sizing:border-box;border-radius:999px;overflow:hidden;background:rgba(20,22,21,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(234,242,236,.1)}
-.jump a{display:flex;align-items:center;min-height:40px;box-sizing:border-box;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.015em;color:#DDE4DF;text-decoration:none;transition:background .2s ease,color .2s ease}
-.jump a:hover,.jump a:focus-visible{background:#22E584;color:#0A0A0A}
-.gridbg{background-image:none}
+@font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/28fab6fe2ed6.woff2) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/99e9a6ec4e4b.woff2) format('woff2')}
+:root{--ground:#FFFFFF;--ink:#000000;--soft:#A9A9A9;--meta:#767676;--bar:#000000;--bar-h:50px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1400px,73vw);--g:calc(var(--w)*.053);--g2:calc(var(--w)*.022);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR','Pretendard',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+body{margin:0;background:#FFFFFF}
+.world{min-height:100vh;background:var(--ground);color:var(--ink);font:400 15px/1.75 var(--kr);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+.world ::selection{background:#000;color:#fff}
+.world a{color:inherit}
+.world p{margin:0;text-wrap:pretty}
+.world h1,.world h2,.world h3,.world h4{margin:0;font-weight:300}
+.c{font-family:var(--cond);font-weight:300;text-transform:uppercase;letter-spacing:0}
+[id]{scroll-margin-top:calc(var(--bar-h) + 24px)}
 
-/* 첫 화면: 뷰파인더와 터미널 */
-.stage{position:relative;width:100%;aspect-ratio:16/9;min-height:540px;max-height:780px;overflow:hidden;background:#000000}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 3px,rgba(0,0,0,.2) 3px 4px)}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 60%),linear-gradient(to bottom,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 26%)}
-.corner{position:absolute;width:30px;height:30px;border:1px solid rgba(234,242,236,.75);pointer-events:none}
-.rec{display:inline-block;width:11px;height:11px;border-radius:50%;background:#FFD43B;animation:blink 1.2s steps(1) infinite}
-.term{position:absolute;left:clamp(20px,4vw,56px);top:clamp(64px,9vw,104px);padding:14px 18px;background:rgba(0,0,0,.78);border:1px solid #1F2421;font-size:15px;line-height:1.75;color:#22E584;white-space:nowrap}
-.term .out{color:#EAF2EC}
-.t1{animation:type .45s steps(8) .3s both}
-.o1{animation:show .01s linear .85s both}
-.t2{animation:type .4s steps(8) 1.25s both}
-.o2{animation:show .01s linear 1.75s both}
-.t3{animation:type .7s steps(19) 2.15s both}
-.o3{animation:show .01s linear 2.95s both}
-.cur{display:inline-block;width:.6em;height:1.05em;margin-left:4px;background:#22E584;vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+/* letterbox bars */
+.bar{position:fixed;left:0;right:0;z-index:30;height:var(--bar-h);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 15px;background:var(--bar);color:var(--soft);font:300 14px/1 var(--cond);text-transform:uppercase}
+.bar.top{top:0}
+.bar.bot{bottom:0;justify-content:flex-end;font-size:12px}
+.bar a{color:var(--soft);text-decoration:none;transition:color var(--dur) var(--ease)}
+.bar a:hover,.bar a[aria-current]{color:#FFFFFF}
+.bar .home{color:#FFFFFF}
+.bar nav{display:flex;gap:16px}
+.bar a:focus-visible,.bar button:focus-visible{outline:1px solid #FFFFFF;outline-offset:4px}
+.bar.bot a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bar.bot span{color:var(--soft)}
 
-/* 인트로: 직접 타이핑 → 실행 → 터미널 글자가 화면을 덮음 → 글자 안으로 쇼릴이 비쳐 보이며 영상으로 바뀜 */
-.stage{isolation:isolate}
-.veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:#FFFFFF;animation:veilout .5s ease 8.60s both}
-.boot{position:absolute;inset:0;z-index:4;overflow:hidden;letter-spacing:0;background:#000000;color:#22E584;mix-blend-mode:multiply;text-shadow:0 0 10px rgba(34,229,132,.6);-webkit-text-stroke:0 #FFFFFF;cursor:pointer;animation:towhite .5s ease 8.60s both,fillup 1.00s cubic-bezier(.5,0,.9,.5) 8.90s both}
-.typed{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);top:15%;font:500 clamp(14px,2.3vw,31px)/1.25 'HSH Mono','Geist Mono',ui-monospace,monospace;animation:lift .7s cubic-bezier(.6,0,1,.5) 7.50s both}
-.typed .ln{height:1.25em;margin-bottom:.62em;white-space:nowrap}
-.ty{display:inline-block;height:1.25em;width:0;overflow:hidden;white-space:pre;vertical-align:top;border-right:.6em solid transparent;margin-right:-.6em}
-.l1{animation:wl1 0.25s steps(8,end) 0.30s both,cur 0.80s linear 0.00s}
-@keyframes wl1{from{width:0}to{width:8ch}}
-.l2a{animation:wl2a 0.60s steps(25,end) 0.80s both,cur 0.60s linear 0.80s}
-@keyframes wl2a{from{width:0}to{width:25ch}}
-.l2c{animation:wl2c 0.20s steps(7,end) 2.45s both,cur 0.50s linear 2.45s}
-@keyframes wl2c{from{width:0}to{width:7ch}}
-.l3{animation:wl3 1.15s steps(50,end) 2.95s both,cur 1.45s linear 2.95s}
-@keyframes wl3{from{width:0}to{width:50ch}}
-.l4{animation:wl4 1.00s steps(43,end) 4.40s both,cur 1.30s linear 4.40s}
-@keyframes wl4{from{width:0}to{width:43ch}}
-.l5{animation:wl5 0.60s steps(25,end) 5.70s both,cur 1.05s linear 5.70s}
-@keyframes wl5{from{width:0}to{width:25ch}}
-.l6{animation:wl6 0.45s steps(18,end) 6.75s both,cur 0.75s linear 6.75s}
-@keyframes wl6{from{width:0}to{width:18ch}}
-.l2b{animation:typo 1s steps(7,end) 1.4s both,cur 1.05s linear 1.4s}
-@keyframes typo{0%{width:0}20%{width:7ch}70%{width:7ch}100%{width:0}}
-@keyframes cur{from{border-right-color:#22E584}to{border-right-color:#22E584}}
-.skiphint{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,3vw,40px);font:500 13px 'HSH Mono','Geist Mono',ui-monospace,monospace;color:#93A49A;text-shadow:none;animation:hide .2s linear 7.50s both}
-.flood{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3%;padding:0 clamp(20px,5vw,72px);box-sizing:border-box}
-.flood pre{flex:1 1 0;min-width:0;margin:0;font:500 clamp(10px,1.1vw,17px)/1.6 'HSH Mono','Geist Mono',ui-monospace,monospace;white-space:pre;transform:translateY(100%)}
-.flood pre b{font-weight:700}
-.flood .c1{animation:rise 2.45s cubic-bezier(.3,.25,.7,.75) 7.50s both}
-.flood .c2{animation:rise 2.30s cubic-bezier(.35,.2,.75,.7) 7.60s both}
-.flood .c3{animation:rise 2.20s cubic-bezier(.3,.3,.7,.8) 7.68s both}
-.flood.fine{gap:2%;opacity:.75}
-.flood.fine pre{font-size:clamp(8px,.78vw,12px);line-height:1.5}
-.flood.fine .f1{animation:rise 2.10s cubic-bezier(.3,.2,.75,.75) 7.70s both}
-.flood.fine .f2{animation:rise 2.00s cubic-bezier(.3,.2,.75,.75) 7.80s both}
-.flood.fine .f3{animation:rise 2.15s cubic-bezier(.3,.2,.75,.75) 7.65s both}
-.flood.fine .f4{animation:rise 1.95s cubic-bezier(.3,.2,.75,.75) 7.85s both}
-.bootflash{position:absolute;inset:0;z-index:5;pointer-events:none;background:#22E584;opacity:0;animation:bflash .3s ease-out 7.50s both}
-.title{animation:glitch .85s linear 9.70s both}
-.sub{animation:show .6s ease 10.35s both}
-.hud{animation:show .4s ease 9.70s both}
-@keyframes rise{from{transform:translateY(100%)}to{transform:translateY(0)}}
-@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-320%)}}
-@keyframes veilout{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
-@keyframes towhite{from{color:#22E584;text-shadow:0 0 10px rgba(34,229,132,.6)}to{color:#FFFFFF;text-shadow:0 0 12px #FFFFFF}}
-@keyframes fillup{0%{-webkit-text-stroke-width:0;background-color:#000000;visibility:visible}60%{-webkit-text-stroke-width:.45em;background-color:#3A3A3A}100%{-webkit-text-stroke-width:.9em;background-color:#FFFFFF;visibility:hidden}}
-@keyframes bflash{0%{opacity:0}30%{opacity:.4}100%{opacity:0}}
-@keyframes hide{to{opacity:0}}
-/* 디지털 세계: 화면 전체 주사선, 흐르는 격자, 바닥 격자, 데이터 레일 */
-.world{position:relative;isolation:isolate}
-@keyframes drift{to{background-position:0 64px,0 64px}}
-.floor{position:relative;height:230px;overflow:hidden;perspective:320px;background:#000000}
-.floor .plane{position:absolute;left:-60%;right:-60%;top:38px;height:300%;transform-origin:50% 0;transform:rotateX(74deg);background-image:linear-gradient(rgba(34,229,132,.7) 2px,transparent 2px),linear-gradient(90deg,rgba(34,229,132,.7) 2px,transparent 2px);background-size:72px 72px;animation:floor 1.4s linear infinite}
-.floor::before{content:"";position:absolute;left:0;right:0;top:36px;height:2px;z-index:1;background:#22E584;box-shadow:0 0 24px 6px rgba(34,229,132,.6)}
-.floor::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,#000000 0,#000000 36px,rgba(0,0,0,.2) 50%,#000000 100%)}
-@keyframes floor{to{background-position:0 72px,0 0}}
-.rail{position:absolute;top:1180px;bottom:120px;width:16px;overflow:hidden;opacity:.34;pointer-events:none;z-index:-1}
-.rail span{display:block;writing-mode:vertical-rl;font:11px/16px 'HSH Mono','Geist Mono',ui-monospace,monospace;color:#22E584;white-space:nowrap;letter-spacing:.2em;animation:stream 46s linear infinite}
-@keyframes stream{to{transform:translateY(-50%)}}
-@media (max-width:1100px){.rail{display:none}}
-.glow{letter-spacing:.02em}
-a.tile{box-shadow:none}
-@supports (animation-timeline: view()){
-@keyframes decode{from{clip-path:inset(0 100% 0 0);opacity:.15;letter-spacing:.3em}to{clip-path:inset(0 0 0 0);opacity:1;letter-spacing:0}}
-}
-@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes show{from{opacity:0}to{opacity:1}}
-@keyframes blink{50%{opacity:0}}
-@keyframes glitch{
-0%{opacity:0;transform:translateX(-18px) skewX(-10deg);text-shadow:-8px 0 #22E584,8px 0 #FFD43B;clip-path:inset(0 0 0 0)}
-12%{opacity:1;transform:translateX(10px) skewX(6deg);text-shadow:8px 0 #22E584,-8px 0 #FFD43B}
-24%{opacity:1;transform:translateX(-6px);clip-path:inset(0 0 55% 0)}
-36%{opacity:1;transform:translateX(5px);clip-path:inset(42% 0 0 0);text-shadow:-5px 0 #22E584,5px 0 #FFD43B}
-48%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
-64%{opacity:1;text-shadow:3px 0 #22E584,-3px 0 #FFD43B}
-100%{opacity:1;transform:none;text-shadow:none;clip-path:inset(0 0 0 0)}}
-.snd{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,3vw,40px);min-height:44px;padding:0 18px;background:rgba(0,0,0,.7);border:1px solid #22E584;color:#22E584;font:600 15px 'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.015em;cursor:pointer}
-.snd:hover{background:#22E584;color:#000000}
-.snd:focus-visible{outline:3px solid #FFD43B;outline-offset:2px}
+main{display:block;width:var(--w);margin:0 auto;padding:calc(var(--bar-h) + 50px) 0 calc(var(--bar-h) + 120px)}
 
-/* 작품 그리드 */
-.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 12px;box-sizing:border-box}
-.reel8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;padding:0 12px;box-sizing:border-box}
-@media (max-width:900px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.reel8{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:520px){.reel8{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.reel8.n10{grid-template-columns:repeat(10,minmax(0,1fr))}
-@media (max-width:900px){.reel8.n10{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (max-width:520px){.reel8.n10{grid-template-columns:repeat(2,minmax(0,1fr))}}
-a.tile{position:relative;display:block;overflow:hidden;background:#0D0F0E;color:#FFFFFF;text-decoration:none}
-a.tile:hover{color:#FFFFFF}
+/* names and headings */
+.name{font:300 45px/45px var(--cond);text-transform:uppercase}
+.lede{margin-top:6px;font-size:13px;line-height:1.5;color:var(--meta)}
+.sh2{margin:170px 0 34px}
+.sh2 h2{font:300 44px/1.05 var(--kr);letter-spacing:-.025em}
+.sh3{margin:110px 0 30px}
+.sh3 h3{font:300 26px/1.25 var(--kr);letter-spacing:-.02em}
+.meta{margin-top:8px;font-size:13px;line-height:1.55;color:var(--meta)}
+
+/* stills */
+a.tile{position:relative;display:block;overflow:hidden;background:#000000;color:#FFFFFF;text-decoration:none;outline:2px solid transparent;outline-offset:-2px;transition:outline-color var(--dur) var(--ease)}
 a.tile picture{display:block;width:100%;height:100%}
-a.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity var(--dur) var(--ease)}
 a.tile.fit img{object-fit:contain}
-.cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:rgba(0,0,0,.84);color:#FFFFFF}
-.cap .t{font-weight:700;font-size:clamp(.95rem,1.4vw,1.2rem);line-height:1.3}
-.cap .m{font-size:13px;font-weight:500;color:#B9C6BD}
-/* 첫 화면 수상 배지 */
-.hawd{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 7px;border-radius:999px;background:rgba(10,10,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-weight:600;font-size:clamp(.84rem,1.25vw,1.02rem);letter-spacing:-.02em;text-decoration:none}
-.hawd b{padding:3px 10px;border-radius:999px;background:#22E584;color:#0A0A0A;font-weight:800}
-.hawd:hover,.hawd:focus-visible{background:#22E584;color:#0A0A0A}
-.hawd:hover b,.hawd:focus-visible b{background:#0A0A0A;color:#22E584}
-/* 작품 3개만 보여 주는 줄 */
-.reel.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:900px){.reel.n3{grid-template-columns:minmax(0,1fr)}}
-.more{max-width:1200px;margin:18px auto 0;padding:0 24px;box-sizing:border-box;color:#93A49A;font-size:15px;line-height:1.9}
-.more a{color:#EAF2EC;text-decoration:underline;text-decoration-color:#3A423D;text-underline-offset:4px}
-.more a:hover,.more a:focus-visible{color:#22E584;text-decoration-color:#22E584}
-.tp.main{background:#22E584;color:#0A0A0A}
-.au{background:#111312;border-radius:28px;padding:clamp(20px,4vw,48px)}
-.aug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-@media (max-width:900px){.aug{grid-template-columns:minmax(0,1fr)}}
-.auc{display:flex;flex-direction:column;min-width:0;background:#0C0E0D;border:1px solid #1F2421;border-radius:20px;overflow:hidden}
-.auv{padding:14px;background:#0A0B0A;border-bottom:1px solid #1F2421}
-.auv svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;font-family:inherit}
-.aub{padding:18px 20px 22px}
-.auk{display:inline-block;padding:5px 10px;border-radius:999px;background:#1B1E1C;font-size:12px;font-weight:600;color:#B9C6BD}
-.auc h4{margin:12px 0 0;font-size:1.2rem;font-weight:700;line-height:1.35}
-.auf{display:grid;gap:10px;margin:14px 0 0}
-.auf div{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;align-items:baseline}
-.auf dt{font-size:13px;font-weight:600;color:#22E584}
-.auf dd{margin:0;font-size:15px;line-height:1.55;color:#D5DDD8}
-.reel8 .cap .t{font-size:14px}
+.cap{position:absolute;left:18px;right:18px;bottom:14px;display:grid;font:300 17px/24px var(--kr);letter-spacing:-.01em;color:#FFFFFF;opacity:0;transition:opacity var(--dur) var(--ease);pointer-events:none}
+.cap span+span{font-size:14px;line-height:20px}
 @media (hover:hover){
-.cap{top:auto;justify-content:flex-end;align-items:flex-start;text-align:left;padding:56px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0));opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1)}
-a.tile:hover .cap,a.tile:focus-visible .cap{opacity:1;transform:none}
-a.tile:hover img{transform:scale(1.04)}
+a.tile:hover,a.tile:focus-visible{outline-color:#C8C8C8}
+a.tile:hover img,a.tile:focus-visible img{opacity:.55}
+a.tile:hover .cap,a.tile:focus-visible .cap{opacity:1}
 }
-a.tile:focus-visible{outline:3px solid #FFD43B;outline-offset:-3px}
-.lab{position:absolute;top:10px;left:10px;z-index:1;padding:3px 9px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#EAF2EC;font:600 13px/1.5 'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em}
-.lab.y{background:#FFD43B;color:#000000;font-weight:600}
-.feat{grid-column:span 2;grid-row:span 2}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.steps img,.steps video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#0D0F0E}
-.steps.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:900px){.steps.s5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.steps.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.chip{display:inline-block;padding:8px 16px;border-radius:999px;background:#1B1E1C;color:#EAF2EC;font-size:15px;font-weight:600;line-height:1.5}
-.chip[style*="22E584"]{background:#22E584;color:#0A0A0A}
-.chip[style*="22E584"] b{color:#0A0A0A !important}
-.link{display:block;width:16px;height:2px;border-radius:2px;background:rgba(234,242,236,.28);margin:0 4px}
-.ph{display:flex;align-items:center;justify-content:center;border:1px dashed #3B5B4A;color:#93A49A;font-size:14px;text-align:center}
-/* 스크롤에 묶인 것은 첫 화면이 빠져나가는 움직임과 진행 선뿐이다 */
-@supports (animation-timeline:view()){
-.stage{view-timeline-name:--hero;view-timeline-axis:block}
-.stage video{animation:heroout linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
-.herotext{animation:herotext linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}
-.jump::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:#22E584;transform-origin:0 50%;transform:scaleX(0);animation:progress linear both;animation-timeline:scroll(nearest)}
+a.tile:focus-visible{outline:2px solid #000000;outline-offset:3px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.g2 .wide{grid-column:1/-1}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g2)}
+.g5 .cap{left:10px;right:10px;bottom:9px;font-size:14px;line-height:19px}
+.g5 .cap span+span{font-size:12px;line-height:17px}
+
+/* biography layout: left block, text column from 46% */
+.bio{display:grid;grid-template-columns:minmax(0,38%) minmax(0,46%);column-gap:8%;align-items:start}
+.bio .txt{display:grid;gap:18px}
+.bio .lead{font:300 26px/1.45 var(--kr);letter-spacing:-.025em}
+.facts{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid #E5E5E5}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid #E5E5E5}
+.facts b{font-weight:400}
+.facts span{font-size:13px;color:var(--meta)}
+.seq{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:2px}
+.seq li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);font-size:14px;line-height:1.7}
+.seq li::before{content:counter(s);font:300 14px/1.7 var(--cond);color:var(--meta)}
+.k{font:400 12px/1.5 var(--kr);color:var(--meta)}
+.prize{font:300 34px/1.2 var(--kr);letter-spacing:-.025em}
+.prize a{text-decoration:none}
+.prize a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* award block */
+.feature{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:var(--g);align-items:start}
+.feature .txt{display:grid;gap:20px;max-width:34em;padding-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--g);align-items:start}
+.split .txt{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.two h4,.three h4{font:400 15px/1.6 var(--kr);margin-bottom:6px}
+.two p,.three p,.three dd{font-size:14px;line-height:1.75}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.three article{display:grid;align-content:start;gap:8px;padding-top:14px;border-top:1px solid #000}
+.three dl{margin:6px 0 0;display:grid;gap:6px}
+.three dl div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px}
+.three dt{font-size:13px;color:var(--meta)}
+.three dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g2)}
+.steps img,.steps video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.steps figure{margin:0}
+.steps figcaption{margin-top:8px;display:grid;grid-template-columns:1.6em minmax(0,1fr);font-size:13px;line-height:1.5}
+.steps figcaption b{font:300 13px/1.5 var(--cond);color:var(--meta)}
+.steps a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* lists: hovering one greys the rest */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid #E5E5E5}
+.rows>li>a,.rows>li>div{display:grid;grid-template-columns:var(--cols,11em minmax(0,1fr) auto);gap:6px 28px;align-items:baseline;padding:13px 0;border-bottom:1px solid #E5E5E5;color:var(--ink);text-decoration:none;transition:color var(--dur) var(--ease)}
+.rows .n{font:300 15px/1.6 var(--cond);text-transform:uppercase}
+.rows .t{font-size:16px;line-height:1.6}
+.rows .d{grid-column:2/-1;font-size:14px;line-height:1.6;color:var(--meta);transition:color var(--dur) var(--ease)}
+.rows .v{font:300 16px/1.6 var(--cond);text-align:right;white-space:nowrap}
+@media (hover:hover){
+.rows:hover>li>a,.rows:hover>li>div,.rows:hover .d{color:var(--soft)}
+.rows>li>a:hover,.rows>li>div:hover{color:var(--ink)}
+.rows>li>a:hover .d,.rows>li>div:hover .d{color:var(--meta)}
 }
-@keyframes heroout{to{transform:scale(1.16);filter:brightness(.4)}}
-@keyframes herotext{to{transform:translateY(-70px);opacity:0}}
-@keyframes progress{to{transform:scaleX(1)}}
-/* 쌓이는 카드, 흐르는 두 줄, 단어 채움, 숫자 카운트업 (MotionSites 기법을 이 페이지 방식으로 옮김) */
-@property --n{syntax:'<integer>';inherits:false;initial-value:0}
-.cu{--n:var(--to);counter-reset:n var(--n)}
-.cu::after{content:counter(n)}
-.stack{position:relative;timeline-scope:--s1,--s2}
-.stack>.sc{position:sticky;top:var(--stick,-9999px)}
-.stack>.sc>div{transform-origin:50% 0}
-#ai{overflow-x:clip}
-@supports (animation-timeline:view()){
-.stack>.sc:nth-child(2){view-timeline-name:--s1}
-.stack>.sc:nth-child(3){view-timeline-name:--s2}
-.stack>.sc:nth-child(1)>div{animation:stackback linear both;animation-timeline:--s1;animation-range:entry 10% entry 90%}
-.stack>.sc:nth-child(2)>div{animation:stackback linear both;animation-timeline:--s2;animation-range:entry 10% entry 90%}
+.rows a:focus-visible{outline:1px solid #000;outline-offset:2px}
+.tools{--cols:11em minmax(0,1fr)}
+.tools .d{grid-column:2}
 
-.fill .w:nth-child(1){animation-range:cover 14.0% cover 22.0%}.fill .w:nth-child(2){animation-range:cover 16.4% cover 24.4%}.fill .w:nth-child(3){animation-range:cover 18.8% cover 26.8%}.fill .w:nth-child(4){animation-range:cover 21.2% cover 29.2%}.fill .w:nth-child(5){animation-range:cover 23.6% cover 31.6%}.fill .w:nth-child(6){animation-range:cover 26.0% cover 34.0%}.fill .w:nth-child(7){animation-range:cover 28.4% cover 36.4%}.fill .w:nth-child(8){animation-range:cover 30.8% cover 38.8%}.fill .w:nth-child(9){animation-range:cover 33.2% cover 41.2%}.fill .w:nth-child(10){animation-range:cover 35.6% cover 43.6%}.fill .w:nth-child(11){animation-range:cover 38.0% cover 46.0%}.fill .w:nth-child(12){animation-range:cover 40.4% cover 48.4%}.fill .w:nth-child(13){animation-range:cover 42.8% cover 50.8%}.fill .w:nth-child(14){animation-range:cover 45.2% cover 53.2%}
-}
-@media (min-width:901px){@supports (animation-timeline:view()){
-.reel8.mq{width:136%;animation:mqleft linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-.reel8.mq.r{animation-name:mqright}
-.reel8.mq.n10{width:170%;animation-name:mqleft10;animation-range:cover 8% cover 70%}
-}}
-@keyframes stackback{to{transform:scale(.955);filter:brightness(.45)}}
-@keyframes wfill{from{opacity:.16}to{opacity:1}}
-@keyframes countup{from{--n:0}to{--n:var(--to)}}
-@keyframes mqleft10{from{transform:translateX(0)}to{transform:translateX(-41.18%)}}
-@keyframes mqleft{from{transform:translateX(0)}to{transform:translateX(-26.47%)}}
-@keyframes mqright{from{transform:translateX(-26.47%)}to{transform:translateX(0)}}
-/* 젊고 둥근 판: 벤토 카드, 알약, 색 블록 */
-.world{overflow-x:clip}
-.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px}
-.dec{overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.dec>span{display:block;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.ticker{overflow:clip;padding:22px 0 10px;margin-top:-18px;position:relative;z-index:3;transition:opacity .9s ease}
-.world[data-js="1"]:not([data-intro-done]) .ticker{opacity:0}
-.cu{transition:--n 1.2s cubic-bezier(.22,1,.36,1)}
+/* hero */
+.reel{position:relative;margin-top:34px;aspect-ratio:16/9;background:#000}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.under{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font:300 13px/1 var(--cond);text-transform:uppercase;color:var(--meta)}
+.under button{min-height:32px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-transform:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.under button:focus-visible{outline:1px solid #000;outline-offset:3px}
 
-.tk{display:flex;align-items:center;gap:clamp(16px,2vw,30px);width:max-content;padding:clamp(10px,1.3vw,18px) 0;background:#22E584;color:#0A0A0A;transform:rotate(-1.4deg);transform-origin:0 50%;margin-left:-2%;animation:tick 38s linear infinite;white-space:nowrap;font-size:clamp(1.6rem,4vw,3.6rem);line-height:1}
-.tk b{font-weight:900;letter-spacing:-.05em}
-.tk i{font-style:normal;font-weight:400;letter-spacing:-.03em}
-.tk .st{flex:none;width:.5em;height:.5em;fill:#0A0A0A}
-@keyframes tick{to{transform:rotate(-1.4deg) translateX(-25%)}}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
-.b{position:relative;min-width:0;box-sizing:border-box;padding:clamp(20px,2.3vw,32px);border-radius:28px;background:#111312;overflow:clip}
-.b.photo{padding:0;min-height:340px}
-.b.photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 16%}
-.pilltag{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;color:#EAF2EC}
-.b.lead{display:grid;align-content:center;gap:18px}
-.fill{margin:0;font-size:clamp(1.5rem,3.1vw,2.7rem);font-weight:800;line-height:1.28;letter-spacing:-.045em}
-.b .body{margin:0;max-width:40em;color:#B9C6BD}
-.b .k{font-size:13px;font-weight:600;letter-spacing:0;color:#93A49A}
-.fact{display:flex;flex-direction:column;justify-content:flex-end;gap:22px;min-height:150px}
-.fact .v{font-weight:800;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.15;letter-spacing:-.04em}
-.fact .num{font-weight:900;font-size:clamp(2rem,3.3vw,3rem);line-height:1;letter-spacing:-.05em;white-space:nowrap}
-.fact .num small{font:800 .3em/1 'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.03em;margin-left:.12em}
-.fact .s{margin-top:8px;font-size:14px;line-height:1.4;color:#B9C6BD}
-.fact.win{background:#22E584;color:#0A0A0A;rotate:-2.5deg;transition:rotate .5s cubic-bezier(.22,1,.36,1)}
+/* profile */
+.photo{display:block;width:min(100%,320px);aspect-ratio:4/5;object-fit:cover;object-position:center 16%;background:#EEE}
 
-.fact.win .k,.fact.win .s{color:rgba(10,10,10,.72)}
-.fact .big{font-weight:900;font-size:clamp(2.6rem,4.8vw,4.2rem);line-height:.95;letter-spacing:-.06em}
-.bh{margin:0 0 16px;font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:800;letter-spacing:-.03em}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0}
-.b h4{margin:0 0 10px;font-size:clamp(1.2rem,2vw,1.7rem);font-weight:800;line-height:1.25;letter-spacing:-.04em}
-.b p{margin:0;color:#B9C6BD}
-.b.paper{background:#F1F1EA;color:#0A0A0A}
-.b.paper p{color:#3C403D}
-.tps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tp{display:inline-block;padding:8px 14px;border-radius:999px;background:#1B1E1C;font-size:15px;font-weight:600;letter-spacing:-.015em;transition:background .2s ease,color .2s ease}
+/* contact */
+.lines{display:grid;gap:4px}
+.lines button{display:flex;align-items:baseline;gap:18px;width:fit-content;min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:300 34px/1.3 var(--cond);transition:color var(--dur) var(--ease)}
+.lines button .cp{font-size:13px;color:var(--meta)}
+.lines button .cp::after{content:'복사';font-family:var(--kr);text-transform:none}
+.lines button[data-done] .cp::after{content:'복사됨'}
+@media (hover:hover){.lines:hover button{color:var(--soft)}.lines button:hover{color:var(--ink)}}
+.lines button:focus-visible{outline:1px solid #000;outline-offset:4px}
 
-a.tile{border-radius:18px}
-.lab{border-radius:999px}
-.steps img,.steps video{border-radius:14px}
-.cta{display:grid;gap:clamp(20px,3vw,36px);padding:clamp(26px,5.5vw,76px);border-radius:clamp(28px,4vw,48px);background:#22E584;color:#0A0A0A}
-.cta .cur{background:#0A0A0A}
-
-.mailbtn{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 12px 0 26px;border-radius:999px;background:#000000;color:#22E584;text-decoration:none;font-size:clamp(1rem,2.1vw,1.5rem);transition:gap .3s cubic-bezier(.22,1,.36,1),background .2s ease}
-.mailbtn svg{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:50%;background:#22E584;color:#0A0A0A}
-.mailbtn:hover{color:#22E584;gap:22px}
-.mailbtn:focus-visible{outline:3px solid #0A0A0A;outline-offset:3px}
-.cbtns{display:flex;flex-wrap:wrap;gap:12px}
-button.mailbtn{border:0;cursor:pointer;font-family:inherit}
-.mailbtn .mono{white-space:nowrap}
-@media (max-width:520px){.mailbtn{font-size:.95rem;padding-left:20px;gap:10px}}
-.mailbtn .cp{display:inline-grid;place-items:center;min-width:68px;height:40px;padding:0 14px;box-sizing:border-box;border-radius:999px;background:#22E584;color:#0A0A0A;font-family:'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em}
-.mailbtn .cp::after{content:'복사'}
-.mailbtn[data-done] .cp::after{content:'복사됨'}
-.cur2{position:fixed;left:0;top:0;z-index:40;display:grid;place-items:center;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:#22E584;color:#0A0A0A;font-weight:800;font-size:15px;letter-spacing:-.02em;pointer-events:none;transform:translate3d(-300px,-300px,0);scale:0;transition:scale .28s cubic-bezier(.22,1,.36,1)}
-.cur2[data-on="1"]{scale:1}
-@media (hover:none){.cur2{display:none}}
-/* 화면에 들어오면 한 번만, 가볍게 튀어 오르며 나타난다 */
-:is(a.tile,.b,.rv,.steps>div,.cta,#career [style*="border-bottom"]){transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
-
-
-@media (max-width:900px){.bento>.b{grid-column:span 12 !important;grid-row:auto !important}.bento>.b.fact{grid-column:span 6 !important}.b.photo{aspect-ratio:4/5;min-height:0}.jump{top:8px}}
-@media (max-width:520px){.jump a{padding:0 11px;font-size:13px}}
-.car{position:relative}
-.car .track{display:flex;gap:10px;padding:0 12px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.car .track::-webkit-scrollbar{display:none}
-.car .track>a.tile{flex:0 0 calc((100% - 50px)/6);scroll-snap-align:start}
-@media (max-width:900px){.car .track>a.tile{flex-basis:calc((100% - 20px)/3.3)}}
-@media (max-width:520px){.car .track>a.tile{flex-basis:calc((100% - 10px)/2.2)}}
-.car .track>a.tile.w45{flex-basis:calc((100% - 50px)/6*1.4044)}
-@media (max-width:900px){.car .track>a.tile.w45{flex-basis:calc((100% - 20px)/3.3*1.4044)}}
-@media (max-width:520px){.car .track>a.tile.w45{flex-basis:calc((100% - 10px)/2.2*1.4044)}}
-.car.wide .track>a.tile{flex-basis:calc((100% - 30px)/3.4)}
-@media (max-width:900px){.car.wide .track>a.tile{flex-basis:calc((100% - 10px)/2.2)}}
-@media (max-width:520px){.car.wide .track>a.tile{flex-basis:calc((100% - 10px)/1.25)}}
-.cbtn{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,opacity .25s ease,transform .2s ease}
-.cbtn.prev{left:22px}
-.cbtn.next{right:22px}
-.cbtn svg{display:block;width:22px;height:22px}
-.cbtn:hover{background:#22E584;border-color:#22E584;color:#0A0A0A}
-.cbtn:active{transform:scale(.94)}
-.cbtn:focus-visible{outline:3px solid #FFD43B;outline-offset:2px}
-.car:not([data-at]) .cbtn.prev,.car[data-at="start"] .cbtn.prev,.car[data-at="end"] .cbtn.next,.car[data-at="none"] .cbtn{opacity:0;pointer-events:none}
-@media (max-width:520px){.cbtn{width:42px;height:42px;margin-top:-21px}.cbtn.prev{left:10px}.cbtn.next{right:10px}}
-
-/* 참여작 목록: 썸네일 없이 글자로만 */
-.cred{padding:clamp(20px,3.5vw,40px);border-radius:28px;background:#111312}
-.cgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:32px}
-@media (max-width:820px){.cgs{grid-template-columns:minmax(0,1fr)}}
-.cg{min-width:0}
-.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid #2A302C;font-size:1.15rem;font-weight:700}
-.ch .chv{font-size:13px;font-weight:500;color:#8A938D}
-a.crow{display:grid;grid-template-columns:144px minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:12px 0;border-bottom:1px solid #1F2421;color:#EAF2EC;text-decoration:none}
-a.crow .cth{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0D0F0E;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-a.crow .cx{display:grid;gap:4px;min-width:0}
-a.crow .ct{font-size:15px;font-weight:600;line-height:1.45;transition:color .2s ease}
-a.crow .cr{font-size:13px;color:#93A49A}
-a.crow .cv{min-width:3.4em;font-size:15px;font-weight:700;color:#EAF2EC;text-align:right;white-space:nowrap;font-feature-settings:"tnum" 1}
-a.crow:hover .ct,a.crow:focus-visible .ct{color:#22E584}
-a.crow:hover .cth,a.crow:focus-visible .cth{transform:scale(1.04)}
-a.crow:focus-visible{outline:3px solid #FFD43B;outline-offset:2px}
-@media (max-width:520px){
-a.crow{grid-template-columns:112px minmax(0,1fr);align-items:start}
-a.crow .cth{grid-row:1/3}
-a.crow .cx,a.crow .cv{grid-column:2}
-a.crow .cv{text-align:left;min-width:0}
-a.crow .cv::before{content:'조회수 ';font-weight:500;color:#8A938D}
-.ch .chv{display:none}
-}
-@media (prefers-reduced-motion:reduce){a.crow .cth{transition:none}a.crow:hover .cth{transform:none}}
-.ch.sm{margin-top:36px;font-size:1rem}
-.cgs.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:0}
-@media (max-width:900px){.cgs.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.cgs.sm{grid-template-columns:minmax(0,1fr)}}
-.cgs.sm a.crow{grid-template-columns:96px minmax(0,1fr);align-items:start;gap:3px 12px;padding:10px 0}
-.cgs.sm a.crow .cth{grid-row:1/3;border-radius:8px}
-.cgs.sm a.crow .cx,.cgs.sm a.crow .cv{grid-column:2}
-.cgs.sm a.crow .cx{gap:2px}
-.cgs.sm a.crow .ct{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cgs.sm a.crow .cr{font-size:12px}
-.cgs.sm a.crow .cv{font-size:12px;text-align:left;min-width:0}
-.cgs.sm a.crow .cv::before{content:'조회수 ';font-weight:500;color:#8A938D}
-/* 영상 플레이어 */
-.lb{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:14px;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;overscroll-behavior:contain}
-.lb[data-open]{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
-.lbh{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:1200px;min-height:44px}
+/* player */
+.lb{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:18px;padding:12px 15px 28px;box-sizing:border-box;background:#000000;color:var(--soft);font:300 13px/1 var(--cond);text-transform:uppercase;opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur);overscroll-behavior:contain}
+.lb[data-open]{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--dur) var(--ease)}
+.lbh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:32px}
+.lbx{min-height:32px;padding:0;border:0;background:none;color:var(--soft);font:inherit;text-transform:inherit;cursor:pointer;transition:color var(--dur) var(--ease)}
+.lbx:hover{color:#FFFFFF}
+.lb video{display:block;aspect-ratio:var(--ar,1.7778);width:min(100%,1280px,calc((100vh - 150px)*var(--ar,1.7778)));width:min(100%,1280px,calc((100dvh - 150px)*var(--ar,1.7778)));height:auto;background:#000}
+.lbf{display:grid;justify-items:center;gap:12px}
+.lbt{font:300 15px/1.4 var(--kr);letter-spacing:-.01em;text-transform:none;color:#FFFFFF;text-align:center}
 .lbt::after{content:attr(data-t)}
-.lbt{min-width:0;font-size:clamp(1rem,1.6vw,1.2rem);font-weight:700;line-height:1.35;color:#EAF2EC}
-.lbx{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#1B1E1C;color:#EAF2EC;cursor:pointer;transition:background .2s ease,color .2s ease}
-.lbx svg{width:20px;height:20px}
-.lbx:hover{background:#22E584;color:#0A0A0A}
-.lb video{display:block;aspect-ratio:var(--ar,1.7778);width:min(100%,1200px,calc((100vh - 168px)*var(--ar,1.7778)));width:min(100%,1200px,calc((100dvh - 168px)*var(--ar,1.7778)));height:auto;border-radius:14px;background:#000000}
-.lbf{display:grid;justify-items:center;gap:8px;min-height:44px}
-.lbe{display:none;font-size:14px;color:#FFD43B}
+.lbe{display:none;font-family:var(--kr);text-transform:none;color:#FFFFFF}
 .lb[data-err] .lbe{display:block}
-.lbo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#1B1E1C;color:#EAF2EC;text-decoration:none;font-size:15px;font-weight:600;transition:background .2s ease,color .2s ease}
-.lbo svg{width:18px;height:18px}
-.lbo:hover{background:#22E584;color:#0A0A0A}
-.lbx:focus-visible,.lbo:focus-visible,.lb video:focus-visible{outline:3px solid #FFD43B;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.lb,.lb[data-open]{transition:none}}
-/* 휴대폰 폭 */
-@media (max-width:620px){.typed{font-size:calc((100vw - 44px)/30.6)}}
-@media (max-width:560px){
-.hud.hr{display:none}
-.snd{top:26px;right:26px;bottom:auto;min-height:36px;padding:0 12px;font-size:13px}
-.reel{grid-template-columns:minmax(0,1fr)}
-.reel .feat{grid-column:auto;grid-row:auto}
-a.tile.pz{margin:0 auto}
-.car .cap{padding:8px 10px}
-.car .cap .t{font-size:13px}
+.lbo{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--soft);text-decoration:none;transition:color var(--dur) var(--ease)}
+.lbo svg{width:13px;height:13px}
+.lbo:hover{color:#FFFFFF}
+.lbx:focus-visible,.lbo:focus-visible,.lb video:focus-visible{outline:1px solid #FFFFFF;outline-offset:4px}
+
+@media (max-width:900px){
+:root{--w:calc(100vw - 40px);--g:28px;--g2:12px;--bar-h:44px}
+.bar{padding:0 14px;font-size:13px}
+.bar .home{display:none}
+.bar nav{gap:14px}
+main{padding-top:calc(var(--bar-h) + 36px)}
+.name{font-size:36px;line-height:36px}
+.sh2{margin-top:120px}.sh2 h2{font-size:34px}
+.sh3{margin-top:80px}.sh3 h3{font-size:22px}
+.g2{grid-template-columns:minmax(0,1fr)}
+.g5,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bio,.feature,.split,.two,.three{grid-template-columns:minmax(0,1fr)}
+.bio{gap:28px}
+.feature .tile{width:min(62%,300px)}
+.bio .lead{font-size:22px}
+.lines button{font-size:24px}
+.rows>li>a,.rows>li>div{--cols:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) auto}
+.rows .n{grid-column:1/-1}
+.rows .d{grid-column:1/-1}
+.tools>li>div{grid-template-columns:minmax(0,1fr)}
 }
-@media (hover:none){a.tile.nocap .cap{display:none}}
-@media (prefers-reduced-motion:reduce){.tk{animation:none}.boot,.bootflash,.veil{display:none}*{animation:none !important}a.tile img,.cap{transition:none}a.tile:hover img{transform:none}}
+@media (max-width:420px){.bar nav{gap:11px}.bar{font-size:12px}}
+@media (hover:none){
+.cap{position:static;opacity:1;padding:8px 0 0;color:var(--ink);background:var(--ground)}
+.g5 .cap{padding-top:6px}
+a.tile{overflow:visible;background:transparent}
+a.tile picture{height:auto}
+a.tile picture,a.tile>img{background:#000}
+a.tile{aspect-ratio:auto !important}
+a.tile img{aspect-ratio:var(--a,16/9);height:auto}
+}
+@media (prefers-reduced-motion:reduce){.world *,.lb{transition:none !important}}
 
 </style>
 </head>
 <body>
-<div class="gridbg world" data-js="" data-ba="data-js:js" data-on-click="worldClick" style="background-color:#000000;color:#EAF2EC;font-family:'HSH Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere">
+<div class="world" data-ref="setWorld" data-on-click="worldClick">
+<header class="bar top">
+<a class="home" href="#top">Han Seungho</a>
+<nav aria-label="바로가기"><a href="#about" data-nav="about">Profile</a><a href="#ai" data-nav="ai">AI Films</a><a href="#live" data-nav="live">Live Action</a><a href="#post" data-nav="post">Motion</a><a href="#career" data-nav="career">Career</a><a href="#contact" data-nav="contact">Contact</a></nav>
+</header>
 
+<main>
+<!-- 첫 화면: 이름과 쇼릴 -->
+<section id="top">
+<h1 class="name">Han Seungho</h1>
+<p class="lede">AI 영상 PD 한승호. 기획, 촬영, 편집, AI 생성까지 영상 제작 전 과정을 직접 진행합니다.</p>
+<div class="reel"><video data-reel="1" data-ref="setVideo" src="assets/942a12eabfa0.mp4" poster="assets/30df006053b4.jpg" autoplay muted loop playsinline preload="auto" aria-label="한승호 쇼릴, AI 영상과 실사 작업 모음"></video></div>
+<div class="under"><span>Showreel 2026</span><button type="button" data-on-click="toggleSound"><span data-b="soundLabel"></span></button></div>
+</section>
 
-<!-- 첫 화면: 쇼릴 -->
-<div class="stage" data-ref="setStage" data-on-click="ffIntro">
-<video data-reel="1" data-ref="setVideo" src="assets/942a12eabfa0.mp4" poster="assets/30df006053b4.jpg" autoplay muted loop playsinline preload="auto" aria-label="한승호가 만든 AI 영상과 실사 영상을 이어 붙인 48초 쇼릴"></video>
-<div class="scan"></div>
-<div class="shade"></div>
-<span class="corner" style="left:16px;top:16px;border-right:0;border-bottom:0"></span>
-<span class="corner" style="right:16px;top:16px;border-left:0;border-bottom:0"></span>
-<span class="corner" style="left:16px;bottom:16px;border-right:0;border-top:0"></span>
-<span class="corner" style="right:16px;bottom:16px;border-left:0;border-top:0"></span>
-<div class="mono hud" style="position:absolute;left:clamp(20px,4vw,56px);top:clamp(22px,3vw,36px);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#FFD43B"><span class="rec"></span>REC <span style="color:#EAF2EC;font-weight:500"><span data-b="timecode"></span></span></div>
-<div class="mono hud hr" style="position:absolute;right:clamp(20px,4vw,56px);top:clamp(22px,3vw,36px);font-size:14px;color:#EAF2EC">seoul <span data-b="seoul"></span> / showreel.mp4</div>
-
-<div class="veil" aria-hidden="true"></div>
-<div class="boot" aria-hidden="true">
-<div class="typed">
-<div class="ln"><span class="ty l1">&gt; Hello.</span></div>
-<div class="ln"><span class="ty l2a">&gt; I'm Han Seungho, an AI </span><span class="ty l2b">creator</span><span class="ty l2c">artist.</span></div>
-<div class="ln"><span class="ty l3">&gt; I plan, shoot, edit and generate. All by myself.</span></div>
-<div class="ln"><span class="ty l4">&gt; Stay with me for a moment. I'll show you.</span></div>
-<div class="ln"><span class="ty l5">&gt; Thank you for watching.</span></div>
-<div class="ln"><span class="ty l6">&gt; run showreel.mp4</span></div>
+<!-- 소개 -->
+<header class="sh2" id="about"><h2>소개</h2><p class="meta">영상 PD 6년차, 현재 펫프렌즈 콘텐츠 PD</p></header>
+<div class="bio">
+<img class="photo" src="assets/cf7527588334.jpg" alt="한승호 프로필 사진">
+<div class="txt">
+<p class="lead">촬영 경험을 바탕으로 AI 영상을 만듭니다.</p>
+<p>병원, 테크 기업, 광고대행사에서 영상 PD로 일하며 기획, 촬영, 편집을 맡아 왔습니다. 현재는 펫프렌즈 콘텐츠 PD로 광고 영상 대부분을 AI로 제작하고 있습니다. 실사 촬영 경험이 있어 AI 결과물에서 구도, 조명, 움직임이 어색한 부분을 찾아 보정할 수 있습니다.</p>
+<ul class="facts">
+<li><b>날씨 요괴단 숏폼 영상 공모전 대상</b><span>2026.09</span></li>
+<li><b>AI 광고 GIF 누적 200건 이상</b><span>지금도 월 20~30건</span></li>
+<li><b>영상 PD 6년차</b><span>병원, 테크 기업, 광고대행사</span></li>
+</ul>
+<div class="two" style="margin-top:14px">
+<div><h4>되는 방법을 먼저 찾습니다.</h4><p>구현하기 어려운 요청도 먼저 시도해 보고, 그대로는 어려운 경우 가능한 대안을 찾아 제안합니다.</p></div>
+<div><h4>납품 일정을 지킵니다.</h4><p>지금까지 마감을 넘긴 적이 없습니다. 일정이 촉박한 작업도 약속한 날짜에 납품했습니다.</p></div>
 </div>
-<div class="skiphint">scroll to fast-forward</div>
-<div class="flood"><pre class="c1">// boot: han_seungho.portfolio
-import Claude from "planning"
-import NanoBanana from "image"
-import Seedance from "video"
-import Kling from "motion"
-import Premiere from "edit"
-
-const artist = new Creator("<b>한승호</b>")
-artist.role = "<b>AI ARTIST</b>"
-artist.since = 2018
-
-function plan(brief) {
-  const story = Claude.develop(brief)
-  return story.lock()
-}
-
-function design(story) {
-  const cast = NanoBanana.sheet(story.characters)
-  const sets = NanoBanana.sheet(story.backgrounds)
-  return [cast, sets]
-}
-
-function generate(shots) {
-  for (const shot of shots) {
-    const draft = Seedance.render(shot)
-    if (!draft.consistent) retry(shot)
-  }
-  return upscale(shots)
-}
-
-function finish(cut) {
-  cut.grade()
-  cut.subtitle()
-  return cut.export("final.mp4")
-}
-
-const film = finish(generate(design(plan(brief))))
-world.open(film)
-world.enter(artist)
-// plan / shoot / edit / generate
-// all by one person
-artist.plan()
-artist.shoot()
-artist.edit()
-artist.generate()
-<b>ENTER</b>
-// boot: han_seungho.portfolio
-import Claude from "planning"
-import NanoBanana from "image"
-import Seedance from "video"
-import Kling from "motion"
-import Premiere from "edit"
-
-const artist = new Creator("<b>한승호</b>")
-artist.role = "<b>AI ARTIST</b>"
-artist.since = 2018
-
-function plan(brief) {
-  const story = Claude.develop(brief)
-  return story.lock()
-}
-
-function design(story) {
-  const cast = NanoBanana.sheet(story.characters)
-  const sets = NanoBanana.sheet(story.backgrounds)
-  return [cast, sets]
-}
-
-function generate(shots) {
-  for (const shot of shots) {
-    const draft = Seedance.render(shot)
-    if (!draft.consistent) retry(shot)
-  }
-  return upscale(shots)
-}
-
-function finish(cut) {
-  cut.grade()
-  cut.subtitle()
-  return cut.export("final.mp4")
-}
-
-const film = finish(generate(design(plan(brief))))
-world.open(film)
-world.enter(artist)
-// plan / shoot / edit / generate
-// all by one person
-artist.plan()
-artist.shoot()
-artist.edit()
-artist.generate()
-<b>ENTER</b>
-// boot: han_seungho.portfolio
-import Claude from "planning"
-import NanoBanana from "image"
-import Seedance from "video"
-import Kling from "motion"
-import Premiere from "edit"
-
-const artist = new Creator("<b>한승호</b>")
-artist.role = "<b>AI ARTIST</b>"
-artist.since = 2018
-
-function plan(brief) {
-  const story = Claude.develop(brief)
-  return story.lock()
-}
-
-function design(story) {
-  const cast = NanoBanana.sheet(story.characters)
-  const sets = NanoBanana.sheet(story.backgrounds)
-  return [cast, sets]
-}
-
-function generate(shots) {
-  for (const shot of shots) {
-    const draft = Seedance.render(shot)
-    if (!draft.consistent) retry(shot)
-  }
-  return upscale(shots)
-}
-
-function finish(cut) {
-  cut.grade()
-  cut.subtitle()
-  return cut.export("final.mp4")
-}
-
-const film = finish(generate(design(plan(brief))))
-world.open(film)
-world.enter(artist)
-// plan / shoot / edit / generate
-// all by one person
-artist.plan()
-artist.shoot()
-artist.edit()
-artist.generate()
-<b>ENTER</b>
-// boot: han_seungho.portfolio
-import Claude from "planning"
-import NanoBanana from "image"
-import Seedance from "video"
-import Kling from "motion"
-import Premiere from "edit"
-
-const artist = new Creator("<b>한승호</b>")
-artist.role = "<b>AI ARTIST</b>"
-artist.since = 2018
-
-function plan(brief) {</pre><pre class="c2">[00:00:04] after_effects .......... ready
-[00:00:05] mount /works/ai ........ <b>15 films</b>
-[00:00:05] mount /works/gif ....... <b>20-30 per month</b>
-[00:00:05] mount /works/live ...... <b>9 films</b>
-[00:00:06] mount /works/post ...... <b>5 films</b>
-[00:00:06] award.check ............ <b>GRAND PRIZE</b>
-[00:00:06] character sheets ....... locked
-[00:00:07] voice sheets ........... locked
-[00:00:07] render 0001 / 1440
-[00:00:07] render 0120 / 1440
-[00:00:07] render 0240 / 1440
-[00:00:08] render 0360 / 1440
-[00:00:08] render 0480 / 1440
-[00:00:08] render 0600 / 1440
-[00:00:08] render 0720 / 1440
-[00:00:09] render 0840 / 1440
-[00:00:09] render 0960 / 1440
-[00:00:09] render 1080 / 1440
-[00:00:09] render 1200 / 1440
-[00:00:10] render 1320 / 1440
-[00:00:10] render 1440 / 1440 ..... done
-[00:00:10] upscale ................ done
-[00:00:10] grade .................. done
-[00:00:11] export showreel.mp4 .... done
-[00:00:11] opening digital world
-[00:00:11] user: <b>han_seungho</b>
-[00:00:11] role: <b>AI ARTIST</b>
-[00:00:12] access granted
-[00:00:12] <b>ENTER</b>
-[00:00:01] loading models ......... ok
-[00:00:01] claude ................. ready
-[00:00:01] nano_banana ............ ready
-[00:00:02] seedance ............... ready
-[00:00:02] kling .................. ready
-[00:00:02] veo_3 .................. ready
-[00:00:03] midjourney ............. ready
-[00:00:03] stable_diffusion ....... ready
-[00:00:03] elevenlabs ............. ready
-[00:00:04] typecast ............... ready
-[00:00:04] premiere_pro ........... ready
-[00:00:04] after_effects .......... ready
-[00:00:05] mount /works/ai ........ <b>15 films</b>
-[00:00:05] mount /works/gif ....... <b>20-30 per month</b>
-[00:00:05] mount /works/live ...... <b>9 films</b>
-[00:00:06] mount /works/post ...... <b>5 films</b>
-[00:00:06] award.check ............ <b>GRAND PRIZE</b>
-[00:00:06] character sheets ....... locked
-[00:00:07] voice sheets ........... locked
-[00:00:07] render 0001 / 1440
-[00:00:07] render 0120 / 1440
-[00:00:07] render 0240 / 1440
-[00:00:08] render 0360 / 1440
-[00:00:08] render 0480 / 1440
-[00:00:08] render 0600 / 1440
-[00:00:08] render 0720 / 1440
-[00:00:09] render 0840 / 1440
-[00:00:09] render 0960 / 1440
-[00:00:09] render 1080 / 1440
-[00:00:09] render 1200 / 1440
-[00:00:10] render 1320 / 1440
-[00:00:10] render 1440 / 1440 ..... done
-[00:00:10] upscale ................ done
-[00:00:10] grade .................. done
-[00:00:11] export showreel.mp4 .... done
-[00:00:11] opening digital world
-[00:00:11] user: <b>han_seungho</b>
-[00:00:11] role: <b>AI ARTIST</b>
-[00:00:12] access granted
-[00:00:12] <b>ENTER</b>
-[00:00:01] loading models ......... ok
-[00:00:01] claude ................. ready
-[00:00:01] nano_banana ............ ready
-[00:00:02] seedance ............... ready
-[00:00:02] kling .................. ready
-[00:00:02] veo_3 .................. ready
-[00:00:03] midjourney ............. ready
-[00:00:03] stable_diffusion ....... ready
-[00:00:03] elevenlabs ............. ready
-[00:00:04] typecast ............... ready
-[00:00:04] premiere_pro ........... ready
-[00:00:04] after_effects .......... ready
-[00:00:05] mount /works/ai ........ <b>15 films</b>
-[00:00:05] mount /works/gif ....... <b>20-30 per month</b>
-[00:00:05] mount /works/live ...... <b>9 films</b>
-[00:00:06] mount /works/post ...... <b>5 films</b>
-[00:00:06] award.check ............ <b>GRAND PRIZE</b>
-[00:00:06] character sheets ....... locked
-[00:00:07] voice sheets ........... locked
-[00:00:07] render 0001 / 1440
-[00:00:07] render 0120 / 1440
-[00:00:07] render 0240 / 1440
-[00:00:08] render 0360 / 1440
-[00:00:08] render 0480 / 1440
-[00:00:08] render 0600 / 1440
-[00:00:08] render 0720 / 1440
-[00:00:09] render 0840 / 1440
-[00:00:09] render 0960 / 1440
-[00:00:09] render 1080 / 1440
-[00:00:09] render 1200 / 1440
-[00:00:10] render 1320 / 1440
-[00:00:10] render 1440 / 1440 ..... done
-[00:00:10] upscale ................ done
-[00:00:10] grade .................. done
-[00:00:11] export showreel.mp4 .... done
-[00:00:11] opening digital world
-[00:00:11] user: <b>han_seungho</b>
-[00:00:11] role: <b>AI ARTIST</b>
-[00:00:12] access granted
-[00:00:12] <b>ENTER</b>
-[00:00:01] loading models ......... ok
-[00:00:01] claude ................. ready
-[00:00:01] nano_banana ............ ready
-[00:00:02] seedance ............... ready
-[00:00:02] kling .................. ready
-[00:00:02] veo_3 .................. ready
-[00:00:03] midjourney ............. ready
-[00:00:03] stable_diffusion ....... ready
-[00:00:03] elevenlabs ............. ready
-[00:00:04] typecast ............... ready
-[00:00:04] premiere_pro ........... ready
-[00:00:04] after_effects .......... ready
-[00:00:05] mount /works/ai ........ <b>15 films</b>
-[00:00:05] mount /works/gif ....... <b>20-30 per month</b>
-[00:00:05] mount /works/live ...... <b>9 films</b>
-[00:00:06] mount /works/post ...... <b>5 films</b>
-[00:00:06] award.check ............ <b>GRAND PRIZE</b>
-[00:00:06] character sheets ....... locked
-[00:00:07] voice sheets ........... locked
-[00:00:07] render 0001 / 1440
-[00:00:07] render 0120 / 1440
-[00:00:07] render 0240 / 1440
-[00:00:08] render 0360 / 1440
-[00:00:08] render 0480 / 1440
-[00:00:08] render 0600 / 1440
-[00:00:08] render 0720 / 1440
-[00:00:09] render 0840 / 1440
-[00:00:09] render 0960 / 1440
-[00:00:09] render 1080 / 1440
-[00:00:09] render 1200 / 1440
-[00:00:10] render 1320 / 1440
-[00:00:10] render 1440 / 1440 ..... done
-[00:00:10] upscale ................ done
-[00:00:10] grade .................. done
-[00:00:11] export showreel.mp4 .... done
-[00:00:11] opening digital world
-[00:00:11] user: <b>han_seungho</b>
-[00:00:11] role: <b>AI ARTIST</b>
-[00:00:12] access granted
-[00:00:12] <b>ENTER</b>
-[00:00:01] loading models ......... ok</pre><pre class="c3">01001111 00100000 01000001
-01001001 00100000 01000001
-01010010 01010100 01001001
-01010011 01010100 00101110
-
-seed 4829113  steps 30  cfg 7.5
-seed 9033427  steps 30  cfg 7.5
-seed 1170652  steps 30  cfg 7.5
-frame 0001 ok   frame 0002 ok
-frame 0003 ok   frame 0004 ok
-frame 0005 ok   frame 0006 ok
-frame 0007 ok   frame 0008 ok
-consistency check ........ pass
-package text check ....... pass
-deadline ................. kept
-<b>ENTER</b>
-scene 01  plane, night sky, engine fire
-scene 02  cockpit, warning lights
-scene 03  truck, rain, headlights
-scene 04  alley, firestorm, crowd
-scene 05  storm field, man on a tree
-scene 06  three hero cats, explosion
-scene 07  office, boss, silence
-scene 08  jelly monster, sale burst
-scene 09  tiger, eyes in the dark
-scene 10  sand pour, black stage
-scene 11  golden capsules, slow splash
-scene 12  cat walking in the grass
-scene 13  puppy, soft morning light
-
-camera   35mm / low angle / handheld
-light    backlit / practical / rain
-motion   push in / whip pan / slow
-ratio    16:9 / 9:16 / 1:1 / 10:3 / 3:2
-
-0x22E584 0xFFD43B 0x000000 0xEAF2EC
-01001000 01000001 01001110
-01010011 01000101 01010101
-01001110 01000111 01001000
-01001111 00100000 01000001
-01001001 00100000 01000001
-01010010 01010100 01001001
-01010011 01010100 00101110
-
-seed 4829113  steps 30  cfg 7.5
-seed 9033427  steps 30  cfg 7.5
-seed 1170652  steps 30  cfg 7.5
-frame 0001 ok   frame 0002 ok
-frame 0003 ok   frame 0004 ok
-frame 0005 ok   frame 0006 ok
-frame 0007 ok   frame 0008 ok
-consistency check ........ pass
-package text check ....... pass
-deadline ................. kept
-<b>ENTER</b>
-scene 01  plane, night sky, engine fire
-scene 02  cockpit, warning lights
-scene 03  truck, rain, headlights
-scene 04  alley, firestorm, crowd
-scene 05  storm field, man on a tree
-scene 06  three hero cats, explosion
-scene 07  office, boss, silence
-scene 08  jelly monster, sale burst
-scene 09  tiger, eyes in the dark
-scene 10  sand pour, black stage
-scene 11  golden capsules, slow splash
-scene 12  cat walking in the grass
-scene 13  puppy, soft morning light
-
-camera   35mm / low angle / handheld
-light    backlit / practical / rain
-motion   push in / whip pan / slow
-ratio    16:9 / 9:16 / 1:1 / 10:3 / 3:2
-
-0x22E584 0xFFD43B 0x000000 0xEAF2EC
-01001000 01000001 01001110
-01010011 01000101 01010101
-01001110 01000111 01001000
-01001111 00100000 01000001
-01001001 00100000 01000001
-01010010 01010100 01001001
-01010011 01010100 00101110
-
-seed 4829113  steps 30  cfg 7.5
-seed 9033427  steps 30  cfg 7.5
-seed 1170652  steps 30  cfg 7.5
-frame 0001 ok   frame 0002 ok
-frame 0003 ok   frame 0004 ok
-frame 0005 ok   frame 0006 ok
-frame 0007 ok   frame 0008 ok
-consistency check ........ pass
-package text check ....... pass
-deadline ................. kept
-<b>ENTER</b>
-scene 01  plane, night sky, engine fire
-scene 02  cockpit, warning lights
-scene 03  truck, rain, headlights
-scene 04  alley, firestorm, crowd
-scene 05  storm field, man on a tree
-scene 06  three hero cats, explosion
-scene 07  office, boss, silence
-scene 08  jelly monster, sale burst
-scene 09  tiger, eyes in the dark
-scene 10  sand pour, black stage
-scene 11  golden capsules, slow splash
-scene 12  cat walking in the grass
-scene 13  puppy, soft morning light
-
-camera   35mm / low angle / handheld
-light    backlit / practical / rain
-motion   push in / whip pan / slow
-ratio    16:9 / 9:16 / 1:1 / 10:3 / 3:2
-
-0x22E584 0xFFD43B 0x000000 0xEAF2EC
-01001000 01000001 01001110
-01010011 01000101 01010101
-01001110 01000111 01001000
-01001111 00100000 01000001
-01001001 00100000 01000001
-01010010 01010100 01001001
-01010011 01010100 00101110
-
-seed 4829113  steps 30  cfg 7.5
-seed 9033427  steps 30  cfg 7.5
-seed 1170652  steps 30  cfg 7.5
-frame 0001 ok   frame 0002 ok
-frame 0003 ok   frame 0004 ok
-frame 0005 ok   frame 0006 ok
-frame 0007 ok   frame 0008 ok
-consistency check ........ pass
-package text check ....... pass
-deadline ................. kept
-<b>ENTER</b>
-scene 01  plane, night sky, engine fire
-scene 02  cockpit, warning lights
-scene 03  truck, rain, headlights
-scene 04  alley, firestorm, crowd
-scene 05  storm field, man on a tree
-scene 06  three hero cats, explosion
-scene 07  office, boss, silence
-scene 08  jelly monster, sale burst
-scene 09  tiger, eyes in the dark
-scene 10  sand pour, black stage
-scene 11  golden capsules, slow splash
-scene 12  cat walking in the grass
-scene 13  puppy, soft morning light
-
-camera   35mm / low angle / handheld
-light    backlit / practical / rain
-motion   push in / whip pan / slow</pre></div>
-<div class="flood fine"><pre class="f1">0x269E0D  0x651327  0xA6A3
-11010010 10001001 00011000
-0x0ED904  0xE8E25D  0x81E7
-00010110 01101111 01101011
-00010111 10001101 01101100
-10010000 00011111 11110010
-10100000 10010101 11110010
-10010101 01100101 00001100
-han_seungho.showreel
-11011011 00100010 01001010
-0x8A6A63  0x1E27A1  0x9227
-0xD0EDA8  0xAE97BA  0x2E44
-10010010 10100011 00110000
-0x8C38FB  0xB64CE4  0x1012
-frame 1268 / 1440  ok
-10101110 10001000 01101101
-export ............. done
-0x3F98E2  0xCB5C74  0x2E05
-frame 0500 / 1440  ok
-01001100 10000110 01111110
-export .......... done
-frame 0150 / 1440  ok
-01101011 00101010 11000001
-0xEEEACB  0x7D2CAF  0x6BF4
-10101011 00010011 11000011
-frame 0643 / 1440  ok
-0x59A54A  0x98289F  0x7F26
-frame 0935 / 1440  ok
-00010111 11110001 01000101
-0xAA05E1  0x10A3D6  0x0F88
-frame 0635 / 1440  ok
-frame 1396 / 1440  ok
-grade ............ done
-upscale ...... done
-han_seungho.showreel
-0x9C6539  0x1DF9FD  0x7E62
-11000100 01001001 00100001
-frame 0815 / 1440  ok
-0xDF1582  0x7F1B10  0x14A0
-01100110 10001100 01000111
-render .............. done
-01101010 11111100 01011011
-frame 0780 / 1440  ok
-han_seungho.showreel
-00101101 00100110 00111011
-frame 0025 / 1440  ok
-0x96D0CC  0x2EAE05  0x4343
-00100101 01101011 10001000
-0x90FBBD  0x519088  0xF3FE
-11011011 10000011 11110011
-frame 1385 / 1440  ok
-frame 0936 / 1440  ok
-render ............ done
-0x1A8168  0x7B4514  0xA260
-0x30CBC9  0x113DB1  0xFC13
-00101001 00011100 01010111
-frame 0210 / 1440  ok
-00100110 10001001 00011001
-han_seungho.showreel
-frame 0145 / 1440  ok
-render ........ done
-frame 0712 / 1440  ok
-frame 0972 / 1440  ok
-11011001 01111100 11111110
-han_seungho.showreel
-0x4FD58D  0x15FC89  0x24E4
-01010111 10111101 01000011
-0xB12AA1  0x29540A  0x842E
-11110011 11110011 10000111
-0xB0A844  0x8B0D59  0xEA05
-10000111 01001100 11111010
-frame 0187 / 1440  ok
-frame 0535 / 1440  ok
-0xE883A1  0x2AC344  0x5B0E
-upscale ......... done
-frame 0400 / 1440  ok
-render ......... done
-01111110 01011011 10111011
-00000111 11001010 01000111
-0x3192B7  0xB1491E  0x9AEA
-han_seungho.showreel
-0xEFE09F  0xB91EE9  0xFCF0
-0xF979D0  0x5D58C7  0x149E
-00111010 01111000 00110010
-0x7B8F2A  0x9FC2D0  0xFC39
-han_seungho.showreel
-export ........... done
-shoot ....... done
-han_seungho.showreel
-generate ............. done
-render ........... done
-11110010 11111000 10111000
-0x66C149  0xBE4C5C  0xF261
-00101000 00101011 11111110
-00100110 10010111 11100111
-0xA7E652  0x256BAD  0x9C90
-export ........... done
-10001100 00100001 00000101
-11111000 10111001 10100110
-10111111 11101111 00100011
-0xDF2A8B  0x31DEC4  0xD37E
-plan .......... done
-10000000 00111101 11000011
-frame 0532 / 1440  ok
-0xD58DCD  0x218E0B  0x0F97
-han_seungho.showreel
-0x754A09  0xA997F3  0x9556
-render .............. done
-00100110 10000110 10000010
-01110000 11000110 00101110
-frame 0307 / 1440  ok
-01111001 10011110 10111001
-00001111 01010011 10101110
-0x8E3170  0x7B8444  0xC8C6
-plan ......... done
-00001010 11000101 00011001
-0x8FCD7F  0x072235  0xC28E
-shoot ............. done
-0xF92E23  0x816BEE  0x9B2B
-0xB156D1  0x46F5A1  0x73CC
-0xCEAF49  0x7A6096  0x81FC
-han_seungho.showreel
-frame 0532 / 1440  ok
-han_seungho.showreel
-generate ............. done
-00011111 01100100 01110001
-0xABD0D7  0x3D9A80  0x6DA7
-10101011 01001101 11001000
-11000110 00100111 11110000
-frame 1353 / 1440  ok
-0x40CBAC  0xE20155  0x2323
-han_seungho.showreel
-11110011 00011000 01100101
-edit ......... done
-01101110 11111110 10000011
-0x6BD8C6  0x321C52  0x5B4B
-0xB8DEE0  0x5DAF10  0x04FC
-0x756B72  0x70C1DC  0xB401
-01010100 10000100 10011111
-11110101 00010000 00011100
-han_seungho.showreel
-shoot ....... done
-00001010 11100111 11000111
-11000001 00100001 11010001
-0xE9526A  0xAD0C9B  0xD1A8
-han_seungho.showreel
-0x895E8B  0xEB4ED2  0x83C8
-frame 1435 / 1440  ok
-0x4770A0  0x0EBA0E  0xCCB1
-frame 0872 / 1440  ok
-grade ...... done
-frame 0534 / 1440  ok
-11011011 00111000 00010001
-00011111 01110100 00000010
-0x8D959C  0x6AF257  0xED3A
-han_seungho.showreel
-frame 0089 / 1440  ok
-0x3D0A27  0xF02905  0x1C05
-han_seungho.showreel
-00101110 00110011 11101110
-0x4E14D5  0x87F53D  0xC26E
-01110010 10000000 10101100
-01011000 11001101 00000100
-han_seungho.showreel
-00000100 10111011 10000001
-frame 0389 / 1440  ok
-0x3EE4DA  0xEF44C0  0x7272
-11010001 10100110 01101110
-frame 1119 / 1440  ok
-render .............. done</pre><pre class="f2">0x37161C  0xFB8139  0x3AC4
-0xD510BB  0xE1C60A  0xB4EB
-frame 0287 / 1440  ok
-0x58F92D  0xFB5C9D  0x0DEC
-plan ....... done
-frame 0524 / 1440  ok
-0x0E2EC4  0x15A0CC  0xAA4C
-grade ......... done
-frame 0093 / 1440  ok
-0x285414  0x44DF96  0x7221
-01011101 11110110 01010100
-han_seungho.showreel
-0x3E940B  0x08D180  0xF735
-generate ........... done
-01010101 01100001 00010101
-0x80B524  0xA7F0C9  0x3373
-11000110 00000001 00010111
-00010110 00100100 01100110
-frame 0807 / 1440  ok
-01001101 10100001 00111011
-11110101 10000111 11011010
-render ........... done
-frame 1013 / 1440  ok
-10111001 10011110 10100100
-11010011 11010101 10110111
-render .............. done
-10000110 11000000 10000001
-frame 0033 / 1440  ok
-generate ....... done
-00100010 10100011 01011100
-han_seungho.showreel
-0x738E0B  0x8EFBA4  0x0CFF
-frame 1283 / 1440  ok
-0x3E9B76  0x7D4264  0x4387
-11001100 00010001 10111111
-han_seungho.showreel
-shoot .............. done
-10111100 01111001 01000000
-grade ......... done
-frame 0421 / 1440  ok
-10100110 11111001 01110101
-0x61EF7B  0x13A539  0x7AA0
-han_seungho.showreel
-00001011 10011101 10100001
-frame 0159 / 1440  ok
-frame 0680 / 1440  ok
-10111110 10110001 01001101
-frame 0274 / 1440  ok
-00001111 01111100 01000100
-han_seungho.showreel
-00110111 10101100 01111101
-10000100 01001001 01110110
-0xC4653C  0x1E5634  0xFE48
-generate .......... done
-han_seungho.showreel
-han_seungho.showreel
-01110101 00010011 11010001
-0xFE9EB4  0x730F37  0xFE74
-00110101 11101010 11110010
-han_seungho.showreel
-00010111 00100100 10111111
-0xF3E6CA  0x5C0BB4  0x21F2
-frame 1294 / 1440  ok
-0xE30966  0x1CD86F  0xB40D
-0x7F7595  0xE5D00A  0xE04B
-0x065B8C  0x28B880  0x00EB
-han_seungho.showreel
-frame 0831 / 1440  ok
-0x240563  0x6A8AD9  0x580D
-0x1EF3EA  0xD71961  0x54D1
-11000000 01010110 11010110
-0xF09C0A  0xED2879  0x321C
-frame 0594 / 1440  ok
-00010000 01100100 01100011
-han_seungho.showreel
-frame 0739 / 1440  ok
-han_seungho.showreel
-plan .......... done
-11010101 10101001 01001001
-frame 0305 / 1440  ok
-01000100 01101111 10000010
-0xC5EF5C  0x5F93D1  0xC8FF
-han_seungho.showreel
-render .............. done
-0xB835E8  0x14A0B0  0x0CAA
-han_seungho.showreel
-0x9D6B02  0xC0AED9  0x2379
-frame 0587 / 1440  ok
-0xE9729F  0xED4142  0x8CD3
-01111000 01101010 01010111
-01000001 10111101 10111101
-han_seungho.showreel
-10100111 00111101 01001101
-0xAB3B74  0x64F549  0x1EA7
-00101001 00010011 00110101
-0xCFD3DD  0x7F405B  0x8CE6
-11101000 01010101 11111111
-render ........ done
-0x3E7C65  0x173910  0x2CB8
-0x1751F5  0x51BCD7  0x3D37
-0xCF321D  0x91D277  0x33BF
-render ............ done
-0x862FE2  0x35C2E2  0x607A
-11000000 00001111 01111111
-11110111 01011100 00100000
-frame 1084 / 1440  ok
-frame 0443 / 1440  ok
-11100101 00111111 01100010
-0x7223C6  0x6E8CD9  0xF435
-0xD07884  0xDF75C8  0xF7D1
-00001000 01101100 10110101
-export ............. done
-01100100 11101110 11101101
-han_seungho.showreel
-0x77D8C5  0xF8E4CB  0x72EE
-00011011 00111001 00100111
-11111000 10101110 00011011
-han_seungho.showreel
-frame 1326 / 1440  ok
-export ....... done
-frame 0081 / 1440  ok
-00100000 00111011 10010001
-han_seungho.showreel
-frame 0623 / 1440  ok
-han_seungho.showreel
-frame 1082 / 1440  ok
-frame 1431 / 1440  ok
-shoot ....... done
-0xF18BDE  0x953857  0x3113
-0x393CBC  0xCA5D5E  0x99DF
-10001001 01001101 11111111
-0xF57D17  0x50FCC6  0xA502
-generate ............. done
-0x8C0856  0x3F3F37  0x077E
-han_seungho.showreel
-frame 0630 / 1440  ok
-00110001 01111111 11100010
-frame 0861 / 1440  ok
-00111010 10101010 01101100
-han_seungho.showreel
-00001000 10110010 01010110
-frame 0743 / 1440  ok
-frame 0406 / 1440  ok
-01001010 10111101 11011000
-0x348934  0x7EE5E8  0xF848
-11000100 11010001 00110001
-00111000 01000011 11000010
-shoot ............. done
-frame 0458 / 1440  ok
-0xE90FB6  0xAA50B9  0x0E71
-han_seungho.showreel
-01100100 00001101 00110110
-10011000 00100100 01101010
-00001111 00101111 01100100
-0xB647E8  0xE23289  0x506F
-frame 0163 / 1440  ok
-han_seungho.showreel
-0x2F7DBA  0xA70828  0xEF95
-0x77B5AB  0x082A2F  0x4FD3
-frame 0776 / 1440  ok
-upscale ............. done
-00000000 00010100 01000111
-01101011 11110100 11100010
-11110110 11000010 00110101
-0xC4CBA0  0xD252A6  0x4F06
-render ....... done
-01111001 00110010 01011111
-0x7243D4  0x316A2A  0x52C4
-0xE5A15B  0x797B15  0x07C0
-frame 0508 / 1440  ok</pre><pre class="f3">render ...... done
-0x76CC05  0x10053D  0xCDA7
-han_seungho.showreel
-10111111 00010000 11100110
-frame 0744 / 1440  ok
-11110101 11110100 10011101
-10111111 10110111 10110000
-0x468FB5  0x4C22CA  0x00F7
-frame 1220 / 1440  ok
-han_seungho.showreel
-frame 0134 / 1440  ok
-00111011 00011011 01111001
-frame 0954 / 1440  ok
-han_seungho.showreel
-0x40449A  0xE9DE04  0x6E10
-edit ............. done
-11001101 11101110 10111101
-0xB12E1D  0xC5D6D5  0x26BC
-frame 0672 / 1440  ok
-export ........... done
-shoot .............. done
-11000000 00101000 00111111
-0xA648A5  0x08AB4A  0x7B50
-frame 0668 / 1440  ok
-01101101 11100010 00011010
-han_seungho.showreel
-00010101 00110101 00011000
-0xFD09E3  0xB5B390  0xF8DC
-0x3BF449  0x2207C6  0x6AB6
-0xE429C8  0xAC9261  0x3C24
-frame 1361 / 1440  ok
-grade .......... done
-01000100 01011111 01000001
-frame 0408 / 1440  ok
-0x2F8C6C  0x3ECE9F  0x3C49
-11100010 11101000 10010100
-00010000 01100101 01000000
-han_seungho.showreel
-0x3B3BC8  0xA64ED9  0xCEF6
-01110110 11111101 00001001
-01111001 11100010 11010001
-01110010 11101010 01011111
-01001011 00111011 00011110
-10011001 11111001 11010011
-frame 0154 / 1440  ok
-0xDDBA85  0x2D819D  0x72F9
-frame 1362 / 1440  ok
-han_seungho.showreel
-10011000 10110101 10011110
-0x09969E  0x5E63AF  0x570B
-00110100 11111111 01000001
-10111011 10100110 11101001
-00000010 11010001 01010011
-0x5F2EE4  0x2F65AB  0x9EFA
-0x341288  0x080E31  0xCB97
-0x7BC71D  0x103288  0x687D
-01100101 10101001 10001100
-10001000 00010111 10100111
-10110010 01000101 01101000
-han_seungho.showreel
-frame 0856 / 1440  ok
-han_seungho.showreel
-0x910775  0xE239D3  0x5B70
-0x04A99E  0xDD3F40  0xC444
-han_seungho.showreel
-0x327BCD  0x6406F4  0xBA60
-0xF12616  0x018120  0x6F25
-han_seungho.showreel
-0xD203AC  0x172A39  0x67FD
-frame 0747 / 1440  ok
-0x299C85  0x21460C  0x03CC
-00100100 10100100 11001110
-han_seungho.showreel
-10011111 11101101 01011110
-frame 0352 / 1440  ok
-01001000 00101001 10000101
-00010001 00011011 01100010
-0xCE0843  0xCACA00  0xF785
-grade ........ done
-plan ............. done
-0x9B8E9A  0xED1955  0xA2E8
-0xE77B04  0xB659F7  0x9ECE
-frame 0329 / 1440  ok
-frame 0455 / 1440  ok
-frame 1259 / 1440  ok
-export ........ done
-frame 0086 / 1440  ok
-0x84949A  0x280F00  0x6232
-0x26437A  0x3F3F40  0xF87F
-frame 0395 / 1440  ok
-10001111 11010111 11000001
-frame 1368 / 1440  ok
-shoot ............ done
-frame 1127 / 1440  ok
-grade ............ done
-0x3FCF6D  0x6CFD49  0x63A3
-frame 0916 / 1440  ok
-0x2DC378  0x05FBEC  0x00E5
-frame 1003 / 1440  ok
-0x7262B8  0xC37902  0x9E5A
-export ........ done
-render ....... done
-01011011 01101110 01011101
-01110001 10000001 10000010
-frame 0084 / 1440  ok
-frame 0169 / 1440  ok
-han_seungho.showreel
-0xB86BB4  0x82F077  0x1478
-10000001 11100101 01100000
-frame 0279 / 1440  ok
-00010000 11111111 10011101
-frame 0225 / 1440  ok
-11111011 11100010 01111101
-11001111 11101010 11001011
-11001001 10111000 11101110
-11010101 01011001 10011100
-edit ........... done
-grade ............. done
-10000000 11110110 11101011
-0x9785F4  0x434B4B  0x9DA9
-0x51AF10  0x5F4CE3  0x096D
-01100111 00101001 10100010
-han_seungho.showreel
-frame 0772 / 1440  ok
-11001000 01000011 00011101
-plan ........... done
-han_seungho.showreel
-0x857DE9  0x947DBE  0xB050
-shoot .......... done
-han_seungho.showreel
-frame 0808 / 1440  ok
-frame 0761 / 1440  ok
-11111101 01011110 10010011
-01010100 11000011 00010100
-0x2D3FE2  0x9D8920  0xBE5C
-han_seungho.showreel
-10000100 01000000 01001111
-frame 1200 / 1440  ok
-han_seungho.showreel
-plan ...... done
-01001010 10011101 10100000
-0x833EDD  0x5D3597  0xE542
-01111101 00111010 10011100
-frame 0046 / 1440  ok
-10010001 01011010 01001101
-01011011 10001000 00111001
-0x4D187E  0x96CEB5  0x223B
-10011111 11010100 01111001
-00000011 11101111 11001101
-00100110 01110011 00011000
-00100101 11011111 10101010
-render .......... done
-han_seungho.showreel
-11010010 10001111 11100100
-0xA5464F  0x9416C6  0x7199
-frame 1061 / 1440  ok
-frame 0509 / 1440  ok
-00000000 00001011 00001111
-0x67EEE0  0x2F8746  0x3CD7
-11101001 11000111 00011010
-10001101 10101000 11110000
-01101001 00110011 10000100
-frame 1039 / 1440  ok
-frame 0851 / 1440  ok
-edit .............. done
-0x4CDE3E  0xA03F2A  0x0C69
-han_seungho.showreel
-frame 0979 / 1440  ok
-frame 0014 / 1440  ok
-0x6FC820  0xBEC49A  0xE989</pre><pre class="f4">0xBDE3A6  0xA7D0E5  0x73D6
-11111111 00011010 01000010
-00001001 00011111 01010101
-grade ...... done
-10001101 10101101 01101111
-frame 1072 / 1440  ok
-han_seungho.showreel
-11101101 11110111 11100100
-11100001 10000001 00000011
-11100111 00111100 11010111
-frame 0327 / 1440  ok
-frame 0670 / 1440  ok
-01100011 01010100 10011001
-11101000 11011010 10100001
-han_seungho.showreel
-han_seungho.showreel
-export ............. done
-plan ...... done
-0xB980EA  0x3BDC2E  0x9201
-generate ............ done
-frame 0160 / 1440  ok
-frame 0352 / 1440  ok
-00000110 00011100 00011011
-frame 0332 / 1440  ok
-0x244FBA  0xB363AF  0x075B
-00100011 10110001 10100100
-frame 1428 / 1440  ok
-00001011 00010000 11011011
-frame 0745 / 1440  ok
-11110100 11010001 10001000
-shoot ............ done
-00110100 00110100 00011100
-11110011 11011001 11101001
-shoot .......... done
-0x21F598  0x190D78  0xCABE
-generate .......... done
-0x6C7BE3  0x42DB5B  0x055A
-0xEE1ADD  0x485807  0x0C64
-frame 0754 / 1440  ok
-han_seungho.showreel
-export .......... done
-frame 0064 / 1440  ok
-plan ............ done
-0x192A28  0x58C6AE  0x780C
-frame 1102 / 1440  ok
-frame 0187 / 1440  ok
-frame 0589 / 1440  ok
-00000000 10000110 00110011
-11000000 11111010 00001101
-01111101 00011000 01111101
-frame 0378 / 1440  ok
-han_seungho.showreel
-frame 1056 / 1440  ok
-11110001 00101000 01001000
-generate ............. done
-11110000 10100010 11000100
-11001001 11111101 10110010
-frame 0215 / 1440  ok
-frame 0729 / 1440  ok
-11101101 01100101 11100100
-shoot ............ done
-plan ........... done
-01000011 01101101 11100110
-0x2BCD85  0x611A24  0xFB7F
-generate ............. done
-10011000 11000001 10110000
-plan ........... done
-frame 1069 / 1440  ok
-11010111 01110011 10101001
-frame 0663 / 1440  ok
-01110000 10110000 11000101
-00111011 00100000 01010101
-0xE29796  0xB25201  0x3CE9
-0x4479C0  0x4D2F9B  0xC136
-frame 1265 / 1440  ok
-00100111 11111001 00111111
-frame 1235 / 1440  ok
-0x293256  0x3C7875  0x53FC
-han_seungho.showreel
-11110100 10111010 11111110
-11110110 10101000 00011010
-00100110 11111011 00100101
-grade ............ done
-00011011 10100011 11101001
-00110100 11100010 01100011
-0x033AE3  0x66263F  0xDAB5
-generate .............. done
-han_seungho.showreel
-00000101 00100100 01000001
-frame 0829 / 1440  ok
-00111110 11101000 11011010
-0x92F039  0x96619A  0xBFC5
-frame 0469 / 1440  ok
-frame 1337 / 1440  ok
-generate ........ done
-frame 0930 / 1440  ok
-0x4282C8  0xA0D6C1  0xB35D
-01101011 00111110 11001000
-0xB66F47  0xA12E6D  0x280D
-01101100 01111011 01110100
-11011011 01101000 10000100
-frame 0375 / 1440  ok
-upscale ...... done
-0x7D662A  0xE87F44  0xF980
-01000000 10001011 00110111
-11001000 11110011 11110000
-01011001 00011001 11011000
-frame 1109 / 1440  ok
-01111001 10000011 00000100
-frame 0758 / 1440  ok
-0x690C9B  0xBDFAEA  0xF2AE
-0xFD82DB  0xAF323C  0x2F0D
-0xC3406A  0xEEC4E7  0x1F55
-frame 1258 / 1440  ok
-0x0E7E89  0x40A111  0x463C
-0x0FBEB7  0x03682C  0x133F
-0x6BA8F8  0xA0E99E  0xB2C0
-frame 1189 / 1440  ok
-00111001 01001101 10111101
-0xF41E74  0x86EE7B  0xF8B4
-11001101 11110101 01100100
-0x2A1EDB  0x2119C0  0xEDEE
-generate ............. done
-frame 0463 / 1440  ok
-edit ........... done
-frame 0847 / 1440  ok
-0x4B5A04  0xC28803  0x8C5B
-frame 0962 / 1440  ok
-0xD9C57C  0x3AFF07  0x4475
-frame 1408 / 1440  ok
-01101101 10101101 00101111
-0xCE3117  0xB8C730  0xCC85
-00111110 10100111 01001101
-0x7C23AA  0x6DB1BC  0x9F94
-frame 1351 / 1440  ok
-edit .......... done
-plan ....... done
-upscale ........ done
-0x585BC3  0xA216ED  0x951B
-00000010 00110101 11110011
-01001011 01000000 10011011
-00100100 11011010 00111011
-01110011 01011000 11001000
-11100111 01100111 11001010
-0x9C0911  0xE42172  0xB022
-frame 0186 / 1440  ok
-frame 1124 / 1440  ok
-grade ......... done
-0x368DC5  0x87E236  0x1420
-frame 0899 / 1440  ok
-frame 0240 / 1440  ok
-frame 0542 / 1440  ok
-0xD3B9CD  0x23ABAC  0x7926
-0x0EF6DF  0x7BFFB6  0x7793
-han_seungho.showreel
-frame 0505 / 1440  ok
-0x8A1F78  0x997F7D  0xDCE5
-frame 0329 / 1440  ok
-export ............. done
-frame 0954 / 1440  ok
-0x6B3794  0xFFFCBF  0xF5EA
-frame 0370 / 1440  ok
-frame 1303 / 1440  ok
-frame 0043 / 1440  ok
-frame 1398 / 1440  ok
-frame 0677 / 1440  ok
-shoot .............. done
-0xC1D602  0xE5C69B  0x24FD
-10110111 01101010 10100000
-00011000 11011100 10101000</pre></div>
-</div>
-<div class="bootflash" aria-hidden="true"></div>
-
-<div class="herotext" style="position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(24px,4vw,52px);display:grid;gap:10px;justify-items:start">
-<a class="sub hawd" href="#ai"><b>대상</b>날씨 요괴단 숏폼 영상 공모전, 2026.09</a>
-<h1 class="disp title" lang="en" style="margin:0;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.94;color:#FFFFFF">AI Artist<br>Han Seungho</h1>
-<p class="sub" style="margin:0;max-width:26em;font-size:clamp(1rem,1.7vw,1.3rem);font-weight:500;color:#EAF2EC">기획, 촬영, 편집, AI 생성까지 영상 제작 전 과정을 직접 진행합니다.</p>
-</div>
-<button type="button" class="snd sub" data-on-click="toggleSound"><span data-b="soundLabel"></span></button>
-</div>
-
-<!-- 흐르는 띠 -->
-<div class="ticker" aria-hidden="true"><div class="tk"><b>기획</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>plan</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>촬영</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>shoot</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>편집</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>edit</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>AI 생성</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>generate</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>기획</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>plan</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>촬영</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>shoot</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>편집</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>edit</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>AI 생성</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>generate</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>기획</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>plan</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>촬영</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>shoot</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>편집</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>edit</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>AI 생성</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>generate</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>기획</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>plan</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>촬영</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>shoot</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>편집</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>edit</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><b>AI 생성</b><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg><i>generate</i><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 8.3L22.4 6l-6 6 6 6-8.2-2.3L12 24l-2.2-8.3L1.6 18l6-6-6-6 8.2 2.3z"/></svg></div></div>
-
-<!-- 바로가기 -->
-<nav class="jump" aria-label="바로가기">
-<a href="#about">소개</a>
-<a href="#ai">AI 영상</a>
-<a href="#tools">툴</a>
-<a href="#live">실사</a>
-<a href="#post">후반</a>
-<a href="#career">경력</a>
-<a href="#contact">연락</a>
-</nav>
-
-<!-- 소개와 일하는 방식 -->
-<div id="about" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,110px) 20px 0;box-sizing:border-box">
-<div class="sh"><div><h2 class="disp dec" style="margin:0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>영상의 처음부터 끝까지</span></h2></div></div>
-<div class="bento">
-<div class="b photo" style="grid-column:span 4;grid-row:span 2"><img src="assets/cf7527588334.jpg" alt="한승호 프로필 사진"></div>
-<div class="b lead" style="grid-column:span 8"><p class="fill"><span class="w">촬영</span> <span class="w">경험을</span> <span class="w">바탕으로</span> <span class="w">AI</span> <span class="w">영상을</span> <span class="w">만듭니다.</span></p><p class="body">병원, 테크 기업, 광고대행사에서 영상 PD로 일하며 기획, 촬영, 편집을 맡아 왔습니다. 현재는 펫프렌즈 콘텐츠 PD로 광고 영상 대부분을 AI로 제작하고 있습니다. 실사 촬영 경험이 있어 AI 결과물에서 구도, 조명, 움직임이 어색한 부분을 찾아 보정할 수 있습니다.</p></div>
-<div class="b fact" style="grid-column:span 2"><div><div class="v">펫프렌즈</div><div class="s">콘텐츠 PD</div></div></div>
-<div class="b fact" style="grid-column:span 2"><div><div class="num">6<small>년차</small></div><div class="s">영상 PD</div></div></div>
-<div class="b fact" style="grid-column:span 2"><div><div class="num">200<small>건+</small></div><div class="s">AI 광고 GIF 누적 제작, 지금도 월 20~30건</div></div></div>
-<div class="b fact win" style="grid-column:span 2"><div><div class="big">대상</div><div class="s">날씨 요괴단 숏폼 영상 공모전, 2026.09</div></div></div>
-<div class="b" style="grid-column:span 12"><h3 class="bh">일하는 방식</h3><div class="flow">
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">1</b> 요청 접수</span><span class="link" aria-hidden="true"></span>
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">2</b> 기획 초안 전달</span><span class="link" aria-hidden="true"></span>
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">3</b> 수정 후 구성안 확정</span><span class="link" aria-hidden="true"></span>
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">4</b> 제작</span><span class="link" aria-hidden="true"></span>
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">5</b> 수정 반영</span><span class="link" aria-hidden="true"></span>
-<span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">6</b> 최종본 납품</span>
-</div></div>
-<div class="b paper" style="grid-column:span 6"><h4>되는 방법을 먼저 찾습니다.</h4><p>구현하기 어려운 요청도 먼저 시도해 보고, 그대로는 어려운 경우 가능한 대안을 찾아 제안합니다.</p></div>
-<div class="b" style="grid-column:span 6"><h4>납품 일정을 지킵니다.</h4><p>지금까지 마감을 넘긴 적이 없습니다. 일정이 촉박한 작업도 약속한 날짜에 납품했습니다.</p></div>
+<div><p class="k" style="margin-bottom:8px">일하는 방식</p><ol class="seq"><li>요청 접수</li><li>기획 초안 전달</li><li>수정 후 구성안 확정</li><li>제작</li><li>수정 반영</li><li>최종본 납품</li></ol></div>
 </div>
 </div>
 
 <!-- AI 영상 -->
-<div id="ai" style="padding-top:104px">
-<div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
-<div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/ai &nbsp; [ok] 15 films, gif 20-30 per month</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>AI 영상</span></h2>
-<div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">기획, 이미지와 영상 생성, 편집까지 AI 툴로 제작한 작업입니다.</p></div>
+<header class="sh2" id="ai"><h2>AI 영상</h2><p class="meta">기획, 이미지와 영상 생성, 편집까지 AI 툴로 제작한 작업입니다.</p></header>
+<div class="feature">
+<a class="tile" href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="준비된 자가 미녀를 얻는다"><img src="assets/7c653f834aa1.jpg" alt="빗속에서 나무를 붙잡고 우는 남성이 나오는 수상작 장면"><span class="cap"><span>준비된 자가 미녀를 얻는다</span><span>숏폼 81초</span></span></a>
+<div class="txt">
+<p class="k">날씨 요괴단 숏폼 영상 공모전, 첫화면날씨 주최, 2026년 9월</p>
+<p class="prize">대상 <a href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="대상, 준비된 자가 미녀를 얻는다">「준비된 자가 미녀를 얻는다」</a></p>
+<p>상금 300만 원은 AI 툴 구독과 학습에 다시 투자했습니다.</p>
+<div><h4 style="font:400 15px/1.6 var(--kr);margin-bottom:6px">인물 일관성 유지</h4><p style="font-size:14px">날씨가 바뀌는 장면마다 인물의 외형이 달라지는 문제가 있었습니다. 날씨별 캐릭터 시트를 따로 제작해 영상 끝까지 같은 인물로 유지했습니다.</p></div>
+<div><p class="k" style="margin-bottom:8px">만든 순서</p><ol class="seq"><li>기획, Claude</li><li>캐릭터와 배경 시트, Nano Banana</li><li>음성 시트</li><li>영상 생성, Seedance</li><li>업스케일</li><li>편집, 색보정, 자막</li></ol></div>
 </div>
 </div>
 
-<!-- 순서: 대상, 공모전, 프로모션, 브랜드 콘텐츠, 광고 GIF -->
-<!-- 날씨요괴단 -->
-<div class="rv" style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;background:#111312;border-radius:28px;overflow:clip;padding:clamp(20px,4vw,48px)">
-<a class="tile pz" href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(180px,25vw,300px);aspect-ratio:9/16" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="대상, 준비된 자가 미녀를 얻는다"><span class="lab y">대상</span><img src="assets/7c653f834aa1.jpg" alt="빗속에서 나무를 붙잡고 우는 남성이 나오는 수상작 장면"><span class="cap"><span class="t">영상 보기</span><span class="m">숏폼, 81초</span></span></a>
-<div style="flex:1 1 360px;min-width:0;display:grid;gap:18px">
-<div style="font-size:15px;color:#93A49A">날씨 요괴단 숏폼 영상 공모전, 첫화면날씨 주최, 2026년 9월</div>
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px">
-<div class="disp" style="font-size:clamp(3.4rem,7.4vw,5.6rem);line-height:.95;color:#FFD43B">대상</div>
-<h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3"><a href="https://drive.google.com/file/d/1LS0YEYSLMFGj97hdTJRV1pmaYmrNhMlR/view" target="_blank" rel="noopener" style="text-decoration:none" data-v="assets/8583d75992bd.mp4" data-va="0.5625" data-vt="대상, 준비된 자가 미녀를 얻는다">준비된 자가 미녀를 얻는다</a></h3>
-</div>
-<p style="margin:0;max-width:34em">상금 300만 원은 AI 툴 구독과 학습에 다시 투자했습니다.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px">
-<span class="chip">기획 <b>Claude</b></span><span class="link" aria-hidden="true"></span>
-<span class="chip">캐릭터, 배경 시트 <b>Nano Banana</b></span><span class="link" aria-hidden="true"></span>
-<span class="chip">음성 시트</span><span class="link" aria-hidden="true"></span>
-<span class="chip">영상 <b>Seedance</b></span><span class="link" aria-hidden="true"></span>
-<span class="chip">업스케일</span><span class="link" aria-hidden="true"></span>
-<span class="chip">편집, 색보정, 자막</span>
-</div>
-<p style="margin:0;max-width:36em;color:#B9C6BD"><b style="color:#EAF2EC;display:block;margin-bottom:4px">인물 일관성 유지</b>날씨가 바뀌는 장면마다 인물의 외형이 달라지는 문제가 있었습니다. 날씨별 캐릭터 시트를 따로 제작해 영상 끝까지 같은 인물로 유지했습니다.</p>
-</div>
-</div>
+<header class="sh3"><h3>공모전 출품작</h3><p class="meta">하나손해보험 공모전에 3편 시리즈를, 넾다세일 공모전에 1편을 출품했습니다.</p></header>
+<div class="g2">
+<a class="tile" href="https://drive.google.com/file/d/18zmTPgMChkmk46kOQkCn1qNf7tvtlC5E/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/1c97800bbafe.mp4" data-va="1.7778" data-vt="하나손해보험 1편, 비행기"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/8f9c09eaa125.jpg"><img src="assets/28b37702379d.webp" alt="밤하늘에서 연기를 내뿜는 여객기가 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span>하나손해보험 1편, 비행기</span><span>15초, 음성 Typecast</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1B68iT5bsFBLaSCY7-3vFTVkRPPPMp6Ah/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/4601dcbdc4f5.mp4" data-va="1.7778" data-vt="하나손해보험 2편, 빗길"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/7460fae33059.jpg"><img src="assets/ac7e58b6ee58.webp" alt="빗길 고속도로에서 마주 오는 트럭이 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span>하나손해보험 2편, 빗길</span><span>15초, 음성 Typecast</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1llNj_fa1Tp4dSnqZZ_LiRdJsthXsCZlT/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/62ecdad4e92a.mp4" data-va="1.7778" data-vt="하나손해보험 3편, 화재"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/e82a315fbd69.jpg"><img src="assets/7657bf48cef9.webp" alt="골목 끝에서 불길이 치솟는 AI 영상" loading="lazy"></picture><span class="cap"><span>하나손해보험 3편, 화재</span><span>15초, 음성 Typecast</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1bddicJuqZ0dGV99kifDaqQth7L6t0WT4/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/b96823c0ef26.mp4" data-va="1.7778" data-vt="넾다세일"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/8b4eb3f14f51.jpg"><img src="assets/53ef80b4ad7e.webp" alt="회의실에서 심각한 표정으로 앉아 있는 직장인들이 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span>넾다세일</span><span>30초, BGM Gemini</span></span></a>
 </div>
 
-<!-- 공모전 출품작 -->
-<div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">공모전 출품작</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">하나손해보험 공모전에 3편 시리즈를, 넾다세일 공모전에 1편을 출품했습니다.</p>
+<header class="sh3"><h3>프로모션 영상</h3><p class="meta">촉박한 일정으로 요청받아 제작한 행사 영상입니다.</p></header>
+<a class="tile" href="https://drive.google.com/file/d/1nK-2Vu5ZTdLrsYy7o0jLgl6P_ZXMARd9/view" target="_blank" rel="noopener" style="aspect-ratio:10/3;--a:10/3" data-v="assets/8d676a3411b5.mp4" data-va="3.3333" data-vt="펫프렌즈 컨퍼런스홀 영상"><img src="assets/047df5b177ad.jpg" alt="웃고 있는 흰 강아지와 한 번 사는 곳에서 문구가 나오는 가로로 긴 영상 장면" loading="lazy"><span class="cap"><span>펫프렌즈 컨퍼런스홀 영상</span><span>18초, 10:3 화면</span></span></a>
+<div class="bio" style="margin-top:22px"><p class="k">펫프렌즈 컨퍼런스홀</p><p style="font-size:14px">가로로 긴 컨퍼런스홀 화면 규격에 맞춰 제작한 18초 영상입니다. 기획부터 AI 생성, 편집까지 2일 만에 완료했습니다.</p></div>
+
+<header class="sh3"><h3>펫프렌즈 브랜드 콘텐츠</h3><p class="meta">바이탈쉴드 영상은 제안한 콘셉트 4가지가 모두 채택되었습니다.</p></header>
+<div class="split">
+<a class="tile" href="https://drive.google.com/file/d/169rlIyHV7Km7HEb4Ypb0-ZjjnUncxa9X/view" target="_blank" rel="noopener" style="aspect-ratio:3/2;--a:3/2" data-v="assets/977d8836e1b8.mp4" data-va="1.7778" data-vt="바이탈냥"><img src="assets/ee21820aa14f.jpg" alt="전대물 히어로 복장을 한 고양이 세 마리가 골목에 서 있는 장면" loading="lazy"><span class="cap"><span>바이탈냥</span><span>자체 기획, 54초, 3:2 화면</span></span></a>
+<div class="txt">
+<p class="k">자체 기획</p>
+<p class="prize" style="font-size:28px">바이탈냥</p>
+<p style="font-size:14px">업무 요청 없이 자체 기획으로 제작한 전대물 패러디 영상입니다. 그달 남은 AI 크레딧을 활용해 업무 외 시간에 만들었고, 옛 영상의 느낌을 살리기 위해 3:2 비율로 제작했습니다. 공식 계정에는 게시하기 어려워 개인 인스타그램에 올렸습니다.</p>
+<ul class="facts"><li><b>조회수 2만 이상</b><span>광고 집행 없이</span></li><li><b>협업 제안 2건</b><span>영상 게시 후</span></li></ul>
 </div>
-<div class="reel">
-<a class="tile" href="https://drive.google.com/file/d/18zmTPgMChkmk46kOQkCn1qNf7tvtlC5E/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/1c97800bbafe.mp4" data-va="1.7778" data-vt="하나손해보험 1편 비행기"><span class="lab">공모전 출품작</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/8f9c09eaa125.jpg"><img src="assets/28b37702379d.webp" alt="밤하늘에서 연기를 내뿜는 여객기가 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span class="t">하나손해보험 1편, 비행기</span><span class="m">15초, 음성 Typecast</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1B68iT5bsFBLaSCY7-3vFTVkRPPPMp6Ah/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/4601dcbdc4f5.mp4" data-va="1.7778" data-vt="하나손해보험 2편 빗길"><span class="lab">공모전 출품작</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/7460fae33059.jpg"><img src="assets/ac7e58b6ee58.webp" alt="빗길 고속도로에서 마주 오는 트럭이 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span class="t">하나손해보험 2편, 빗길</span><span class="m">15초, 음성 Typecast</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1llNj_fa1Tp4dSnqZZ_LiRdJsthXsCZlT/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/62ecdad4e92a.mp4" data-va="1.7778" data-vt="하나손해보험 3편 화재"><span class="lab">공모전 출품작</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/e82a315fbd69.jpg"><img src="assets/7657bf48cef9.webp" alt="골목 끝에서 불길이 치솟는 AI 영상" loading="lazy"></picture><span class="cap"><span class="t">하나손해보험 3편, 화재</span><span class="m">15초, 음성 Typecast</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1bddicJuqZ0dGV99kifDaqQth7L6t0WT4/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/b96823c0ef26.mp4" data-va="1.7778" data-vt="넾다세일"><span class="lab">공모전 출품작</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/8b4eb3f14f51.jpg"><img src="assets/53ef80b4ad7e.webp" alt="회의실에서 심각한 표정으로 앉아 있는 직장인들이 나오는 AI 영상" loading="lazy"></picture><span class="cap"><span class="t">넾다세일</span><span class="m">30초, BGM Gemini</span></span></a>
+</div>
+<div class="g5" style="margin-top:var(--g)">
+<a class="tile fit" href="assets/12abaa6c14a5.mp4" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/12abaa6c14a5.mp4" data-va="0.7912" data-vt="스펜서 유리 수반"><img src="assets/21968312e34b.jpg" alt="회색 고양이가 유리 수반에서 물을 마시는 광고 장면" loading="lazy"><span class="cap"><span>스펜서 유리 수반</span><span>특가 광고 21초</span></span></a>
+<a class="tile fit" href="assets/faacbc0d9132.mp4" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/faacbc0d9132.mp4" data-va="0.7912" data-vt="빙글뱅글 숨숨터널"><img src="assets/0ed0ad9dde21.jpg" alt="흰 고양이가 파란 펠트 터널 안에 앉아 있는 광고 장면" loading="lazy"><span class="cap"><span>빙글뱅글 숨숨터널</span><span>특가 광고 20초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1tcjw4UUEGl84hACAs9w3-zR6-X7OxAMz/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/f26d427fdb8b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 B안"><img src="assets/875cb7443b13.jpg" alt="고양이를 안고 웃는 여성이 나오는 3D 그래픽 장면" loading="lazy"><span class="cap"><span>바이탈쉴드, 그래픽 B안</span><span>숏폼 42초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1kxn-vyYcNWSnk_kBxDz7GHTji7G2qoN5/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/cb374365e571.mp4" data-va="0.5625" data-vt="바이탈쉴드, 동창회"><img src="assets/bab832058019.jpg" alt="노인 고양이들이 카페 테이블에 둘러앉은 일러스트 장면" loading="lazy"><span class="cap"><span>바이탈쉴드, 동창회</span><span>숏폼 40초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1P88-wh4iywW6f-E95wcxJA0GjeoGHFqb/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/960eac64b57a.mp4" data-va="0.5625" data-vt="체크 숨숨터널"><img src="assets/5b87103821e4.jpg" alt="턱시도를 입은 고양이가 연단에서 발표하는 장면" loading="lazy"><span class="cap"><span>체크 숨숨터널</span><span>17초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1ks17bubEX4m8FljfNzGnhVQoZJWbONVb/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/cc7b1ab6958f.mp4" data-va="0.5625" data-vt="묘르신 O/X, 다이어트"><img src="assets/154b9677e2c3.jpg" alt="수의사 가운을 입은 고양이 캐릭터가 설명하는 장면" loading="lazy"><span class="cap"><span>묘르신 O/X, 다이어트</span><span>AI 캐릭터 립싱크</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1ym2Du5qB2DV9ApBVL1_Yk_QfWXiOKAHL/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/e37f8a27e54b.mp4" data-va="0.5625" data-vt="바이탈쉴드, 인터뷰"><img src="assets/cbd5e423b520.jpg" alt="흰 가운을 입은 고양이가 마이크 앞에서 인터뷰하는 AI 영상 장면" loading="lazy"><span class="cap"><span>바이탈쉴드, 인터뷰</span><span>숏폼 34초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1uGUuP9F5xi5kTJ0jrKUwb_sWTIbygl5Y/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/2d4e3be0d95e.mp4" data-va="0.5625" data-vt="바이탈쉴드, 그래픽 A안"><img src="assets/76e8af33fe34.jpg" alt="수술복을 입은 작은 고양이들이 큰 고양이를 치료하는 3D 그래픽 장면" loading="lazy"><span class="cap"><span>바이탈쉴드, 그래픽 A안</span><span>숏폼 45초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1PQfUaiFvIrpIzTJY_e29PRYhS3bGQFgy/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/2760d16484d9.mp4" data-va="0.5625" data-vt="반딧불 낚시대"><img src="assets/47e0f738f97e.jpg" alt="안경을 쓴 고양이가 낚시대 장난감을 들고 있는 장면" loading="lazy"><span class="cap"><span>반딧불 낚시대</span><span>44초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1oLS-GvJVy2zzubKU63RNYmZeu_1C4IXd/view" target="_blank" rel="noopener" style="aspect-ratio:9/16;--a:9/16" data-v="assets/333ac8de2693.mp4" data-va="0.5625" data-vt="사냥의 정석 낚시대"><img src="assets/4f771cb056d9.jpg" alt="고양이가 바닥에 누워 낚시대 장난감을 가지고 노는 장면" loading="lazy"><span class="cap"><span>사냥의 정석 낚시대</span><span>28초</span></span></a>
 </div>
 
-<!-- 프로모션: 컨퍼런스홀 영상 -->
-<div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">프로모션 영상</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">촉박한 일정으로 요청받아 제작한 행사 영상입니다.</p>
-</div>
-<div class="rv" style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
-<div style="background:#111312;border-radius:28px;overflow:clip">
-<a class="tile nocap" href="https://drive.google.com/file/d/1nK-2Vu5ZTdLrsYy7o0jLgl6P_ZXMARd9/view" target="_blank" rel="noopener" style="aspect-ratio:10/3" data-v="assets/8d676a3411b5.mp4" data-va="3.3333" data-vt="펫프렌즈 컨퍼런스홀 영상"><img src="assets/047df5b177ad.jpg" alt="웃고 있는 흰 강아지와 한 번 사는 곳에서 문구가 나오는 가로로 긴 영상 장면" loading="lazy"><span class="cap"><span class="t">영상 보기</span><span class="m">18초, 10:3 화면</span></span></a>
-<div style="padding:clamp(20px,3.5vw,40px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px">
-<div class="disp" style="font-size:clamp(3rem,6vw,4.6rem);line-height:.95;color:#EAF2EC" aria-label="2일"><span class="cu" style="--to:2"></span>일</div>
-<div style="flex:1 1 320px;min-width:0;max-width:40em"><h3 style="margin:0;font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:700;line-height:1.3">펫프렌즈 컨퍼런스홀 영상</h3><p style="margin:6px 0 0;color:#B9C6BD">가로로 긴 컨퍼런스홀 화면 규격에 맞춰 제작한 18초 영상입니다. 기획부터 AI 생성, 편집까지 2일 만에 완료했습니다.</p></div>
-</div>
+<header class="sh3" id="gif"><h3>촬영 없이 만드는 광고 GIF</h3><p class="meta">펫프렌즈 파트너사 제품 광고</p></header>
+<div class="bio">
+<ul class="facts" style="margin:0">
+<li><b>월 20~30건</b><span>누적 200건 이상</span></li>
+<li><b>건당 20~30만 원 절감</b><span>촬영비와 동물 모델 섭외비</span></li>
+<li><b>매달 수백만 원 절감</b><span>AI 툴 구독료 별도</span></li>
+</ul>
+<div class="txt" style="gap:14px">
+<div><h4 style="font:400 15px/1.6 var(--kr);margin-bottom:4px">과제</h4><p style="font-size:14px">동물은 촬영 현장에서 연출하기 어렵고, 실제로 촬영하기 힘든 장면도 많습니다. 반면 제품 패키지의 디자인과 문구는 실물과 동일해야 합니다.</p></div>
+<div><h4 style="font:400 15px/1.6 var(--kr);margin-bottom:4px">해결 방법과 결과</h4><p style="font-size:14px">여러 방식을 비교한 뒤, 제품만 실제로 촬영하고 장면은 AI로 생성한 다음 마지막에 보정하는 방식으로 정했습니다. 이 방식을 적용한 뒤 파트너사의 수정 요청이 크게 줄었습니다.</p></div>
 </div>
 </div>
-
-<!-- 펫프렌즈 브랜드 콘텐츠 -->
-<div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">펫프렌즈 브랜드 콘텐츠</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">바이탈쉴드 영상은 제안한 콘셉트 4가지가 모두 채택되었습니다.</p>
-</div>
-<!-- 자체 기획: 바이탈냥 -->
-<div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px;background:#111312;border-radius:28px;overflow:clip">
-<a class="tile" href="https://drive.google.com/file/d/169rlIyHV7Km7HEb4Ypb0-ZjjnUncxa9X/view" target="_blank" rel="noopener" style="flex:1.3 1 380px;min-width:0;aspect-ratio:4/3;border-radius:0" data-v="assets/977d8836e1b8.mp4" data-va="1.7778" data-vt="바이탈냥"><span class="lab">자체 기획</span><img src="assets/ee21820aa14f.jpg" alt="전대물 히어로 복장을 한 고양이 세 마리가 골목에 서 있는 장면" loading="lazy"><span class="cap"><span class="t">영상 보기</span><span class="m">54초, 3:2 화면</span></span></a>
-<div style="flex:1 1 300px;min-width:0;padding:clamp(18px,3vw,36px)">
-<h3 class="disp" style="margin:0;font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.2">바이탈냥</h3>
-<p style="margin:10px 0 0;color:#B9C6BD">업무 요청 없이 자체 기획으로 제작한 전대물 패러디 영상입니다. 그달 남은 AI 크레딧을 활용해 업무 외 시간에 만들었고, 옛 영상의 느낌을 살리기 위해 3:2 비율로 제작했습니다. 공식 계정에는 게시하기 어려워 개인 인스타그램에 올렸습니다.</p>
-<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:16px 40px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap">2만+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">광고 집행 없이 기록한 조회수</div></div>
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap">2건</div><div style="font-size:14px;color:#93A49A;margin-top:4px">영상 게시 후 받은 협업 제안</div></div>
-</div>
-</div>
-</div>
-</div>
-<div class="car" style="margin-top:24px">
-<button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="track">
-<a class="tile w45" href="assets/12abaa6c14a5.mp4" target="_blank" rel="noopener" style="aspect-ratio:720/910" data-v="assets/12abaa6c14a5.mp4" data-va="0.7912" data-vt="스펜서 유리 수반"><img src="assets/21968312e34b.jpg" alt="회색 고양이가 유리 수반에서 물을 마시는 광고 장면" loading="lazy"><span class="cap"><span class="t">스펜서 유리 수반</span><span class="m">특가 광고 21초</span></span></a>
-<a class="tile w45" href="assets/faacbc0d9132.mp4" target="_blank" rel="noopener" style="aspect-ratio:720/910" data-v="assets/faacbc0d9132.mp4" data-va="0.7912" data-vt="빙글뱅글 숨숨터널"><img src="assets/0ed0ad9dde21.jpg" alt="흰 고양이가 파란 펠트 터널 안에 앉아 있는 광고 장면" loading="lazy"><span class="cap"><span class="t">빙글뱅글 숨숨터널</span><span class="m">특가 광고 20초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1tcjw4UUEGl84hACAs9w3-zR6-X7OxAMz/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/f26d427fdb8b.mp4" data-va="0.5625" data-vt="바이탈쉴드 그래픽 B안"><img src="assets/875cb7443b13.jpg" alt="고양이를 안고 웃는 여성이 나오는 3D 그래픽 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 그래픽 B안</span><span class="m">숏폼 42초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1kxn-vyYcNWSnk_kBxDz7GHTji7G2qoN5/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/cb374365e571.mp4" data-va="0.5625" data-vt="바이탈쉴드 동창회"><img src="assets/bab832058019.jpg" alt="노인 고양이들이 카페 테이블에 둘러앉은 일러스트 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 동창회</span><span class="m">숏폼 40초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1P88-wh4iywW6f-E95wcxJA0GjeoGHFqb/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/960eac64b57a.mp4" data-va="0.5625" data-vt="체크 숨숨터널"><img src="assets/5b87103821e4.jpg" alt="턱시도를 입은 고양이가 연단에서 발표하는 장면" loading="lazy"><span class="cap"><span class="t">체크 숨숨터널</span><span class="m">17초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1ks17bubEX4m8FljfNzGnhVQoZJWbONVb/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/cc7b1ab6958f.mp4" data-va="0.5625" data-vt="묘르신 OX 다이어트"><img src="assets/154b9677e2c3.jpg" alt="수의사 가운을 입은 고양이 캐릭터가 설명하는 장면" loading="lazy"><span class="cap"><span class="t">묘르신 O/X, 다이어트</span><span class="m">AI 캐릭터 립싱크</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1ym2Du5qB2DV9ApBVL1_Yk_QfWXiOKAHL/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/e37f8a27e54b.mp4" data-va="0.5625" data-vt="바이탈쉴드 인터뷰"><img src="assets/cbd5e423b520.jpg" alt="흰 가운을 입은 고양이가 마이크 앞에서 인터뷰하는 AI 영상 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 인터뷰</span><span class="m">숏폼 34초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1uGUuP9F5xi5kTJ0jrKUwb_sWTIbygl5Y/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/2d4e3be0d95e.mp4" data-va="0.5625" data-vt="바이탈쉴드 그래픽 A안"><img src="assets/76e8af33fe34.jpg" alt="수술복을 입은 작은 고양이들이 큰 고양이를 치료하는 3D 그래픽 장면" loading="lazy"><span class="cap"><span class="t">바이탈쉴드, 그래픽 A안</span><span class="m">숏폼 45초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1PQfUaiFvIrpIzTJY_e29PRYhS3bGQFgy/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/2760d16484d9.mp4" data-va="0.5625" data-vt="반딧불 낚시대"><img src="assets/47e0f738f97e.jpg" alt="안경을 쓴 고양이가 낚시대 장난감을 들고 있는 장면" loading="lazy"><span class="cap"><span class="t">반딧불 낚시대</span><span class="m">44초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1oLS-GvJVy2zzubKU63RNYmZeu_1C4IXd/view" target="_blank" rel="noopener" style="aspect-ratio:9/16" data-v="assets/333ac8de2693.mp4" data-va="0.5625" data-vt="사냥의 정석 낚시대"><img src="assets/4f771cb056d9.jpg" alt="고양이가 바닥에 누워 낚시대 장난감을 가지고 노는 장면" loading="lazy"><span class="cap"><span class="t">사냥의 정석 낚시대</span><span class="m">28초</span></span></a>
-</div>
-<button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<p class="k" style="margin:48px 0 12px">제작 과정 예시, 레옹펫 배변패드 리뉴얼</p>
+<div class="steps"><figure><img src="assets/0e8df1cb3c02.jpg" alt="연보라 배경에서 촬영한 레옹펫 배변패드 대형과 소형 제품 원본 사진" loading="lazy"><figcaption><b>1</b><span>제품만 촬영</span></figcaption></figure><figure><img src="assets/17543eedd539.jpg" alt="대리석 바닥에 제품 두 봉지와 패드를 놓은 AI 생성 제품컷" loading="lazy"><figcaption><b>2</b><span>AI로 제품컷 생성</span></figcaption></figure><figure><video data-loop="1" src="assets/8e1617586182.mp4" poster="assets/90c7ae550d47.jpg" autoplay muted loop playsinline preload="metadata" aria-label="패드에 부은 파란 액체가 스며드는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 흡수</span></figcaption></figure><figure><video data-loop="1" src="assets/6cdcbe4f9de5.mp4" poster="assets/6336239738b8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="흰 강아지가 패드 위를 걸어가는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 강아지</span></figcaption></figure><figure><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" style="display:block" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cb2b80770338.jpg"><img src="assets/e04ffac238da.gif" alt="세 장면이 이어지는 레옹펫 배변패드 최종 광고 GIF" loading="lazy"></picture></a><figcaption><b>4</b><span><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼">보정 후 최종 GIF</a></span></figcaption></figure></div>
+<div class="g5" style="margin-top:var(--g)">
+<a class="tile" href="https://drive.google.com/file/d/1Iu7pnhCcQ84BnoK9gsceX-zKR_tYqRfz/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/14c98cc3eaa4.mp4" data-va="1.0000" data-vl="1" data-vt="개님의과자 롤롤이"><img src="assets/07336ef5afd7.webp" alt="강아지가 간식을 물고 있는 광고 GIF" loading="lazy"><span class="cap"><span>개님의과자 롤롤이</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1GKs25DVUDnE3ZlgFC4a4sNGmVGdRz3V7/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/9720b43aaa06.mp4" data-va="1.0000" data-vl="1" data-vt="개님의껌 레틀즈볼"><img src="assets/a4ad6f1d52da.webp" alt="강아지가 덴탈껌을 씹는 광고 GIF" loading="lazy"><span class="cap"><span>개님의껌 레틀즈볼</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1Q-WhahDuoSoWI5J4gMr-Hmm1yRWiW-MY/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/67a3c44b6c24.mp4" data-va="1.0000" data-vl="1" data-vt="닥터페트라 펫즐"><img src="assets/548a02c6c211.webp" alt="강아지 이빨이 껌을 무는 장면을 가까이서 보여주는 광고 GIF" loading="lazy"><span class="cap"><span>닥터페트라 펫즐</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1c0Nn9PElqHF9Z0FYigYQ5yabW0mXbmML/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/cd528ef6bf91.mp4" data-va="1.0000" data-vl="1" data-vt="닥터바이오펫 육포스틱"><img src="assets/141b8fb15809.webp" alt="육포 스틱을 손으로 찢어 강아지에게 주는 광고 GIF" loading="lazy"><span class="cap"><span>닥터바이오펫 육포스틱</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17gfXc1szNcPGZDjP2GE77mSs05zw4NIL/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/d0fa0dfd669c.mp4" data-va="1.0000" data-vl="1" data-vt="두잇 스크래쳐"><img src="assets/e5c56e77aff4.webp" alt="고양이가 스크래쳐를 긁는 광고 GIF" loading="lazy"><span class="cap"><span>두잇 스크래쳐</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1QQoyldYcJYosALfs4inDbXQj0pBSKett/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/23204e509684.mp4" data-va="1.0000" data-vl="1" data-vt="오리젠 캣"><img src="assets/24749561f3ce.webp" alt="고양이 사료 패키지와 사료를 먹는 고양이가 나오는 광고 GIF" loading="lazy"><span class="cap"><span>오리젠 캣</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/17GfobxF21yvxrfe7X__N6iD7NlRYqzO5/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/94da1425e864.mp4" data-va="1.0000" data-vl="1" data-vt="조공 오메가3"><img src="assets/8432622b467b.webp" alt="오메가3 영양제 패키지와 고양이가 나오는 광고 GIF" loading="lazy"><span class="cap"><span>조공 오메가3</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1I8OHegkerR-njCmkU-oPh4CohWNAx5sv/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/329dde6204a5.mp4" data-va="1.0000" data-vl="1" data-vt="바이오페티스 티어 파우더"><img src="assets/41eac63c2387.webp" alt="브러시로 파우더를 묻혀 강아지 눈가에 바르는 광고 GIF" loading="lazy"><span class="cap"><span>바이오페티스 티어 파우더</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1kPaVV1qC8YKp3DcMQ08tn_yMRdJUBmzf/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/3f014aff7ecb.mp4" data-va="1.0000" data-vl="1" data-vt="위시본 독 연어"><img src="assets/09e1fc84ed9c.webp" alt="초원 위 사료 패키지에서 그릇에 사료가 쏟아지고 강아지가 먹는 광고 GIF" loading="lazy"><span class="cap"><span>위시본 독 연어</span><span>광고 GIF</span></span></a><a class="tile" href="https://drive.google.com/file/d/1pvrnmSjzE_2DXXoEKGIpbQ9Gl--CW1MZ/view" target="_blank" rel="noopener" style="aspect-ratio:1/1;--a:1/1" data-v="assets/99dfee843daf.mp4" data-va="1.0000" data-vl="1" data-vt="집사의반격 뚝딱스크래쳐"><img src="assets/e99478e58b72.webp" alt="원통형 스크래쳐 위에 고양이가 누워 있고 상판을 바꿔 끼우는 광고 GIF" loading="lazy"><span class="cap"><span>집사의반격 뚝딱스크래쳐</span><span>광고 GIF</span></span></a>
 </div>
 
-<!-- 광고 GIF -->
-<div class="rv" style="max-width:1200px;margin:0 auto;padding:72px 24px 0;box-sizing:border-box">
-<div style="background:#111312;border-radius:28px;overflow:clip;padding:clamp(20px,4vw,48px)">
-<div style="font-size:15px;color:#93A49A">펫프렌즈 파트너사 제품 광고</div>
-<h3 class="disp" style="margin:6px 0 0;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2">촬영 없이 만드는 광고 GIF</h3>
-<div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="월 20~30건">월 <span class="cu" style="--to:20"></span>~<span class="cu" style="--to:30"></span>건</div><div style="font-size:14px;color:#93A49A;margin-top:4px">지금까지 누적 200건 이상</div></div>
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="건당 20~30만 원">건당 <span class="cu" style="--to:20"></span>~<span class="cu" style="--to:30"></span>만 원</div><div style="font-size:14px;color:#93A49A;margin-top:4px">절감한 촬영비와 동물 모델 섭외비</div></div>
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap">매달 수백만 원</div><div style="font-size:14px;color:#93A49A;margin-top:4px">월 합산 제작비 절감액 (AI 툴 구독료 별도)</div></div>
-</div>
-<div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 40px">
-<p style="margin:0;color:#B9C6BD"><b style="color:#EAF2EC;display:block;margin-bottom:4px">과제</b>동물은 촬영 현장에서 연출하기 어렵고, 실제로 촬영하기 힘든 장면도 많습니다. 반면 제품 패키지의 디자인과 문구는 실물과 동일해야 합니다.</p>
-<p style="margin:0;color:#B9C6BD"><b style="color:#EAF2EC;display:block;margin-bottom:4px">해결 방법과 결과</b>여러 방식을 비교한 뒤, 제품만 실제로 촬영하고 장면은 AI로 생성한 다음 마지막에 보정하는 방식으로 정했습니다. 이 방식을 적용한 뒤 파트너사의 수정 요청이 크게 줄었습니다.</p>
-</div>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 0"><span style="font-size:14px;color:#93A49A;margin-right:14px">만드는 순서</span><span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">1</b> 제품만 촬영</span><span class="link" aria-hidden="true"></span><span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">2</b> Nano Banana로 장면 생성</span><span class="link" aria-hidden="true"></span><span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">3</b> Kling으로 사용 실험 컷 생성</span><span class="link" aria-hidden="true"></span><span class="chip"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">4</b> 보정 후 GIF 변환</span></div>
-<div style="margin-top:26px;font-size:14px;color:#93A49A">제작 과정 예시, 레옹펫 배변패드 리뉴얼</div>
-<div class="steps s5" style="margin-top:12px">
-<div><img src="assets/0e8df1cb3c02.jpg" alt="연보라 배경에서 촬영한 레옹펫 배변패드 대형과 소형 제품 원본 사진" loading="lazy"><div style="margin-top:8px;font-size:14px"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">1</b> 제품만 촬영</div></div>
-<div><img src="assets/17543eedd539.jpg" alt="대리석 바닥에 제품 두 봉지와 패드를 놓은 AI 생성 제품컷" loading="lazy"><div style="margin-top:8px;font-size:14px"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">2</b> AI로 제품컷 생성</div></div>
-<div><video data-loop="1" src="assets/8e1617586182.mp4" poster="assets/90c7ae550d47.jpg" autoplay muted loop playsinline preload="metadata" aria-label="패드에 부은 파란 액체가 스며드는 AI 생성 영상"></video><div style="margin-top:8px;font-size:14px"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">3</b> 사용 실험 컷, 흡수</div></div>
-<div><video data-loop="1" src="assets/6cdcbe4f9de5.mp4" poster="assets/6336239738b8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="흰 강아지가 패드 위를 걸어가는 AI 생성 영상"></video><div style="margin-top:8px;font-size:14px"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">3</b> 사용 실험 컷, 강아지</div></div>
-<div><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" style="display:block" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cb2b80770338.jpg"><img src="assets/e04ffac238da.gif" alt="세 장면이 이어지는 레옹펫 배변패드 최종 광고 GIF" loading="lazy"></picture></a><div style="margin-top:8px;font-size:14px"><b style="color:#8A938D;font-weight:700;font-feature-settings:&quot;tnum&quot; 1">4</b> <a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼">보정 후 최종 GIF</a></div></div>
-</div>
-</div>
-</div>
-<div class="car" style="margin-top:24px">
-<button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="track">
-<a class="tile" href="https://drive.google.com/file/d/1Iu7pnhCcQ84BnoK9gsceX-zKR_tYqRfz/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/14c98cc3eaa4.mp4" data-va="1.0000" data-vl="1" data-vt="개님의과자 롤롤이"><img src="assets/07336ef5afd7.webp" alt="강아지가 간식을 물고 있는 광고 GIF" loading="lazy"><span class="cap"><span class="t">개님의과자 롤롤이</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1GKs25DVUDnE3ZlgFC4a4sNGmVGdRz3V7/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/9720b43aaa06.mp4" data-va="1.0000" data-vl="1" data-vt="개님의껌 레틀즈볼"><img src="assets/a4ad6f1d52da.webp" alt="강아지가 덴탈껌을 씹는 광고 GIF" loading="lazy"><span class="cap"><span class="t">개님의껌 레틀즈볼</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1Q-WhahDuoSoWI5J4gMr-Hmm1yRWiW-MY/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/67a3c44b6c24.mp4" data-va="1.0000" data-vl="1" data-vt="닥터페트라 펫즐"><img src="assets/548a02c6c211.webp" alt="강아지 이빨이 껌을 무는 장면을 가까이서 보여주는 광고 GIF" loading="lazy"><span class="cap"><span class="t">닥터페트라 펫즐</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1c0Nn9PElqHF9Z0FYigYQ5yabW0mXbmML/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/cd528ef6bf91.mp4" data-va="1.0000" data-vl="1" data-vt="닥터바이오펫 육포스틱"><img src="assets/141b8fb15809.webp" alt="육포 스틱을 손으로 찢어 강아지에게 주는 광고 GIF" loading="lazy"><span class="cap"><span class="t">닥터바이오펫 육포스틱</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/17gfXc1szNcPGZDjP2GE77mSs05zw4NIL/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/d0fa0dfd669c.mp4" data-va="1.0000" data-vl="1" data-vt="두잇 스크래쳐"><img src="assets/e5c56e77aff4.webp" alt="고양이가 스크래쳐를 긁는 광고 GIF" loading="lazy"><span class="cap"><span class="t">두잇 스크래쳐</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1QQoyldYcJYosALfs4inDbXQj0pBSKett/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/23204e509684.mp4" data-va="1.0000" data-vl="1" data-vt="오리젠 캣 피트앤트림"><img src="assets/24749561f3ce.webp" alt="고양이 사료 패키지와 사료를 먹는 고양이가 나오는 광고 GIF" loading="lazy"><span class="cap"><span class="t">오리젠 캣</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/17GfobxF21yvxrfe7X__N6iD7NlRYqzO5/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/94da1425e864.mp4" data-va="1.0000" data-vl="1" data-vt="조공 오메가3"><img src="assets/8432622b467b.webp" alt="오메가3 영양제 패키지와 고양이가 나오는 광고 GIF" loading="lazy"><span class="cap"><span class="t">조공 오메가3</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1I8OHegkerR-njCmkU-oPh4CohWNAx5sv/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/329dde6204a5.mp4" data-va="1.0000" data-vl="1" data-vt="바이오페티스 티어 파우더"><img src="assets/41eac63c2387.webp" alt="브러시로 파우더를 묻혀 강아지 눈가에 바르는 광고 GIF" loading="lazy"><span class="cap"><span class="t">바이오페티스 티어 파우더</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1kPaVV1qC8YKp3DcMQ08tn_yMRdJUBmzf/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/3f014aff7ecb.mp4" data-va="1.0000" data-vl="1" data-vt="위시본 독 연어"><img src="assets/09e1fc84ed9c.webp" alt="초원 위 사료 패키지에서 그릇에 사료가 쏟아지고 강아지가 먹는 광고 GIF" loading="lazy"><span class="cap"><span class="t">위시본 독 연어</span><span class="m">광고 GIF</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1pvrnmSjzE_2DXXoEKGIpbQ9Gl--CW1MZ/view" target="_blank" rel="noopener" style="aspect-ratio:1/1" data-v="assets/99dfee843daf.mp4" data-va="1.0000" data-vl="1" data-vt="집사의반격 뚝딱스크래쳐"><img src="assets/e99478e58b72.webp" alt="원통형 스크래쳐 위에 고양이가 누워 있고 상판을 바꿔 끼우는 광고 GIF" loading="lazy"><span class="cap"><span class="t">집사의반격 뚝딱스크래쳐</span><span class="m">광고 GIF</span></span></a>
-</div>
-<button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
+<header class="sh3" id="auto"><h3>반복 업무 자동화</h3><p class="meta">반복되는 제작 업무는 Claude로 프로그램과 스킬을 직접 만들어 자동화했습니다. 설정과 파일만 넣으면 결과물이 나오도록 구성했습니다.</p></header>
+<div class="three">
+<article><p class="k">Claude 스킬</p><h4>배너 디자인 시안 생성</h4><dl><div><dt>입력</dt><dd>제품 사진과 문구</dd></div><div><dt>자동 처리</dt><dd>제품에 어울리는 디자인으로 시안 4개 생성</dd></div><div><dt>결과</dt><dd>배너 시안 4종. 이후 간단한 모션을 넣은 GIF로 수정</dd></div></dl></article>
+<article><p class="k">Claude로 만든 프로그램</p><h4>일괄 리사이징</h4><dl><div><dt>입력</dt><dd>규격을 정하고 파일을 한 번에 업로드</dd></div><div><dt>자동 처리</dt><dd>정한 규격으로 일괄 변환. 비율이 다르면(1:1 → 9:16 등) 자동 크롭</dd></div><div><dt>결과</dt><dd>규격에 맞춘 파일 일괄 출력</dd></div></dl></article>
+<article><p class="k">Claude로 만든 프로그램</p><h4>GIF, WEBP 일괄 변환</h4><dl><div><dt>입력</dt><dd>제한 용량과 크기를 정하고 파일을 한 번에 업로드</dd></div><div><dt>자동 처리</dt><dd>정한 용량과 크기에 맞춰 자동 변환</dd></div><div><dt>결과</dt><dd>GIF와 WEBP 파일 동시 출력</dd></div></dl></article>
 </div>
 
-<!-- 업무 자동화 -->
-<div id="auto" class="rv" style="max-width:1200px;margin:0 auto;padding:72px 24px 0;box-sizing:border-box">
-<div class="au">
-<div style="font-size:15px;color:#93A49A">Claude로 직접 만든 프로그램과 스킬</div>
-<h3 class="disp" style="margin:6px 0 0;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2">반복 업무 자동화</h3>
-<p style="margin:12px 0 0;max-width:44em;color:#B9C6BD">반복되는 제작 업무는 Claude로 프로그램과 스킬을 직접 만들어 자동화했습니다. 설정과 파일만 넣으면 결과물이 나오도록 구성했습니다.</p>
-<div class="aug">
-<article class="auc"><div class="auv"><svg viewBox="0 0 320 150" role="img" aria-label="제품 사진과 문구를 넣으면 배너 시안 4개가 나오는 흐름을 그린 도식" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="22" width="70" height="70" rx="10" fill="#151816" stroke="#3A423D"/><rect x="41" y="44" width="24" height="38" rx="7" fill="#2A302C"/><rect x="47" y="35" width="12" height="10" rx="3" fill="#2A302C"/><rect x="18" y="102" width="70" height="6" rx="3" fill="#2A302C"/><rect x="18" y="114" width="46" height="6" rx="3" fill="#2A302C"/><rect x="96" y="44" width="56" height="18" rx="9" fill="#1B1E1C"/><text x="124" y="56.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B9C6BD">시안 4개</text><path d="M104 78h36" stroke="#22E584" stroke-width="2" stroke-linecap="round"/><path d="M134 72l7 6-7 6" fill="none" stroke="#22E584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="160" y="20" width="72" height="50" rx="6" fill="#151816" stroke="#3A423D"/><rect x="168" y="29" width="18" height="32" rx="5" fill="#2A302C"/><rect x="193" y="32" width="30" height="5" rx="2.5" fill="#2A302C"/><rect x="193" y="41" width="22" height="5" rx="2.5" fill="#2A302C"/><rect x="193" y="53" width="18" height="7" rx="3.5" fill="#22E584"/><rect x="240" y="20" width="72" height="50" rx="6" fill="#151816" stroke="#3A423D"/><rect x="286" y="29" width="18" height="32" rx="5" fill="#2A302C"/><rect x="248" y="32" width="30" height="5" rx="2.5" fill="#2A302C"/><rect x="248" y="41" width="22" height="5" rx="2.5" fill="#2A302C"/><rect x="248" y="53" width="18" height="7" rx="3.5" fill="#22E584"/><rect x="160" y="80" width="72" height="50" rx="6" fill="#151816" stroke="#3A423D"/><rect x="172" y="88" width="48" height="6" rx="3" fill="#2A302C"/><rect x="188" y="98" width="16" height="24" rx="5" fill="#2A302C"/><circle cx="220" cy="118" r="5" fill="#22E584"/><rect x="240" y="80" width="72" height="50" rx="6" fill="#151816" stroke="#3A423D"/><circle cx="262" cy="105" r="14" fill="#2A302C"/><rect x="282" y="93" width="22" height="5" rx="2.5" fill="#2A302C"/><rect x="282" y="102" width="16" height="5" rx="2.5" fill="#2A302C"/><rect x="282" y="112" width="20" height="7" rx="3.5" fill="#22E584"/></svg></div><div class="aub"><span class="auk">Claude 스킬</span><h4>배너 디자인 시안 생성</h4><dl class="auf"><div><dt>입력</dt><dd>제품 사진과 문구</dd></div><div><dt>자동 처리</dt><dd>제품에 어울리는 디자인으로 시안 4개 생성</dd></div><div><dt>결과</dt><dd>배너 시안 4종. 이후 간단한 모션을 넣은 GIF로 수정</dd></div></dl></div></article>
-<article class="auc"><div class="auv"><svg viewBox="0 0 320 150" role="img" aria-label="1:1 파일 여러 개가 자동 크롭되어 9:16 파일로 바뀌는 흐름을 그린 도식" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="26" width="60" height="60" rx="7" fill="#151816" stroke="#3A423D" opacity="0.35"/><rect x="26" y="34" width="60" height="60" rx="7" fill="#151816" stroke="#3A423D" opacity="0.6"/><rect x="18" y="42" width="60" height="60" rx="7" fill="#151816" stroke="#3A423D" opacity="1"/><circle cx="48" cy="68" r="11" fill="#2A302C"/><rect x="31.1" y="42" width="33.8" height="60" rx="4" fill="none" stroke="#22E584" stroke-width="1.5" stroke-dasharray="4 3"/><text class="mono" x="48" y="122" text-anchor="middle" font-size="11" fill="#93A49A">1:1</text><rect x="96" y="44" width="56" height="18" rx="9" fill="#1B1E1C"/><text x="124" y="56.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B9C6BD">자동 크롭</text><path d="M104 78h36" stroke="#22E584" stroke-width="2" stroke-linecap="round"/><path d="M134 72l7 6-7 6" fill="none" stroke="#22E584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="26" width="42" height="74.7" rx="6" fill="#151816" stroke="#22E584"/><circle cx="185" cy="56" r="9" fill="#2A302C"/><rect x="173" y="76" width="24" height="5" rx="2.5" fill="#2A302C"/><rect x="214" y="26" width="42" height="74.7" rx="6" fill="#151816" stroke="#22E584"/><circle cx="235" cy="56" r="9" fill="#2A302C"/><rect x="223" y="76" width="24" height="5" rx="2.5" fill="#2A302C"/><rect x="264" y="26" width="42" height="74.7" rx="6" fill="#151816" stroke="#22E584"/><circle cx="285" cy="56" r="9" fill="#2A302C"/><rect x="273" y="76" width="24" height="5" rx="2.5" fill="#2A302C"/><text class="mono" x="235" y="122" text-anchor="middle" font-size="11" fill="#93A49A">9:16</text></svg></div><div class="aub"><span class="auk">Claude로 만든 프로그램</span><h4>일괄 리사이징</h4><dl class="auf"><div><dt>입력</dt><dd>규격을 정하고 파일을 한 번에 업로드</dd></div><div><dt>자동 처리</dt><dd>정한 규격으로 일괄 변환. 비율이 다르면(1:1 → 9:16 등) 자동 크롭</dd></div><div><dt>결과</dt><dd>규격에 맞춘 파일 일괄 출력</dd></div></dl></div></article>
-<article class="auc"><div class="auv"><svg viewBox="0 0 320 150" role="img" aria-label="파일 여러 개가 용량 제한에 맞춰 GIF와 WEBP로 변환되는 흐름을 그린 도식" xmlns="http://www.w3.org/2000/svg"><path d="M40 30a6 6 0 0 1 6-6h30l14 14v46a6 6 0 0 1-6 6h-38a6 6 0 0 1-6-6z" fill="#151816" stroke="#3A423D" opacity="0.35"/><path d="M76 24v10a4 4 0 0 0 4 4h10" fill="none" stroke="#3A423D" opacity="0.35"/><path d="M31 39a6 6 0 0 1 6-6h30l14 14v46a6 6 0 0 1-6 6h-38a6 6 0 0 1-6-6z" fill="#151816" stroke="#3A423D" opacity="0.6"/><path d="M67 33v10a4 4 0 0 0 4 4h10" fill="none" stroke="#3A423D" opacity="0.6"/><path d="M22 48a6 6 0 0 1 6-6h30l14 14v46a6 6 0 0 1-6 6h-38a6 6 0 0 1-6-6z" fill="#151816" stroke="#3A423D" opacity="1"/><path d="M58 42v10a4 4 0 0 0 4 4h10" fill="none" stroke="#3A423D" opacity="1"/><rect x="31" y="70" width="32" height="5" rx="2.5" fill="#2A302C"/><rect x="31" y="80" width="22" height="5" rx="2.5" fill="#2A302C"/><rect x="96" y="44" width="56" height="18" rx="9" fill="#1B1E1C"/><text x="124" y="56.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B9C6BD">용량 제한</text><path d="M104 78h36" stroke="#22E584" stroke-width="2" stroke-linecap="round"/><path d="M134 72l7 6-7 6" fill="none" stroke="#22E584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 44a6 6 0 0 1 6-6h30l14 14v46a6 6 0 0 1-6 6h-38a6 6 0 0 1-6-6z" fill="#151816" stroke="#22E584" opacity="1"/><path d="M206 38v10a4 4 0 0 0 4 4h10" fill="none" stroke="#22E584" opacity="1"/><text class="mono" x="195" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#EAF2EC">.gif</text><path d="M240 44a6 6 0 0 1 6-6h30l14 14v46a6 6 0 0 1-6 6h-38a6 6 0 0 1-6-6z" fill="#151816" stroke="#22E584" opacity="1"/><path d="M276 38v10a4 4 0 0 0 4 4h10" fill="none" stroke="#22E584" opacity="1"/><text class="mono" x="265" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#EAF2EC">.webp</text></svg></div><div class="aub"><span class="auk">Claude로 만든 프로그램</span><h4>GIF, WEBP 일괄 변환</h4><dl class="auf"><div><dt>입력</dt><dd>제한 용량과 크기를 정하고 파일을 한 번에 업로드</dd></div><div><dt>자동 처리</dt><dd>정한 용량과 크기에 맞춰 자동 변환</dd></div><div><dt>결과</dt><dd>GIF와 WEBP 파일 동시 출력</dd></div></dl></div></article>
-</div>
-</div>
-</div>
-
-<!-- 툴 -->
-<div id="tools" style="max-width:1200px;margin:0 auto;padding:104px 24px 0;box-sizing:border-box">
-<div class="sh"><h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>사용 툴</span></h2></div>
-<div class="bento">
-<div class="b tools" style="grid-column:span 12"><div class="k">주력, 매일 쓰는 조합</div><div class="tps"><span class="tp main">Higgsfield</span><span class="tp main">Claude</span><span class="tp main">ChatGPT</span><span class="tp main">Premiere Pro</span><span class="tp main">After Effects</span></div><p style="margin-top:16px;max-width:46em">이미지와 영상 생성은 주로 Higgsfield에서 진행합니다. 기획과 프롬프트 작성에는 Claude와 ChatGPT를, 편집과 마무리에는 Premiere Pro와 After Effects를 사용합니다.</p></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">영상 생성</div><div class="tps"><span class="tp">Higgsfield</span><span class="tp">Seedance</span><span class="tp">Kling</span><span class="tp">MAGI-2</span><span class="tp">Veo 3</span><span class="tp">Sora</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">이미지 생성</div><div class="tps"><span class="tp">Higgsfield</span><span class="tp">Nano Banana</span><span class="tp">Midjourney</span><span class="tp">Seedream</span><span class="tp">GPT Image</span><span class="tp">Stable Diffusion</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">인물, 제품 일관성</div><div class="tps"><span class="tp">캐릭터 시트</span><span class="tp">배경 시트</span><span class="tp">실물 제품 합성</span><span class="tp">라벨 보정</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">음성</div><div class="tps"><span class="tp">ElevenLabs</span><span class="tp">Typecast</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">기획, 워크플로</div><div class="tps"><span class="tp">Claude</span><span class="tp">ChatGPT</span><span class="tp">Gemini</span><span class="tp">ComfyUI</span><span class="tp">PowerPoint</span></div></div>
-<div class="b tools" style="grid-column:span 4"><div class="k">편집, 그래픽, 촬영</div><div class="tps"><span class="tp">Premiere Pro</span><span class="tp">After Effects</span><span class="tp">Photoshop</span><span class="tp">Illustrator</span><span class="tp">카메라, 조명</span><span class="tp">드론 4종</span></div></div>
-</div>
-</div>
+<!-- 사용 툴 -->
+<header class="sh2" id="tools"><h2>사용 툴</h2><p class="meta">이미지와 영상 생성은 주로 Higgsfield에서, 기획과 프롬프트는 Claude와 ChatGPT로, 편집과 마무리는 Premiere Pro와 After Effects로 합니다.</p></header>
+<ul class="rows tools">
+<li><div><span class="n">Main</span><span class="t">Higgsfield, Claude, ChatGPT, Premiere Pro, After Effects</span></div></li>
+<li><div><span class="n">Video</span><span class="t">Higgsfield, Seedance, Kling, MAGI-2, Veo 3, Sora</span></div></li>
+<li><div><span class="n">Image</span><span class="t">Higgsfield, Nano Banana, Midjourney, Seedream, GPT Image, Stable Diffusion</span></div></li>
+<li><div><span class="n">Consistency</span><span class="t">캐릭터 시트, 배경 시트, 실물 제품 합성, 라벨 보정</span></div></li>
+<li><div><span class="n">Voice</span><span class="t">ElevenLabs, Typecast</span></div></li>
+<li><div><span class="n">Planning</span><span class="t">Claude, ChatGPT, Gemini, ComfyUI, PowerPoint</span></div></li>
+<li><div><span class="n">Edit, Shoot</span><span class="t">Premiere Pro, After Effects, Photoshop, Illustrator, 카메라와 조명, 드론 4종</span></div></li>
+</ul>
 
 <!-- 실사 촬영 -->
-<div id="live" style="padding-top:104px">
-<div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
-<div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/live &nbsp; [ok] 9 films + 20+ credits</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05"><span>실사 촬영</span></h2>
-<div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">AI 도입 이전부터 해 온 실사 영상 작업입니다. 촬영과 편집을 모두 직접 담당했습니다.</p></div>
-</div>
-</div>
-<div class="reel n3">
-<a class="tile" href="https://drive.google.com/file/d/1CxNlfPfwcwh6TIhUMY15W-mOzHqvsHb-/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/e22d98925611.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 비르 「그게 내 선택이야」"><span class="lab">미니쉬</span><img src="assets/0538324ac0f7.jpg" alt="왕좌에 앉은 남성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 비르 「그게 내 선택이야」</span><span class="m">촬영과 편집 100%, 기획 참여</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1SbJRV10oXk9xdz-4vpZ06ZhIhm6iHl-C/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/5b4e86fc5de0.mp4" data-va="1.6162" data-vt="강남대로 옥외 전광판 광고"><span class="lab">미니쉬</span><img src="assets/af5e41dfb52b.jpg" alt="수많은 셀럽이 선택한 치아 솔루션 문구와 웃는 여성 모델이 나오는 광고 장면" loading="lazy"><span class="cap"><span class="t">강남대로 옥외 전광판 광고</span><span class="m">15초</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1q1zYCQWCD8PN6NR7hdeinpPaZLZQMkeR/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/66adc7e32689.mp4" data-va="1.7778" data-vt="애프터 미니쉬 박소영"><span class="lab">미니쉬</span><img src="assets/331ee57e2545.jpg" alt="주황색 재킷을 입고 옥상에 선 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 박소영</span><span class="m">촬영과 편집 100%</span></span></a>
-</div>
-<div class="car wide" style="margin-top:10px">
-<button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="track">
-<a class="tile" href="https://drive.google.com/file/d/1imNdT06mvyFXbM4B9kAkXnFwOeipkqqN/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/156209c27793.mp4" data-va="1.7778" data-vt="오늘부터 해빗PD 2편"><span class="lab">휴비즈</span><img src="assets/038287c236a5.jpg" alt="숲길에서 웃으며 이야기하는 남성이 나오는 해빗 영상 장면" loading="lazy"><span class="cap"><span class="t">오늘부터 해빗PD 2편</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1hMVS-zRouBLv0yz2TD8sLFuT5uVXu0_X/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/f6da19c90ced.mp4" data-va="1.7778" data-vt="애프터 미니쉬 김태린"><span class="lab">미니쉬</span><img src="assets/03f4d18bd2cd.jpg" alt="초록 잎 사이에서 열매를 먹는 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 김태린</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1sY49arpqWMBRcpgillt5auIiZhgjOb7T/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/127de0170970.mp4" data-va="1.7778" data-vt="애프터 미니쉬 다샤"><span class="lab">미니쉬</span><img src="assets/9201e93b7062.jpg" alt="흰 배경에서 웃으며 머리를 넘기는 여성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span class="t">애프터 미니쉬, 다샤</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1P3TOMxASAksZu7Nce1Ymgwfx8zOleQQB/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/d91310b37710.mp4" data-va="1.7778" data-vt="비포 미니쉬 비르"><span class="lab">미니쉬</span><img src="assets/23f5137cc9e6.jpg" alt="흑백 화면에 BEFORE MINISH 타이틀이 올라간 남성 모델 장면" loading="lazy"><span class="cap"><span class="t">비포 미니쉬, 비르</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/18E6WQFb6kvtYDucJ3E7_MRE045sQNERQ/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/fca480b24ff5.mp4" data-va="1.7778" data-vt="MAKE SMILE 캠페인"><span class="lab">미니쉬</span><img src="assets/02c2e5397b85.jpg" alt="동상 앞에 모여 단체 사진을 찍는 사람들과 MAKE SMILE 문구가 나오는 장면" loading="lazy"><span class="cap"><span class="t">MAKE SMILE 캠페인</span><span class="m">촬영과 편집 100%</span></span></a>
-<a class="tile fit" href="https://drive.google.com/file/d/1tmS9e2F_utwzjXPb2b7vHBzO-bohPi5S/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/0e1c7b8b0639.mp4" data-va="0.5625" data-vt="해빗 릴스 홍보"><span class="lab">휴비즈</span><img src="assets/fe78184eab63.jpg" alt="실내에서 카메라를 보며 말하는 남성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span class="t">해빗 릴스 홍보</span><span class="m">세로 39초</span></span></a>
-</div>
-<button type="button" class="cbtn next" data-dir="1" aria-label="다음 작품 보기" data-on-click="carMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<header class="sh2" id="live"><h2>실사 촬영</h2><p class="meta">AI 도입 이전부터 해 온 실사 영상 작업입니다. 촬영과 편집을 모두 직접 담당했습니다.</p></header>
+<div class="g2">
+<a class="tile wide" href="https://drive.google.com/file/d/1CxNlfPfwcwh6TIhUMY15W-mOzHqvsHb-/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/e22d98925611.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 비르 「그게 내 선택이야」"><img src="assets/0538324ac0f7.jpg" alt="왕좌에 앉은 남성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span>애프터 미니쉬, 비르 「그게 내 선택이야」</span><span>미니쉬, 촬영과 편집 100%, 기획 참여</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1SbJRV10oXk9xdz-4vpZ06ZhIhm6iHl-C/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/5b4e86fc5de0.mp4" data-va="1.6162" data-vt="강남대로 옥외 전광판 광고"><img src="assets/af5e41dfb52b.jpg" alt="수많은 셀럽이 선택한 치아 솔루션 문구와 웃는 여성 모델이 나오는 광고 장면" loading="lazy"><span class="cap"><span>강남대로 옥외 전광판 광고</span><span>미니쉬, 15초</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1q1zYCQWCD8PN6NR7hdeinpPaZLZQMkeR/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/66adc7e32689.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 박소영"><img src="assets/331ee57e2545.jpg" alt="주황색 재킷을 입고 옥상에 선 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span>애프터 미니쉬, 박소영</span><span>미니쉬, 촬영과 편집 100%</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1imNdT06mvyFXbM4B9kAkXnFwOeipkqqN/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/156209c27793.mp4" data-va="1.7778" data-vt="오늘부터 해빗PD 2편"><img src="assets/038287c236a5.jpg" alt="숲길에서 웃으며 이야기하는 남성이 나오는 해빗 영상 장면" loading="lazy"><span class="cap"><span>오늘부터 해빗PD 2편</span><span>휴비즈, 촬영과 편집 100%</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1hMVS-zRouBLv0yz2TD8sLFuT5uVXu0_X/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/f6da19c90ced.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 김태린"><img src="assets/03f4d18bd2cd.jpg" alt="초록 잎 사이에서 열매를 먹는 여성이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span>애프터 미니쉬, 김태린</span><span>미니쉬, 촬영과 편집 100%</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1sY49arpqWMBRcpgillt5auIiZhgjOb7T/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/127de0170970.mp4" data-va="1.7778" data-vt="애프터 미니쉬, 다샤"><img src="assets/9201e93b7062.jpg" alt="흰 배경에서 웃으며 머리를 넘기는 여성 모델이 나오는 미니쉬 영상 장면" loading="lazy"><span class="cap"><span>애프터 미니쉬, 다샤</span><span>미니쉬, 촬영과 편집 100%</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1P3TOMxASAksZu7Nce1Ymgwfx8zOleQQB/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/d91310b37710.mp4" data-va="1.7778" data-vt="비포 미니쉬, 비르"><img src="assets/23f5137cc9e6.jpg" alt="흑백 화면에 BEFORE MINISH 타이틀이 올라간 남성 모델 장면" loading="lazy"><span class="cap"><span>비포 미니쉬, 비르</span><span>미니쉬, 촬영과 편집 100%</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/18E6WQFb6kvtYDucJ3E7_MRE045sQNERQ/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/fca480b24ff5.mp4" data-va="1.7778" data-vt="MAKE SMILE 캠페인"><img src="assets/02c2e5397b85.jpg" alt="동상 앞에 모여 단체 사진을 찍는 사람들과 MAKE SMILE 문구가 나오는 장면" loading="lazy"><span class="cap"><span>MAKE SMILE 캠페인</span><span>미니쉬, 촬영과 편집 100%</span></span></a>
+<a class="tile fit" href="https://drive.google.com/file/d/1tmS9e2F_utwzjXPb2b7vHBzO-bohPi5S/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/0e1c7b8b0639.mp4" data-va="0.5625" data-vt="해빗 릴스 홍보"><img src="assets/fe78184eab63.jpg" alt="실내에서 카메라를 보며 말하는 남성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span>해빗 릴스 홍보</span><span>휴비즈, 세로 39초</span></span></a>
 </div>
 
-<!-- 휴비즈 참여작 -->
-<div style="max-width:1200px;margin:0 auto;padding:64px 24px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h3 style="margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;line-height:1.3">공공기관 유튜브 참여작</h3>
-<p style="margin:0;color:#93A49A;font-size:15px">광고대행사 휴비즈 재직 중 팀으로 제작한 영상입니다. 참여작 20여 편 중 일부를 소개합니다.</p>
-</div>
-<div class="rv" style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
-<div class="cred">
-<div style="display:flex;flex-wrap:wrap;gap:16px 40px">
-<div><div class="disp" style="font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.1;color:#EAF2EC;white-space:nowrap" aria-label="20편 이상"><span class="cu" style="--to:20"></span>편+</div><div style="font-size:14px;color:#93A49A;margin-top:4px">촬영, 가편집으로 참여한 영상</div></div>
-</div>
-<div class="cgs">
-<div class="cg">
-<div class="ch"><span>한국주택금융공사</span><span class="chv">조회수</span></div>
-<a class="crow" href="https://www.youtube.com/watch?v=U5D97l8-GOs" target="_blank" rel="noopener" aria-label="HF×꼰대희, 꼰대희의 노후를 위한 사위의 꿀팁, 촬영, 조회수 131만, 유튜브에서 보기"><img class="cth" src="assets/09189fd56048.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×꼰대희, 꼰대희의 노후를 위한 사위의 꿀팁</span><span class="cr">촬영</span></span><span class="cv">131만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=xuUGQ5Mk4Ag" target="_blank" rel="noopener" aria-label="HF×저고위, 출산·육아지원 정책부터 주택금융혜택까지, 촬영, 조회수 49만, 유튜브에서 보기"><img class="cth" src="assets/0eb7b62689eb.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×저고위, 출산·육아지원 정책부터 주택금융혜택까지</span><span class="cr">촬영</span></span><span class="cv">49만</span></a>
-</div>
-<div class="cg">
-<div class="ch"><span>한국전력공사</span><span class="chv">조회수</span></div>
-<a class="crow" href="https://www.youtube.com/watch?v=OBz8bMlqay0" target="_blank" rel="noopener" aria-label="한전에도 봄이 올까요, 오디오 감독, 조회수 54만, 유튜브에서 보기"><img class="cth" src="assets/36a38008d97c.webp" alt="" loading="lazy"><span class="cx"><span class="ct">한전에도 봄이 올까요</span><span class="cr">오디오 감독</span></span><span class="cv">54만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=b5Oa1T0pNho" target="_blank" rel="noopener" aria-label="가입했음?, 촬영, 조회수 42만, 유튜브에서 보기"><img class="cth" src="assets/145b55050445.webp" alt="" loading="lazy"><span class="cx"><span class="ct">가입했음?</span><span class="cr">촬영</span></span><span class="cv">42만</span></a>
-</div>
-</div>
-<div class="ch sm"><span>그 밖의 참여작</span></div>
-<div class="cgs sm">
-<a class="crow" href="https://www.youtube.com/watch?v=uGmWRmVWrvM" target="_blank" rel="noopener" aria-label="HF×유부남, 집 구할 때 꼭 필요한 OO템, 촬영, 조회수 25만, 유튜브에서 보기"><img class="cth" src="assets/2db10a2266f4.webp" alt="" loading="lazy"><span class="cx"><span class="ct">HF×유부남, 집 구할 때 꼭 필요한 OO템</span><span class="cr">한국주택금융공사, 촬영</span></span><span class="cv">25만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=8cnQIpOCccQ" target="_blank" rel="noopener" aria-label="양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기, 촬영, 조회수 23만, 유튜브에서 보기"><img class="cth" src="assets/ed01f2de359c.webp" alt="" loading="lazy"><span class="cx"><span class="ct">양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기</span><span class="cr">캠코, 촬영</span></span><span class="cv">23만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=uC_m61veuVg" target="_blank" rel="noopener" aria-label="캠코 신입사원들의 연수 현장 속으로, 촬영, 조회수 11만, 유튜브에서 보기"><img class="cth" src="assets/1704a729a76a.webp" alt="" loading="lazy"><span class="cx"><span class="ct">캠코 신입사원들의 연수 현장 속으로</span><span class="cr">캠코, 촬영</span></span><span class="cv">11만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=eqPzIGhUg1g" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 2화, 촬영, 가편집, 조회수 9.9만, 유튜브에서 보기"><img class="cth" src="assets/15aa87bd0076.webp" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 2화</span><span class="cr">원자력안전위원회, 촬영, 가편집</span></span><span class="cv">9.9만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=FTnUDlMkob0" target="_blank" rel="noopener" aria-label="워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까, 촬영, 조회수 8.6만, 유튜브에서 보기"><img class="cth" src="assets/6bb0aa2dfeb8.webp" alt="" loading="lazy"><span class="cx"><span class="ct">워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까</span><span class="cr">캠코, 촬영</span></span><span class="cv">8.6만</span></a>
-<a class="crow" href="https://www.youtube.com/watch?v=TH1SPfEtuvo" target="_blank" rel="noopener" aria-label="도전! 원안위 골든벨 3화, 촬영, 가편집, 조회수 7.5만, 유튜브에서 보기"><img class="cth" src="assets/bfb9c1febd62.webp" alt="" loading="lazy"><span class="cx"><span class="ct">도전! 원안위 골든벨 3화</span><span class="cr">원자력안전위원회, 촬영, 가편집</span></span><span class="cv">7.5만</span></a>
-</div>
-</div>
-</div>
-</div>
+<header class="sh3" id="public"><h3>공공기관 유튜브 참여작 20편+</h3><p class="meta">광고대행사 휴비즈 재직 중 팀으로 제작한 영상입니다. 그중 일부이며, 오른쪽 숫자는 조회수입니다.</p></header>
+<ul class="rows" style="--cols:11em minmax(0,1fr) auto">
+<li><a href="https://www.youtube.com/watch?v=U5D97l8-GOs" target="_blank" rel="noopener"><span class="n">한국주택금융공사</span><span class="t">HF×꼰대희, 꼰대희의 노후를 위한 사위의 꿀팁</span><span class="v">131만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=xuUGQ5Mk4Ag" target="_blank" rel="noopener"><span class="n">한국주택금융공사</span><span class="t">HF×저고위, 출산·육아지원 정책부터 주택금융혜택까지</span><span class="v">49만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=OBz8bMlqay0" target="_blank" rel="noopener"><span class="n">한국전력공사</span><span class="t">한전에도 봄이 올까요</span><span class="v">54만</span><span class="d">오디오 감독</span></a></li><li><a href="https://www.youtube.com/watch?v=b5Oa1T0pNho" target="_blank" rel="noopener"><span class="n">한국전력공사</span><span class="t">가입했음?</span><span class="v">42만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=uGmWRmVWrvM" target="_blank" rel="noopener"><span class="n">한국주택금융공사</span><span class="t">HF×유부남, 집 구할 때 꼭 필요한 OO템</span><span class="v">25만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=8cnQIpOCccQ" target="_blank" rel="noopener"><span class="n">캠코</span><span class="t">양구군 해안면 주민들과 캠코가 지켜낸 약속의 이야기</span><span class="v">23만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=uC_m61veuVg" target="_blank" rel="noopener"><span class="n">캠코</span><span class="t">캠코 신입사원들의 연수 현장 속으로</span><span class="v">11만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=eqPzIGhUg1g" target="_blank" rel="noopener"><span class="n">원자력안전위원회</span><span class="t">도전! 원안위 골든벨 2화</span><span class="v">9.9만</span><span class="d">촬영, 가편집</span></a></li><li><a href="https://www.youtube.com/watch?v=FTnUDlMkob0" target="_blank" rel="noopener"><span class="n">캠코</span><span class="t">워크샵 속 마지막 미션, 키우미는 과장이 될 수 있을까</span><span class="v">8.6만</span><span class="d">촬영</span></a></li><li><a href="https://www.youtube.com/watch?v=TH1SPfEtuvo" target="_blank" rel="noopener"><span class="n">원자력안전위원회</span><span class="t">도전! 원안위 골든벨 3화</span><span class="v">7.5만</span><span class="d">촬영, 가편집</span></a></li>
+</ul>
 
 <!-- 후반 작업 -->
-<div id="post" style="padding-top:104px">
-<div style="max-width:1200px;margin:0 auto;padding:0 24px 28px;box-sizing:border-box">
-<div class="mono glow" style="font-size:14px;color:#22E584">&gt; cd ~/works/post &nbsp; [ok] 5 films</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">
-<h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05"><span>후반 작업</span></h2>
-<div style="display:grid;gap:8px;justify-items:end;text-align:right"><p style="margin:0;color:#93A49A;font-size:15px">AI 없이 기획, 일러스트, 모션, 편집까지 직접 제작한 작업입니다.</p></div>
-</div>
-</div>
-<div class="reel">
-<a class="tile feat" href="https://drive.google.com/file/d/1PrtPR1p62yBwbi00xkO4tSNXCqpa8yqW/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/e857ca19dccd.mp4" data-va="1.7778" data-vt="미니쉬 병맛 애니메이션 구강스파"><span class="lab">애니메이션</span><img src="assets/11bd23e6fb59.jpg" alt="복면을 쓴 치아 캐릭터가 아직 구강스파가 남아있어 라고 외치는 애니메이션 장면" loading="lazy"><span class="cap"><span class="t">병맛 애니메이션, 미니쉬 구강스파</span><span class="m">일러스트, After Effects, Premiere</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1UeZKYVJ8jhA6asjuy0AO3cnJ4Q3LcqJY/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/156320aa9e7b.mp4" data-va="1.7778" data-vt="장애인 인식개선 애니메이션"><span class="lab">애니메이션</span><img src="assets/aa084e9da0e8.jpg" alt="여러 인물 캐릭터가 나란히 서서 손을 흔드는 일러스트 장면" loading="lazy"><span class="cap"><span class="t">장애인 인식개선</span><span class="m">일러스트, After Effects</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1HwEx6pN7ORWcbwM2vIM-1yzF0A8xzmXs/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/2b1ad6020ffe.mp4" data-va="1.7778" data-vt="마이버킷리스트 광고"><span class="lab">모션그래픽</span><img src="assets/d2d5752572b5.jpg" alt="여행 혜택을 비교하는 마이버킷리스트 광고 화면" loading="lazy"><span class="cap"><span class="t">마이버킷리스트 광고</span><span class="m">Photoshop, After Effects</span></span></a>
-<a class="tile" href="https://drive.google.com/file/d/1EeiwkL-eCUfGI9Vxm4vzTB5Y4uMcrHIP/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/a206b6e30460.mp4" data-va="1.7778" data-vt="미니쉬 유튜브 인트로"><span class="lab">인트로</span><img src="assets/a0d4735f05f2.jpg" alt="WORK 글자 위로 손을 든 인물 일러스트가 나오는 인트로 화면" loading="lazy"><span class="cap"><span class="t">미니쉬 유튜브 인트로</span><span class="m">일러스트, 모션 10초</span></span></a>
-<a class="tile fit" href="https://drive.google.com/file/d/1AirtHtgtR8rOkuyl1Tfwx66Qlws21sN7/view" target="_blank" rel="noopener" style="aspect-ratio:16/9" data-v="assets/a3177cb4ae06.mp4" data-va="0.5625" data-vt="벌어진 치아엔 미니쉬"><span class="lab">숏폼</span><img src="assets/6e5f4148e25d.jpg" alt="미니쉬 글자 배경 앞에서 미소 짓는 여성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span class="t">벌어진 치아엔 미니쉬</span><span class="m">세로 15초, 타이포</span></span></a>
-</div>
+<header class="sh2" id="post"><h2>후반 작업</h2><p class="meta">AI 없이 기획, 일러스트, 모션, 편집까지 직접 제작한 작업입니다.</p></header>
+<div class="g2">
+<a class="tile wide" href="https://drive.google.com/file/d/1PrtPR1p62yBwbi00xkO4tSNXCqpa8yqW/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/e857ca19dccd.mp4" data-va="1.7778" data-vt="병맛 애니메이션, 미니쉬 구강스파"><img src="assets/11bd23e6fb59.jpg" alt="복면을 쓴 치아 캐릭터가 아직 구강스파가 남아있어 라고 외치는 애니메이션 장면" loading="lazy"><span class="cap"><span>병맛 애니메이션, 미니쉬 구강스파</span><span>일러스트, After Effects, Premiere</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1UeZKYVJ8jhA6asjuy0AO3cnJ4Q3LcqJY/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/156320aa9e7b.mp4" data-va="1.7778" data-vt="장애인 인식개선"><img src="assets/aa084e9da0e8.jpg" alt="여러 인물 캐릭터가 나란히 서서 손을 흔드는 일러스트 장면" loading="lazy"><span class="cap"><span>장애인 인식개선</span><span>일러스트, After Effects</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1HwEx6pN7ORWcbwM2vIM-1yzF0A8xzmXs/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/2b1ad6020ffe.mp4" data-va="1.7778" data-vt="마이버킷리스트 광고"><img src="assets/d2d5752572b5.jpg" alt="여행 혜택을 비교하는 마이버킷리스트 광고 화면" loading="lazy"><span class="cap"><span>마이버킷리스트 광고</span><span>Photoshop, After Effects</span></span></a>
+<a class="tile" href="https://drive.google.com/file/d/1EeiwkL-eCUfGI9Vxm4vzTB5Y4uMcrHIP/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/a206b6e30460.mp4" data-va="1.7778" data-vt="미니쉬 유튜브 인트로"><img src="assets/a0d4735f05f2.jpg" alt="WORK 글자 위로 손을 든 인물 일러스트가 나오는 인트로 화면" loading="lazy"><span class="cap"><span>미니쉬 유튜브 인트로</span><span>일러스트, 모션 10초</span></span></a>
+<a class="tile fit" href="https://drive.google.com/file/d/1AirtHtgtR8rOkuyl1Tfwx66Qlws21sN7/view" target="_blank" rel="noopener" style="aspect-ratio:16/9;--a:16/9" data-v="assets/a3177cb4ae06.mp4" data-va="0.5625" data-vt="벌어진 치아엔 미니쉬"><img src="assets/6e5f4148e25d.jpg" alt="미니쉬 글자 배경 앞에서 미소 짓는 여성이 나오는 세로 영상 장면" loading="lazy"><span class="cap"><span>벌어진 치아엔 미니쉬</span><span>세로 15초, 타이포</span></span></a>
 </div>
 
 <!-- 경력 -->
-<div id="career" style="max-width:1200px;margin:0 auto;padding:104px 24px 0;box-sizing:border-box">
-<div class="sh"><h2 class="disp dec" style="margin:10px 0 0;font-size:clamp(2.6rem,7.2vw,6.25rem);line-height:.98"><span>경력과 학력</span></h2></div>
-<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start">
-<div style="flex:1.7 1 420px;min-width:0;border-top:1px solid #1F2421">
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#EAF2EC;padding-top:5px">2026.02 – 현재</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">펫프렌즈</div><div style="color:#93A49A;font-size:14px">콘텐츠 PD. AI 광고 GIF, 브랜드 숏폼, 행사 영상 제작</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#93A49A;padding-top:5px">2025.01 – 2026.02</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">주식회사 휴비즈</div><div style="color:#93A49A;font-size:14px">광고 대행사 영상 PD. 해빗 유튜브와 릴스 기획, 촬영, 편집. 공공기관 유튜브 촬영, 가편집</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#93A49A;padding-top:5px">2022.04 – 2024.05</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">미니쉬 테크놀로지</div><div style="color:#93A49A;font-size:14px">영상 PD. 유튜브 콘텐츠, 브랜드 필름, 옥외 광고, 전속 모델 캠페인 기획, 촬영, 편집</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#93A49A;padding-top:5px">2021.10 – 2022.04</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">영상 프리랜서</div><div style="color:#93A49A;font-size:14px">촬영, 편집</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#93A49A;padding-top:5px">2020.04 – 2021.09</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">나나성형외과</div><div style="color:#93A49A;font-size:14px">병원 유튜브 채널 운영, 환자 후기 채널 더옙TV 개설. 기획, 촬영, 편집</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:2px 20px;padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;flex:0 0 11.5em;font-size:13px;color:#93A49A;padding-top:5px">2018.11 – 2019.02</div><div style="flex:1 1 200px;min-width:0"><div style="font-size:1.15rem;font-weight:700">(주)제이에스벤처스</div><div style="color:#93A49A;font-size:14px">광고 기획</div></div></div>
-</div>
-<div style="flex:1 1 280px;min-width:0;border-top:1px solid #1F2421">
-<div style="padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;font-size:13px;color:#93A49A">2019.02 졸업</div><div style="font-size:1.15rem;font-weight:700">백석대학교 영상애니메이션과</div></div>
-<div style="padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;font-size:13px;color:#93A49A">2013.02 졸업</div><div style="font-size:1.15rem;font-weight:700">서울 보성고등학교</div></div>
-<div style="padding:16px 0;border-bottom:1px solid #1F2421"><div style="font-variant-numeric:tabular-nums;font-size:13px;color:#93A49A">2026.01 취득</div><div style="font-size:1.15rem;font-weight:700">드론 조종 4종 (무인멀티콥터)</div></div>
-</div>
-</div>
-</div>
+<header class="sh2" id="career"><h2>경력과 학력</h2><p class="meta">2018년부터 영상과 광고 일을 해 왔습니다.</p></header>
+<ul class="rows" style="--cols:11em minmax(0,1fr)">
+<li><div><span class="n">2026.02 – 현재</span><span class="t">펫프렌즈</span><span class="v"></span><span class="d">콘텐츠 PD. AI 광고 GIF, 브랜드 숏폼, 행사 영상 제작</span></div></li><li><div><span class="n">2025.01 – 2026.02</span><span class="t">주식회사 휴비즈</span><span class="v"></span><span class="d">광고 대행사 영상 PD. 해빗 유튜브와 릴스 기획, 촬영, 편집. 공공기관 유튜브 촬영, 가편집</span></div></li><li><div><span class="n">2022.04 – 2024.05</span><span class="t">미니쉬 테크놀로지</span><span class="v"></span><span class="d">영상 PD. 유튜브 콘텐츠, 브랜드 필름, 옥외 광고, 전속 모델 캠페인 기획, 촬영, 편집</span></div></li><li><div><span class="n">2021.10 – 2022.04</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">촬영, 편집</span></div></li><li><div><span class="n">2020.04 – 2021.09</span><span class="t">나나성형외과</span><span class="v"></span><span class="d">병원 유튜브 채널 운영, 환자 후기 채널 더옙TV 개설. 기획, 촬영, 편집</span></div></li><li><div><span class="n">2018.11 – 2019.02</span><span class="t">(주)제이에스벤처스</span><span class="v"></span><span class="d">광고 기획</span></div></li>
+</ul>
+<ul class="rows" style="--cols:11em minmax(0,1fr);margin-top:48px">
+<li><div><span class="n">2019.02 졸업</span><span class="t">백석대학교 영상애니메이션과</span><span class="v"></span></div></li><li><div><span class="n">2013.02 졸업</span><span class="t">서울 보성고등학교</span><span class="v"></span></div></li><li><div><span class="n">2026.01 취득</span><span class="t">드론 조종 4종 (무인멀티콥터)</span><span class="v"></span></div></li>
+</ul>
 
 <!-- 연락 -->
-<div id="contact" style="max-width:1240px;margin:0 auto;padding:clamp(88px,10vw,140px) 20px 28px;box-sizing:border-box">
-<div class="cta">
-<h2 class="disp dec" style="margin:0;font-size:clamp(2.6rem,7.6vw,6.75rem);line-height:.98"><span>같이 만들 영상이 있다면<br>연락 주세요</span></h2>
-<div class="cbtns">
-<button type="button" class="mailbtn" data-copy="han_draw@naver.com" aria-label="이메일 주소 han_draw@naver.com 복사" data-on-click="copyText"><span class="mono">han_draw@naver.com</span><span class="cp" aria-hidden="true"></span></button>
-<button type="button" class="mailbtn" data-copy="010-2448-6216" aria-label="전화번호 010-2448-6216 복사" data-on-click="copyText"><span class="mono">010-2448-6216</span><span class="cp" aria-hidden="true"></span></button>
+<header class="sh2" id="contact"><h2>같이 만들 영상이 있다면<br>연락 주세요.</h2><p class="meta">이메일이나 전화로 연락 주세요. 누르면 복사됩니다.</p></header>
+<div class="lines">
+<button type="button" data-copy="han_draw@naver.com" aria-label="이메일 주소 han_draw@naver.com 복사" data-on-click="copyText">han_draw@naver.com<span class="cp" aria-hidden="true"></span></button>
+<button type="button" data-copy="010-2448-6216" aria-label="전화번호 010-2448-6216 복사" data-on-click="copyText">010-2448-6216<span class="cp" aria-hidden="true"></span></button>
 </div>
-</div>
-</div>
+</main>
+
+<footer class="bar bot"><span>Seoul&nbsp;&nbsp;</span><a href="mailto:han_draw@naver.com">han_draw@naver.com</a></footer>
 
 <div class="lb" data-ref="setLb" role="dialog" aria-modal="true" aria-label="영상 재생">
-<div class="lbk lbh"><span class="lbt"></span><button type="button" class="lbx" aria-label="영상 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="lbk lbh"><button type="button" class="lbx">Close</button><span></span></div>
 <video class="lbk" controls playsinline preload="none"></video>
-<div class="lbk lbf"><span class="lbe">영상을 불러오지 못했습니다. 아래 링크로 열어 주세요.</span><a class="lbo" target="_blank" rel="noopener">원본 화질로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></div>
+<div class="lbk lbf"><span class="lbt"></span><span class="lbe">영상을 불러오지 못했습니다. 아래 링크로 열어 주세요.</span><a class="lbo" target="_blank" rel="noopener">원본 화질로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></div>
 </div>
-
-<div class="cur2" data-ref="setCur" aria-hidden="true">보기</div>
 </div>
 <script>
 (function(){
@@ -1891,59 +380,8 @@ class Component extends DCLogic {
 getVideo() {
 return this._v || document.querySelector('video[data-reel]');
 }
-getStage() {
-return this._stage || document.querySelector('.stage');
-}
-introAnims() {
-var st = this.getStage();
-if (!st || !st.getAnimations) return [];
-return st.getAnimations({ subtree: true }).filter(function (a) {
-return !a.timeline || a.timeline === document.timeline;
-});
-}
-setRate(r) {
-if (this._rate === r) return;
-this._rate = r;
-this.introAnims().forEach(function (a) {
-try { a.playbackRate = r; } catch (e) {}
-});
-}
-introTime() {
-var st = this.getStage();
-var el = st && st.querySelector('p.sub');
-var a = el && el.getAnimations ? el.getAnimations()[0] : null;
-if (a) {
-if (a.playState === 'finished') return 1e9;
-if (typeof a.currentTime === 'number') return a.currentTime;
-}
-return Date.now() - this._t0;
-}
-fastForward(hold) {
-if (this._introOver) return;
-this._ffUntil = hold ? Infinity : Date.now() + 420;
-this.setRate(8);
-}
-endIntro() {
-if (this._introOver) return;
-this._introOver = true;
-try { var wd = this._stage && this._stage.closest ? this._stage.closest('.world') : null; if (wd) wd.setAttribute('data-intro-done', '1'); } catch (e) {}
-cancelAnimationFrame(this._raf);
-this.setRate(1);
-window.removeEventListener('wheel', this._onWheel, { passive: false });
-window.removeEventListener('touchmove', this._onWheel, { passive: false });
-window.removeEventListener('keydown', this._onKey);
-window.removeEventListener('scroll', this._onKey, true);
-}
-carState() {
-var root = (this._stage && this._stage.getRootNode) ? this._stage.getRootNode() : document;
-var cars = root.querySelectorAll ? root.querySelectorAll('.car') : [];
-for (var i = 0; i < cars.length; i++) {
-var t = cars[i].querySelector('.track');
-if (!t) continue;
-var max = t.scrollWidth - t.clientWidth;
-var at = max <= 4 ? 'none' : (t.scrollLeft <= 4 ? 'start' : (t.scrollLeft >= max - 4 ? 'end' : 'mid'));
-if (cars[i].getAttribute('data-at') !== at) cars[i].setAttribute('data-at', at);
-}
+root() {
+return (this._world && this._world.getRootNode) ? this._world.getRootNode() : document;
 }
 lbOpen(a) {
 var lb = this._lb;
@@ -1951,11 +389,8 @@ if (!lb) return false;
 var vid = lb.querySelector('video');
 var src = a.getAttribute('data-v');
 if (!vid || !src) return false;
-var cap = a.querySelector('.cap .t');
-var title = cap ? cap.textContent : '';
-if (!title || title === '영상 보기') title = a.getAttribute('data-vt') || '';
 var tEl = lb.querySelector('.lbt');
-if (tEl) tEl.setAttribute('data-t', title);
+if (tEl) tEl.setAttribute('data-t', a.getAttribute('data-vt') || '');
 var o = lb.querySelector('.lbo');
 if (o) { var oh = a.getAttribute('href') || '#'; o.setAttribute('href', oh); o.style.display = /^https?:/.test(oh) ? '' : 'none'; }
 lb.removeAttribute('data-err');
@@ -1966,7 +401,6 @@ vid.src = src;
 lb.setAttribute('data-open', '1');
 this._lbOpen = true;
 this._lbFrom = a;
-if (this._cur) { this._curOn = false; this._cur.setAttribute('data-on', '0'); }
 var hv = this.getVideo();
 if (hv && !hv.paused) { try { hv.pause(); } catch (e) {} }
 var p = vid.play();
@@ -1996,111 +430,47 @@ if (!this._lbOpen || !this._lb) return;
 if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); this.lbClose(); return; }
 if (e.key !== 'Tab') return;
 var list = this._lb.querySelectorAll('.lbx,video,.lbo');
-var root = this._lb.getRootNode ? this._lb.getRootNode() : document;
-var cur = root.activeElement, at = -1;
+var cur = this.root().activeElement, at = -1;
 for (var i = 0; i < list.length; i++) if (list[i] === cur) at = i;
 var next = list[(at + (e.shiftKey ? -1 : 1) + list.length) % list.length];
 e.preventDefault();
 if (next && next.focus) next.focus();
 }
-tickIntro() {
-if (this._introOver) return;
-var self = this;
-var t = this.introTime();
-if (!this._reelReset && t >= 8600) {
-this._reelReset = true;
-var v = this.getVideo();
-if (v) { try { v.currentTime = 0; } catch (e) {} }
+markNav() {
+var r = this.root();
+var links = r.querySelectorAll ? r.querySelectorAll('[data-nav]') : [];
+var cur = '';
+var line = window.innerHeight * 0.35;
+for (var i = 0; i < links.length; i++) {
+var id = links[i].getAttribute('data-nav');
+var sec = r.getElementById ? r.getElementById(id) : document.getElementById(id);
+if (sec && sec.getBoundingClientRect().top <= line) cur = id;
 }
-if (t >= 10900) { this.endIntro(); return; }
-if (this._rate !== 1 && Date.now() > this._ffUntil) this.setRate(1);
-this._raf = requestAnimationFrame(function () { self.tickIntro(); });
+for (var j = 0; j < links.length; j++) {
+var on = links[j].getAttribute('data-nav') === cur;
+if (on && !links[j].hasAttribute('aria-current')) links[j].setAttribute('aria-current', 'true');
+if (!on && links[j].hasAttribute('aria-current')) links[j].removeAttribute('aria-current');
+}
 }
 componentDidMount() {
 var self = this;
-this._sec = -1;
-this._t0 = Date.now();
-this._rate = 1;
-this._ffUntil = 0;
 this._still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-this._onWheel = function (e) {
-if (self._introOver) return;
-if (e.cancelable) e.preventDefault();
-self.fastForward(false);
-};
-this._onKey = function () { self.fastForward(false); };
-if (this._still) {
-this._introOver = true;
-} else {
-window.addEventListener('wheel', this._onWheel, { passive: false });
-window.addEventListener('touchmove', this._onWheel, { passive: false });
-window.addEventListener('keydown', this._onKey);
-window.addEventListener('scroll', this._onKey, true);
-this._raf = requestAnimationFrame(function () { self.tickIntro(); });
-}
-if (!this._still && 'IntersectionObserver' in window) {
-this.setState({ js: true });
-setTimeout(function () {
-var rt = (self._stage && self._stage.getRootNode) ? self._stage.getRootNode() : document;
-var els = rt.querySelectorAll('a.tile,.b,.rv,.steps>div,.cta,.dec,.cu,#career [style*="border-bottom"]');
-var show = function (el, i) {
-el.style.transitionDelay = (i * 70) + 'ms';
-el.setAttribute('data-in', '1');
-setTimeout(function () { el.style.transitionDelay = ''; }, 1500);
-};
-var io = new IntersectionObserver(function (entries) {
-var n = 0;
-entries.forEach(function (e) {
-if (!e.isIntersecting) return;
-io.unobserve(e.target);
-show(e.target, Math.min(n++, 8));
-});
-}, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-for (var i = 0; i < els.length; i++) io.observe(els[i]);
-self._io = io;
-self._safety = setInterval(function () {
-for (var j = 0; j < els.length; j++) {
-if (els[j].hasAttribute('data-in')) continue;
-var r = els[j].getBoundingClientRect();
-if (r.bottom < 0) show(els[j], 0);
-}
-}, 1200);
-}, 80);
-}
-this._onMove = function (e) {
-self._mx = e.clientX; self._my = e.clientY;
-var t = e.target && e.target.closest ? e.target.closest('a.tile') : null;
-if (self._cur && self._curOn !== !!t) { self._curOn = !!t; self._cur.setAttribute('data-on', t ? '1' : '0'); }
-if (self._px === undefined) { self._px = self._mx; self._py = self._my; }
-if (!self._curRaf) self._curRaf = requestAnimationFrame(self._curStep);
-};
-this._curStep = function () {
-self._curRaf = 0;
-if (!self._cur) return;
-self._px += (self._mx - self._px) * 0.24; self._py += (self._my - self._py) * 0.24;
-self._cur.style.transform = 'translate3d(' + self._px.toFixed(1) + 'px,' + self._py.toFixed(1) + 'px,0)';
-if (Math.abs(self._mx - self._px) + Math.abs(self._my - self._py) > 0.6) self._curRaf = requestAnimationFrame(self._curStep);
-};
-window.addEventListener('mousemove', this._onMove, { passive: true });
 this._onLbKey = function (e) { self.lbKey(e); };
 window.addEventListener('keydown', this._onLbKey, true);
+this._onScroll = function () {
+if (self._navRaf) return;
+self._navRaf = requestAnimationFrame(function () { self._navRaf = 0; self.markNav(); });
+};
+window.addEventListener('scroll', this._onScroll, { passive: true });
+this.markNav();
 this._timer = setInterval(function () {
-self.carState();
 var v = self.getVideo();
-if (!v) return;
-if (v.paused && !self._userPaused && !self._lbOpen) {
+if (v && v.paused && !self._userPaused && !self._lbOpen && !self._still) {
 if (!(self.state && self.state.sound)) v.muted = true;
 var p = v.play();
 if (p && p.catch) p.catch(function () {});
 }
-var root = (self._stage && self._stage.getRootNode) ? self._stage.getRootNode() : document;
-var cards = root.querySelectorAll ? root.querySelectorAll('.stack>.sc') : [];
-for (var c = 0; c < cards.length; c++) {
-var top = Math.min(62 + c * 14, window.innerHeight - cards[c].offsetHeight - 14);
-var val = (self._still || window.innerWidth < 900) ? '-9999px' : top + 'px';
-if (cards[c].__stick !== val) { cards[c].__stick = val; cards[c].style.setProperty('--stick', val); }
-}
-var loops = document.querySelectorAll('video[data-loop]');
+var loops = self.root().querySelectorAll('video[data-loop]');
 for (var i = 0; i < loops.length; i++) {
 var w = loops[i];
 if (self._still) { if (!w.paused) w.pause(); continue; }
@@ -2110,33 +480,21 @@ var q = w.play();
 if (q && q.catch) q.catch(function () {});
 }
 }
-var s = Math.floor(v.currentTime || 0);
-if (s !== self._sec) {
-self._sec = s;
-self.setState({ sec: s });
-}
-}, 500);
+}, 700);
 }
 componentWillUnmount() {
 clearInterval(this._timer);
-clearInterval(this._safety);
-if (this._io) this._io.disconnect();
-window.removeEventListener('mousemove', this._onMove);
 window.removeEventListener('keydown', this._onLbKey, true);
-this.endIntro();
+window.removeEventListener('scroll', this._onScroll);
 }
 renderVals() {
 var self = this;
 var st = this.state || {};
-var s = st.sec || 0;
 return {
 yes: true,
-timecode: '00:00:' + (s < 10 ? '0' + s : '' + s),
 soundLabel: st.sound ? '소리 끄기' : '소리 켜기',
-seoul: (function () { try { return new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } })(),
 setVideo: function (el) { if (el) self._v = el; },
-setStage: function (el) { if (el) self._stage = el; },
-setCur: function (el) { if (el) self._cur = el; },
+setWorld: function (el) { if (el) self._world = el; },
 setLb: function (el) {
 if (!el || self._lb === el) return;
 self._lb = el;
@@ -2158,8 +516,6 @@ if (!a) return;
 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
 if (self.lbOpen(a)) e.preventDefault();
 },
-js: st.js ? '1' : '0',
-ffIntro: function () { self.fastForward(true); },
 copyText: function (e) {
 var b = e && (e.currentTarget || e.target);
 if (b && b.closest) b = b.closest('[data-copy]');
@@ -2187,21 +543,10 @@ try {
 if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () {}); }
 } catch (err) {}
 },
-carMove: function (e) {
-var b = e && (e.currentTarget || e.target);
-if (b && b.closest) b = b.closest('.cbtn');
-if (!b) return;
-var car = b.closest('.car');
-var t = car && car.querySelector('.track');
-if (!t) return;
-var dir = b.getAttribute('data-dir') === '-1' ? -1 : 1;
-var step = Math.max(220, t.clientWidth - 150);
-try { t.scrollBy({ left: dir * step, behavior: self._still ? 'auto' : 'smooth' }); } catch (err) { t.scrollLeft += dir * step; }
-setTimeout(function () { self.carState(); }, 520);
-},
 toggleSound: function () {
 var v = self.getVideo();
 if (!v) return;
+self._userPaused = false;
 v.muted = !v.muted;
 if (!v.muted) v.volume = 0.8;
 var p = v.play();
