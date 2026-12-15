@@ -18,7 +18,7 @@
 html{background:#ffffff;color-scheme:light;-webkit-text-size-adjust:100%}
 
 @font-face{font-family:'HS Cond';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/28fab6fe2ed6.woff2) format('woff2')}
-@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/dfde3bf43ea8.woff2) format('woff2')}
+@font-face{font-family:'HS KR';font-weight:45 930;font-style:normal;font-display:swap;src:url(assets/414e21c50291.woff2) format('woff2')}
 @font-face{font-family:'HSH Mono';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/3667d8253001.woff2) format('woff2')}
 :root{--ground:#000000;--ink:#EAF2EC;--meta:#93A49A;--dim:#5E6862;--line:#1F2421;--green:#22E584;--yellow:#FFD43B;--bar-h:46px;--ease:cubic-bezier(.4,0,.2,1);--dur:.4s;--w:min(1480px,86vw);--g:calc(var(--w)*.032);--g2:calc(var(--w)*.016);--cond:'HS Cond','Roboto Condensed','Arial Narrow','HS KR',sans-serif;--kr:'HS KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'HSH Mono','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;background:#000000}
@@ -227,7 +227,7 @@ a.tile:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .seq li{counter-increment:s;font-size:14px}
 .seq li::before{content:counter(s,decimal-leading-zero) " ";font:400 12px var(--mono);color:var(--green)}
 .photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);border-top:1px solid var(--line);padding-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);border-top:1px solid var(--line);padding-top:22px}
 .stat .num{font:300 clamp(3rem,6vw,5.6rem)/.9 var(--cond);letter-spacing:-.02em;color:#FFFFFF;white-space:nowrap}
 .stat .num small{font:600 .26em/1 var(--kr);letter-spacing:-.02em;color:var(--green);margin-left:.2em}
 .stat .s{margin-top:10px;font-size:13px;color:var(--meta)}
@@ -1705,11 +1705,12 @@ shoot .............. done
 <div class="stats rv">
 <div class="stat"><div class="num" aria-label="월 20~30건"><span class="cu" style="--to:20"></span>–<span class="cu" style="--to:30"></span><small>건 / 월</small></div><p class="s">지금까지 누적 200건 이상</p></div>
 <div class="stat"><div class="num" aria-label="건당 20~30만 원"><span class="cu" style="--to:20"></span>–<span class="cu" style="--to:30"></span><small>만 원 / 건</small></div><p class="s">절감한 촬영비와 동물 모델 섭외비</p></div>
-<div class="stat"><div class="num" aria-label="매달 수백만 원">수백<small>만 원 / 월</small></div><p class="s">월 합산 제작비 절감액 (AI 툴 구독료 별도)</p></div>
+<div class="stat"><div class="num" aria-label="약 7일에서 2~3일로">7→2–3<small>일</small></div><p class="s">제품 5개 기준 납품까지 걸리는 기간. 재촬영 없이 수정</p></div>
+<div class="stat"><div class="num" aria-label="하루 5~8개"><span class="cu" style="--to:5"></span>–<span class="cu" style="--to:8"></span><small>개 / 일</small></div><p class="s">다른 업무와 병행하며 하루에 작업하는 제품 수</p></div>
 </div>
 <div class="two rv" style="margin-top:44px">
 <div><p class="h4">과제</p><p class="small" style="margin-top:6px">동물은 촬영 현장에서 연출하기 어렵고, 실제로 촬영하기 힘든 장면도 많습니다. 반면 제품 패키지의 디자인과 문구는 실물과 동일해야 합니다.</p></div>
-<div><p class="h4">해결 방법과 결과</p><p class="small" style="margin-top:6px">여러 방식을 비교한 뒤, 제품만 실제로 촬영하고 장면은 AI로 생성한 다음 마지막에 보정하는 방식으로 정했습니다. 이 방식을 적용한 뒤 파트너사의 수정 요청이 크게 줄었습니다.</p></div>
+<div><p class="h4">해결 방법과 결과</p><p class="small" style="margin-top:6px">여러 방식을 비교한 뒤, 제품만 실제로 촬영하고 장면은 AI로 생성한 다음 마지막에 보정하는 방식으로 정했습니다. 이 방식을 적용한 뒤 파트너사의 수정 요청이 크게 줄었고, 실사 촬영으로 약 7일 걸리던 작업이 약 2~3일로 줄었습니다.</p></div>
 </div>
 <p class="k" style="margin:48px 0 14px">// 제작 과정 예시, 레옹펫 배변패드 리뉴얼</p>
 <div class="rv"><div class="steps"><figure><img src="assets/0e8df1cb3c02.jpg" alt="연보라 배경에서 촬영한 레옹펫 배변패드 대형과 소형 제품 원본 사진" loading="lazy"><figcaption><b>1</b><span>제품만 촬영</span></figcaption></figure><figure><img src="assets/17543eedd539.jpg" alt="대리석 바닥에 제품 두 봉지와 패드를 놓은 AI 생성 제품컷" loading="lazy"><figcaption><b>2</b><span>AI로 제품컷 생성</span></figcaption></figure><figure><video data-loop="1" src="assets/8e1617586182.mp4" poster="assets/90c7ae550d47.jpg" autoplay muted loop playsinline preload="metadata" aria-label="패드에 부은 파란 액체가 스며드는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 흡수</span></figcaption></figure><figure><video data-loop="1" src="assets/6cdcbe4f9de5.mp4" poster="assets/6336239738b8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="흰 강아지가 패드 위를 걸어가는 AI 생성 영상"></video><figcaption><b>3</b><span>사용 실험 컷, 강아지</span></figcaption></figure><figure><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" style="display:block" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cb2b80770338.jpg"><img src="assets/e04ffac238da.gif" alt="세 장면이 이어지는 레옹펫 배변패드 최종 광고 GIF" loading="lazy"></picture></a><figcaption><b>4</b><span><a href="https://drive.google.com/file/d/1a9CPOmAJVudUFFKyDBdoc8h6su2a8CqO/view" target="_blank" rel="noopener" data-v="assets/a2233fe9885e.mp4" data-va="1.0000" data-vl="1" data-vt="레옹펫 배변패드 리뉴얼">보정 후 최종 GIF</a></span></figcaption></figure></div></div>
@@ -1749,7 +1750,7 @@ shoot .............. done
 
 <header class="sh" id="career" data-path="~/career"><p class="cmd"><span class="pr">&gt;</span> cd ~/career <span class="ok">[ok]</span> since 2020</p><h2><span class="big" data-dec="Career" aria-hidden="true">Career</span><span class="kr">경력과 학력</span></h2><p class="meta">2020년부터 영상 일을 해 왔습니다.</p></header>
 <ul class="rows rv" style="--cols:12em minmax(0,1fr)">
-<li><div><span class="n">2026.02 – 현재</span><span class="t">펫프렌즈</span><span class="v"></span><span class="d">콘텐츠 PD. AI 광고 GIF, 브랜드 숏폼, 행사 영상 제작</span></div></li><li><div><span class="n">2025.01 – 2026.03</span><span class="t">주식회사 휴비즈</span><span class="v"></span><span class="d">광고 대행사 영상 PD. 해빗 유튜브와 릴스 기획, 촬영, 편집. 공공기관 유튜브 촬영, 가편집</span></div></li><li><div><span class="n">2024.06 – 2024.12</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">영상 제작 외주</span></div></li><li><div><span class="n">2022.04 – 2024.05</span><span class="t">미니쉬 테크놀로지</span><span class="v"></span><span class="d">영상 PD. 유튜브 콘텐츠, 브랜드 필름, 옥외 광고, 전속 모델 캠페인 기획, 촬영, 편집</span></div></li><li><div><span class="n">2021.10 – 2022.04</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">촬영, 편집</span></div></li><li><div><span class="n">2020.04 – 2021.09</span><span class="t">나나성형외과</span><span class="v"></span><span class="d">병원 유튜브 채널 운영, 환자 후기 채널 더옙TV 개설. 기획, 촬영, 편집</span></div></li>
+<li><div><span class="n">2026.02 – 현재</span><span class="t">펫프렌즈</span><span class="v"></span><span class="d">콘텐츠 PD. AI 광고 GIF, 브랜드 숏폼, 행사 영상 제작</span></div></li><li><div><span class="n">2025.01 – 2026.03</span><span class="t">주식회사 휴비즈</span><span class="v"></span><span class="d">광고 대행사 영상 PD. 해빗 유튜브와 릴스 기획, 촬영, 편집. 공공기관 유튜브 촬영, 가편집</span></div></li><li><div><span class="n">2024.06 – 2024.12</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">크몽, 에딧메이트 외주. 강의 영상 편집, 유튜브 후반 편집</span></div></li><li><div><span class="n">2022.04 – 2024.05</span><span class="t">미니쉬 테크놀로지</span><span class="v"></span><span class="d">영상 PD. 유튜브 콘텐츠, 브랜드 필름, 옥외 광고, 전속 모델 캠페인 기획, 촬영, 편집</span></div></li><li><div><span class="n">2021.10 – 2022.04</span><span class="t">영상 프리랜서</span><span class="v"></span><span class="d">크몽, 에딧메이트 외주. 영상 편집</span></div></li><li><div><span class="n">2020.04 – 2021.09</span><span class="t">나나성형외과</span><span class="v"></span><span class="d">병원 유튜브 채널 운영, 환자 후기 채널 더옙TV 개설. 기획, 촬영, 편집</span></div></li>
 </ul>
 <div class="two rv" style="margin-top:56px">
 <div><p class="k" style="margin-bottom:10px">// 학력</p><ul class="rows" style="--cols:9em minmax(0,1fr)"><li><div><span class="n">2019.02 졸업</span><span class="t">백석대학교 영상애니메이션과</span><span class="v"></span></div></li><li><div><span class="n">2013.02 졸업</span><span class="t">서울 보성고등학교</span><span class="v"></span></div></li></ul></div>
